@@ -1,0 +1,566 @@
+{
+  "version": 1,
+  "scope": "Eight explicitly selected pairs: three December 2026 central-bank decisions, two November 2026 BLS releases, the pending 2028 Newsom nomination control, and two December 1, 2026 daily-temperature brackets (NYC and Chicago). Not a representative sample or full-catalog search.",
+  "reference_documents": [
+    {
+      "id": "polymarket-resolution",
+      "url": "https://docs.polymarket.com/concepts/resolution.md",
+      "note": "General process; does not determine every contract exception."
+    },
+    {
+      "id": "kalshi-rulebook",
+      "url": "https://kalshi-public-docs.s3.amazonaws.com/regulatory/rulebook/Kalshi%20DCM%20Rulebook%20v.1.32.docx.pdf",
+      "note": "Explicit reference version 1.32, observed on official listing November 25, 2026. Recheck the current listing manually; successful retrieval does not prove latest version."
+    }
+  ],
+  "pairs": [
+    {
+      "id": "december-fed-no-change",
+      "family": "central_bank_decision",
+      "polymarket_id": "3215007",
+      "kalshi_ticker": "KXFEDDECISION-26DEC-H0",
+      "assumed_yes_relation": "same",
+      "polymarket_event_ids": [
+        "770450"
+      ],
+      "manual_review": {
+        "evidence_fingerprint": "743fb95ee135bb1e57f7ab1bfbc63ddd83f417eb30e3f7bbf048f8983edb3c5b",
+        "checks": [
+          {
+            "dimension": "event_definition",
+            "verdict": "aligned",
+            "reason": "Ordinary wording identifies the December 2026 meeting named by these market IDs; this does not establish the policy instrument, cutoff or exceptional outcomes.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "This market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting."
+              },
+              {
+                "venue": "kalshi",
+                "field": "rules_primary",
+                "excerpt": "If the Federal Reserve does a Hike of 0bps on December 09, 2026, then the market resolves to Yes."
+              }
+            ]
+          },
+          {
+            "dimension": "postponement",
+            "verdict": "conflict",
+            "reason": "Default statement/expiration windows differ: Polymarket falls back at the next scheduled meeting if no statement is released; Kalshi linked terms allow expiration up to three months. This is a review blocker, not a prediction of an actual discretionary payout.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket."
+              },
+              {
+                "venue": "kalshi",
+                "field": "terms",
+                "excerpt": "The Expiration Date of the Contract shall be the sooner of the date of the first 2:05 PM ET following the release of a decision for <meeting> or three months after <date>.",
+                "document_sha256": "3a8851179be6e53dbdaa7228179375996a1267412b26af923b7349c35297e198"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "december-ecb-no-change",
+      "family": "central_bank_decision",
+      "polymarket_id": "4570946",
+      "kalshi_ticker": "KXCBDECISIONEU-26DEC17-HOLD",
+      "assumed_yes_relation": "same",
+      "polymarket_event_ids": [
+        "1025305"
+      ],
+      "manual_review": {
+        "evidence_fingerprint": "42f9585a39f71082f3bf6df48bd5ee42b51ff9be41bd249d64d1b50963be41de",
+        "checks": [
+          {
+            "dimension": "event_definition",
+            "verdict": "aligned",
+            "reason": "Ordinary wording identifies the December 2026 meeting named by these market IDs; this does not establish the policy instrument, cutoff or exceptional outcomes.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "This market will resolve according to the change in basis points in the deposit facility rate resulting from the December 2026 meeting of the European Central Bank, relative to the level it was prior to this meeting."
+              },
+              {
+                "venue": "kalshi",
+                "field": "rules_primary",
+                "excerpt": "If the European Central Bank takes the action of Maintain current rate at December ECB Governing Council monetary policy meeting, then the market resolves to Yes."
+              }
+            ]
+          },
+          {
+            "dimension": "postponement",
+            "verdict": "conflict",
+            "reason": "Default delayed-meeting fallbacks use different endpoints: start of the next scheduled meeting versus Kalshi expiration. General modification/review discretion remains and does not establish equal payouts.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "If the specified meeting is postponed to a date and time before the start of the next scheduled meeting, this market will resolve based on the outcome of that postponed meeting."
+              },
+              {
+                "venue": "kalshi",
+                "field": "rules_secondary",
+                "excerpt": "If the meeting is cancelled or delayed past the expiration date, markets for \"No change\" resolve to Yes and all others resolve to No."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "december-boe-no-change",
+      "family": "central_bank_decision",
+      "polymarket_id": "5727013",
+      "kalshi_ticker": "KXCBDECISIONENGLAND-26DEC17-HOLD",
+      "assumed_yes_relation": "same",
+      "polymarket_event_ids": [
+        "1193553"
+      ],
+      "manual_review": {
+        "evidence_fingerprint": "7418bd79ea7a762ec444981c2294e831cb06a0fa17ed30c73af54c8e20ad9eaa",
+        "checks": [
+          {
+            "dimension": "event_definition",
+            "verdict": "aligned",
+            "reason": "Ordinary wording identifies the December 2026 meeting named by these market IDs; this does not establish the policy instrument, cutoff or exceptional outcomes.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "This market will resolve according to the change in basis points in the Bank Rate resulting from the December 2026 meeting of the Bank of England’s Monetary Policy Committee, relative to the level it was prior to this meeting."
+              },
+              {
+                "venue": "kalshi",
+                "field": "rules_primary",
+                "excerpt": "If the Bank of England takes the action of Maintain current rate at December Monetary Policy Committee meeting, then the market resolves to Yes."
+              }
+            ]
+          },
+          {
+            "dimension": "postponement",
+            "verdict": "conflict",
+            "reason": "Default delayed-meeting fallbacks use different endpoints: start of the next scheduled meeting versus Kalshi expiration. General modification/review discretion remains and does not establish equal payouts.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "If the specified meeting is postponed to a date and time before the start of the next scheduled meeting, this market will resolve based on the outcome of that postponed meeting."
+              },
+              {
+                "venue": "kalshi",
+                "field": "rules_secondary",
+                "excerpt": "If the meeting is cancelled or delayed past the expiration date, markets for \"No change\" resolve to Yes and all others resolve to No."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "november-cpi-threshold",
+      "family": "economic_release",
+      "polymarket_id": "7004029",
+      "kalshi_ticker": "KXCPIYOY-26NOV-T3.3",
+      "assumed_yes_relation": "inverted",
+      "polymarket_event_ids": [],
+      "manual_review": {
+        "evidence_fingerprint": "98e8bb1a5c04f01393a50e3ae44774274a1750cbaa0886430a299d4e407b41a3",
+        "checks": [
+          {
+            "dimension": "event_definition",
+            "verdict": "aligned",
+            "reason": "Ordinary release wording names the same November 2026 BLS statistic. Release/revision exceptions must be assessed separately.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "This is a market about inflation over the 12-month period ending November 2026, before seasonal adjustment, as reported by the Bureau of Labor Statistics."
+              },
+              {
+                "venue": "kalshi",
+                "field": "rules_primary",
+                "excerpt": "If the Consumer Price Index (CPI) increases by more than 3.3% in the twelve months ending November 2026 (as represented by the one-decimal place value reported by the Bureau of Labor Statistics), then the market resolves to Yes."
+              }
+            ]
+          },
+          {
+            "dimension": "outcome_mapping",
+            "verdict": "aligned",
+            "reason": "For the ordinary specified release, the Polymarket <= threshold title and Kalshi strict > threshold predicate are inverted at the displayed threshold. This finding does not extend the relation to fallback or disputed settlements.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "title",
+                "excerpt": "Will annual inflation be 3.3% or less in November?"
+              },
+              {
+                "venue": "kalshi",
+                "field": "rules_primary",
+                "excerpt": "If the Consumer Price Index (CPI) increases by more than 3.3% in the twelve months ending November 2026 (as represented by the one-decimal place value reported by the Bureau of Labor Statistics), then the market resolves to Yes."
+              }
+            ]
+          },
+          {
+            "dimension": "postponement",
+            "verdict": "conflict",
+            "reason": "The previous-month fallback at the following scheduled CPI release differs from the Kalshi shutdown extension to release or six months after shutdown ends.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "If the information is not released by that time, this market will resolve according to the figures of the most recent previous month with available data."
+              },
+              {
+                "venue": "kalshi",
+                "field": "rules_secondary",
+                "excerpt": "In the case of a delay in data caused by a federal government shutdown impacting the reliability of the Source Agency, the market’s latest Expiration Date will be extended to the sooner of the release of the Underlying or six months after the end of the government shutdown"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "november-unemployment-threshold",
+      "family": "economic_release",
+      "polymarket_id": "6937472",
+      "kalshi_ticker": "KXU3-26NOV-T3.8",
+      "assumed_yes_relation": "inverted",
+      "polymarket_event_ids": [],
+      "manual_review": {
+        "evidence_fingerprint": "ac0c18a97ee29adb036726fd632a2f16556fcc210c91f37e3944c188b288ded1",
+        "checks": [
+          {
+            "dimension": "event_definition",
+            "verdict": "aligned",
+            "reason": "Ordinary release wording names the same November 2026 BLS statistic. Release/revision exceptions must be assessed separately.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "This market will resolve according to the seasonally adjusted unemployment rate (total unemployed, as a percent of the civilian labor force, official unemployment rate denoted as U-3) reported by the Bureau of Labor Statistics in the Employment Situation Report for November 2026."
+              },
+              {
+                "venue": "kalshi",
+                "field": "rules_primary",
+                "excerpt": "If the seasonally adjusted unemployment rate (U-3) reported by the Bureau of Labor Statistics in the Employment Situation Report is above 3.8% in November 2026, then the market resolves to Yes."
+              }
+            ]
+          },
+          {
+            "dimension": "outcome_mapping",
+            "verdict": "aligned",
+            "reason": "For the ordinary specified release, the Polymarket <= threshold title and Kalshi strict > threshold predicate are inverted at the displayed threshold. This finding does not extend the relation to fallback or disputed settlements.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "title",
+                "excerpt": "Will the November 2026 unemployment rate be ≤3.8%?"
+              },
+              {
+                "venue": "kalshi",
+                "field": "rules_primary",
+                "excerpt": "If the seasonally adjusted unemployment rate (U-3) reported by the Bureau of Labor Statistics in the Employment Situation Report is above 3.8% in November 2026, then the market resolves to Yes."
+              }
+            ]
+          },
+          {
+            "dimension": "postponement",
+            "verdict": "conflict",
+            "reason": "Polymarket switches to the last available month at the next scheduled monthly release; Kalshi linked terms can wait three months, with earlier expiration on data release or a non-release announcement.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month."
+              },
+              {
+                "venue": "kalshi",
+                "field": "terms",
+                "excerpt": "The latest Expiration Date of the Contract shall be three months after the scheduled data release for <month>.",
+                "document_sha256": "bb568889c706fb070b0a977352260b545ca8ff9e7c1936a76a1edd77aba3ce2e"
+              }
+            ]
+          },
+          {
+            "dimension": "revisions",
+            "verdict": "conflict",
+            "reason": "The stated revision exclusions use different boundaries: first release versus Expiration. Identical revision treatment has not been established.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "Any revisions to the data after the first release will not count toward this market's resolution."
+              },
+              {
+                "venue": "kalshi",
+                "field": "terms",
+                "excerpt": "Revisions to the Underlying made after Expiration will not be accounted for in determining the Expiration Value.",
+                "document_sha256": "bb568889c706fb070b0a977352260b545ca8ff9e7c1936a76a1edd77aba3ce2e"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "newsom-democratic-nominee-2028",
+      "family": "presidential_nomination",
+      "polymarket_id": "559652",
+      "kalshi_ticker": "KXPRESNOMD-28-GN",
+      "assumed_yes_relation": "same",
+      "polymarket_event_ids": [
+        "30829"
+      ],
+      "polymarket_question_id": "0x2c3d7e0eee6f058be3006baabf0d54a07da254ba47fe6e3e095e7990c7814700",
+      "manual_review": {
+        "evidence_fingerprint": "6ec007cf74b9b3a1f844e1d8e72979fbc4c103f78805e7305b1bb056cc56eefc",
+        "checks": [
+          {
+            "dimension": "event_definition",
+            "verdict": "aligned",
+            "reason": "Both ordinary predicates name the 2028 Democratic presidential nomination, with Newsom winning and accepting. Late acceptance, death and review remain unresolved.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "This market will resolve to “Yes” if the named individual wins and accepts the 2028 nomination of the Democratic Party for U.S. president. Otherwise, this market will resolve to “No”."
+              },
+              {
+                "venue": "kalshi",
+                "field": "rules_primary",
+                "excerpt": "If Gavin Newsom wins and accepts the nomination for the Presidency for the Democratic party in 2028, then the market resolves to Yes."
+              }
+            ]
+          },
+          {
+            "dimension": "outcome_mapping",
+            "verdict": "aligned",
+            "reason": "Same YES direction for an ordinary, undisputed first Newsom nomination and acceptance well before the listed dates. This is not a complete mapping across exceptional cases.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "if the named individual wins and accepts the 2028 nomination"
+              },
+              {
+                "venue": "kalshi",
+                "field": "rules_primary",
+                "excerpt": "If Gavin Newsom wins and accepts the nomination for the Presidency for the Democratic party in 2028, then the market resolves to Yes."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "december-1-nyc-high-44-45",
+      "family": "daily_temperature",
+      "polymarket_id": "7444342",
+      "kalshi_ticker": "KXHIGHNY-26DEC01-B44.5",
+      "assumed_yes_relation": "same",
+      "polymarket_event_ids": [
+        "1477443"
+      ],
+      "manual_review": {
+        "evidence_fingerprint": "553d8a50c7a8159bebc9aa7c8398cbd2efe155cb456a4098149a072d88f347ca",
+        "checks": [
+          {
+            "dimension": "observation_station",
+            "verdict": "conflict",
+            "reason": "The named measurement locations differ: LaGuardia Airport (KLGA) versus the named CLINYC climate location. Same city/date/bracket does not establish a shared underlying temperature.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "This market will resolve to the temperature range that contains the highest temperature reported at LaGuardia Airport (KLGA) on 1 Dec '26."
+              },
+              {
+                "venue": "kalshi",
+                "field": "rules_primary",
+                "excerpt": "If the maximum temperature recorded at New York City (CLINYC) for Dec 1, 2026, is between 44-45° fahrenheit according to The Weather Company, then the market resolves to Yes."
+              }
+            ]
+          },
+          {
+            "dimension": "resolution_source",
+            "verdict": "conflict",
+            "reason": "Polymarket specifies Aviation Weather Center routine observations (with a Weather Underground fallback); Kalshi specifies The Weather Company and its linked source hierarchy. Equal source values are not assumed.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "The resolution source for this market will be the routine observations for LaGuardia Airport (KLGA) published here:\nhttps://aviationweather.gov/api/data/metar?ids=KLGA&format=raw&date=2026-12-02T08:00:00Z&hours=30"
+              },
+              {
+                "venue": "kalshi",
+                "field": "rules_primary",
+                "excerpt": "If the maximum temperature recorded at New York City (CLINYC) for Dec 1, 2026, is between 44-45° fahrenheit according to The Weather Company, then the market resolves to Yes."
+              }
+            ]
+          },
+          {
+            "dimension": "temperature_measurement",
+            "verdict": "unresolved",
+            "reason": "Polymarket defines a maximum over qualifying routine reports and excludes SPECI. Kalshi uses its specified official maximum. A shared sampling/aggregation procedure has not been established; location/source conflicts already block equivalence.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "The qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for LaGuardia Airport (KLGA) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label."
+              },
+              {
+                "venue": "kalshi",
+                "field": "rules_primary",
+                "excerpt": "If the maximum temperature recorded at New York City (CLINYC) for Dec 1, 2026, is between 44-45° fahrenheit according to The Weather Company, then the market resolves to Yes."
+              }
+            ]
+          },
+          {
+            "dimension": "rounding",
+            "verdict": "unresolved",
+            "reason": "Polymarket converts Celsius and rounds to a whole Fahrenheit degree. Kalshi linked terms use full reported precision. Verify final-source granularity and instantiated units; matching displayed brackets alone does not prove matching boundaries.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "The qualifying value is converted using °F = °C × 9/5 + 32 and rounded to the nearest whole degree, with a value ending in exactly half rounded up to the next higher whole degree, and that whole Fahrenheit value determines which range contains it."
+              },
+              {
+                "venue": "kalshi",
+                "field": "terms",
+                "excerpt": "Contract resolution is based on the full precision reported by the Source Agency.",
+                "document_sha256": "7d0bc031326bf6adcf0e5b50757a9f56c4e30bf21d84e331906869d39411c5a7"
+              }
+            ]
+          },
+          {
+            "dimension": "missing_data",
+            "verdict": "conflict",
+            "reason": "If both Polymarket sources remain insufficient at its deadline it resolves the lowest bracket, while Kalshi can assign a last fair price when data is unavailable. The 44-45 bracket is not Polymarket lowest bracket. These fallback payouts need not match.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "In the event that neither source has published data sufficient to determine a temperature for the observation date by 11:59 PM ET on the day following the observation date, this market will resolve to the lowest bracket."
+              },
+              {
+                "venue": "kalshi",
+                "field": "rules_secondary",
+                "excerpt": "If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "december-1-chicago-high-44-45",
+      "family": "daily_temperature",
+      "polymarket_id": "7444530",
+      "kalshi_ticker": "KXHIGHCHI-26DEC01-B44.5",
+      "assumed_yes_relation": "same",
+      "polymarket_event_ids": [
+        "1477467"
+      ],
+      "polymarket_question_id": "0x29004e30bf1d0d73a5250e12d5785e5c4180cb19d3678da91443d0865aab4705",
+      "manual_review": {
+        "evidence_fingerprint": "0f7b5591a9693d98e951eaef44cdcf90a6b1ffcc45f5121573e3a27d5467ba39",
+        "checks": [
+          {
+            "dimension": "observation_station",
+            "verdict": "conflict",
+            "reason": "The named measurement locations differ: Chicago O'Hare (KORD) versus the named CLIMDW climate location. Same city/date/bracket does not establish a shared underlying temperature.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "This market will resolve to the temperature range that contains the highest temperature reported at Chicago O'Hare Intl Airport (KORD) on 1 Dec '26."
+              },
+              {
+                "venue": "kalshi",
+                "field": "rules_primary",
+                "excerpt": "If the maximum temperature recorded at Chicago (CLIMDW) for Dec 1, 2026, is between 44-45° fahrenheit according to The Weather Company, then the market resolves to Yes."
+              }
+            ]
+          },
+          {
+            "dimension": "resolution_source",
+            "verdict": "conflict",
+            "reason": "Polymarket specifies Aviation Weather Center routine observations (with a Weather Underground fallback); Kalshi specifies The Weather Company and its linked source hierarchy. Equal source values are not assumed.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "The resolution source for this market will be the routine observations for Chicago O'Hare Intl Airport (KORD) published here:\nhttps://aviationweather.gov/api/data/metar?ids=KORD&format=raw&date=2026-12-02T09:00:00Z&hours=30"
+              },
+              {
+                "venue": "kalshi",
+                "field": "rules_primary",
+                "excerpt": "If the maximum temperature recorded at Chicago (CLIMDW) for Dec 1, 2026, is between 44-45° fahrenheit according to The Weather Company, then the market resolves to Yes."
+              }
+            ]
+          },
+          {
+            "dimension": "temperature_measurement",
+            "verdict": "unresolved",
+            "reason": "Polymarket defines a maximum over qualifying routine reports and excludes SPECI. Kalshi uses its specified official maximum. A shared sampling/aggregation procedure has not been established; location/source conflicts already block equivalence.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "The qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for Chicago O'Hare Intl Airport (KORD) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label."
+              },
+              {
+                "venue": "kalshi",
+                "field": "rules_primary",
+                "excerpt": "If the maximum temperature recorded at Chicago (CLIMDW) for Dec 1, 2026, is between 44-45° fahrenheit according to The Weather Company, then the market resolves to Yes."
+              }
+            ]
+          },
+          {
+            "dimension": "rounding",
+            "verdict": "unresolved",
+            "reason": "Polymarket converts Celsius and rounds to a whole Fahrenheit degree. Kalshi linked terms use full reported precision. Verify final-source granularity and instantiated units; matching displayed brackets alone does not prove matching boundaries.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "The qualifying value is converted using °F = °C × 9/5 + 32 and rounded to the nearest whole degree, with a value ending in exactly half rounded up to the next higher whole degree, and that whole Fahrenheit value determines which range contains it."
+              },
+              {
+                "venue": "kalshi",
+                "field": "terms",
+                "excerpt": "Contract resolution is based on the full precision reported by the Source Agency.",
+                "document_sha256": "7d0bc031326bf6adcf0e5b50757a9f56c4e30bf21d84e331906869d39411c5a7"
+              }
+            ]
+          },
+          {
+            "dimension": "missing_data",
+            "verdict": "conflict",
+            "reason": "If both Polymarket sources remain insufficient at its deadline it resolves the lowest bracket, while Kalshi can assign a last fair price when data is unavailable. The 44-45 bracket is not Polymarket lowest bracket. These fallback payouts need not match.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "In the event that neither source has published data sufficient to determine a temperature for the observation date by 11:59 PM ET on the day following the observation date, this market will resolve to the lowest bracket."
+              },
+              {
+                "venue": "kalshi",
+                "field": "rules_secondary",
+                "excerpt": "If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

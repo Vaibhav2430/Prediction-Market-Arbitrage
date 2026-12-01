@@ -1,0 +1,19 @@
+{
+  "prepared_at": "2026-11-25T00:57:50.070144+00:00",
+  "pair_id": "newsom-democratic-nominee-2028",
+  "status": "drafts_for_user_review",
+  "communications_sent": false,
+  "requests": [
+    {
+      "platform": "Polymarket",
+      "market_id": "559652",
+      "body": "Hello, please clarify resolution for market 559652, \u201cWill Gavin Newsom win the 2028 Democratic presidential nomination?\u201d\n\n1. If no nominee has accepted by the listed endDate (2028-11-08 04:59 UTC), does the market remain unresolved, resolve No, or follow another procedure? Is that timestamp an acceptance cutoff or only resolution eligibility?\n2. If Newsom first wins and accepts after 2028-11-07 15:00 UTC, can that still produce Yes? What is the actual final acceptance cutoff?\n3. What exact YES/NO payouts apply if the nomination process is cancelled or acceptance remains disputed? When could Unknown/50-50 apply to this particular market?\n\nPlease cite the applicable rules and any existing public market-specific clarification. If unresolved, could the markets team publish an authoritative clarification? This is a rules inquiry; I am not requesting a particular outcome."
+    },
+    {
+      "platform": "Kalshi",
+      "ticker": "KXPRESNOMD-28-GN",
+      "body": "Hello, please clarify the settlement rules for KXPRESNOMD-28-GN (Gavin Newsom, 2028 Democratic presidential nomination), including the linked PRESNOM terms.\n\n1. If nobody has won and accepted the nomination by the currently listed final expiration, 2028-11-07 15:00 UTC, what exact YES/NO payouts apply? Can expiration be extended?\n2. If Newsom first wins and accepts after that timestamp, can it affect settlement?\n3. What exact settlement procedure and possible payouts apply if the nomination process is cancelled or acceptance remains disputed? Can outcome review assign fractional payouts, a refund, or another nonbinary result?\n\nPlease cite the applicable contract provisions, current rulebook version, and any market-specific additional details. If an outcome is discretionary rather than predetermined, please identify that explicitly. This is a rules inquiry; I am not requesting a particular outcome."
+    }
+  ],
+  "approval_policy": "Replies must be evaluated against current rules and all required scenarios; support correspondence alone does not automatically approve equivalence."
+}

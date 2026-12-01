@@ -1,9 +1,9 @@
 {
-  "reviewed_at": "2026-11-25T00:48:51.252514Z",
+  "reviewed_at": "2026-11-25T01:16:28.694067+00:00",
   "pair_id": "newsom-democratic-nominee-2028",
   "status": "needs_review",
   "rules_fingerprint": "742d883ef85c2dfa251332b372a2800e3e085d82493d03951ed035591f728270",
-  "conclusion": "Public sources clarified process but did not establish equal payouts for the four exceptional cases. No new pair approved.",
+  "conclusion": "Public clarification retrieval and current rulebook verification succeeded. Kalshi rules establish discretionary fractional settlements and authority to adjust expiration, but do not fix equal cross-platform payouts for the four exceptional scenarios. A death-related rule adds another required research case. Newsom remains needs_review; no pair approved.",
   "verified_facts": [
     {
       "finding": "The two current nomination predicates still concern winning and accepting; the captured PRESNOM PDF hash is unchanged.",
@@ -31,6 +31,43 @@
       "sources": [
         "https://assets.kalshi.com/contract_terms/PRESNOM.pdf"
       ]
+    },
+    {
+      "finding": "Official Kalshi regulatory listing displayed DCM Rulebook v1.32 dated November 19, 2026. The linked PDF identifies Version 1.32; pages 62-64 were extracted and visually inspected. Earlier v1.29 links are not current authority.",
+      "sources": [
+        "https://kalshi.com/regulatory/rulebook",
+        "https://kalshi-public-docs.s3.amazonaws.com/regulatory/rulebook/Kalshi%20DCM%20Rulebook%20v.1.32.docx.pdf"
+      ],
+      "terms_sha256": "707a90e23a59821cf53af76e80cab4d5a02408ab6db26599a16e36b13e603259"
+    },
+    {
+      "finding": "Rule 6.3(c) provides last-traded-price or committee fair-allocation settlement when the expiration value or payout cannot be determined. This permits fractional outcomes; it does not prescribe one for a specific Newsom scenario.",
+      "sources": [
+        "https://kalshi-public-docs.s3.amazonaws.com/regulatory/rulebook/Kalshi%20DCM%20Rulebook%20v.1.32.docx.pdf"
+      ],
+      "pdf_pages": [
+        62
+      ]
+    },
+    {
+      "finding": "Rule 7.1 permits discretionary outcome review. Rule 7.2(b) permits expiration adjustments when circumstances such as rescheduling, cancellation or delayed source data prevent accurate expiration-value determination, with announcement on the website. The listed timestamp alone is not proof of an immutable cutoff.",
+      "sources": [
+        "https://kalshi-public-docs.s3.amazonaws.com/regulatory/rulebook/Kalshi%20DCM%20Rulebook%20v.1.32.docx.pdf"
+      ],
+      "pdf_pages": [
+        64
+      ]
+    },
+    {
+      "finding": "Rule 6.3(e) permits discretionary last-traded-price or fair-price settlement if a natural person primarily underlying a contract dies before expiration. The reviewed Newsom description has no matching express provision; its exact handling has not been established.",
+      "sources": [
+        "https://kalshi-public-docs.s3.amazonaws.com/regulatory/rulebook/Kalshi%20DCM%20Rulebook%20v.1.32.docx.pdf",
+        "https://gamma-api.polymarket.com/markets/559652"
+      ],
+      "pdf_pages": [
+        62,
+        63
+      ]
     }
   ],
   "scenario_answers": [
@@ -38,48 +75,41 @@
       "case_id": "no-acceptance",
       "polymarket_outcome": "unknown",
       "kalshi_outcome": "unknown",
-      "answer": "The general resolution guide treats end date as eligibility, not a guaranteed event cutoff; reaching it alone does not establish a No payout. https://docs.polymarket.com/concepts/resolution.md The binding terms specify terminal expiry and reserve outcome review, but the reviewed sources do not establish the exact no-accepted-nominee payout."
+      "answer": "The ordinary otherwise-No predicates are evidence for a straightforward determinate non-winning outcome, but no reviewed clarification fixes the entire no-accepted-nominee scenario across both venues. Kalshi may adjust expiration under Rule 7.2(b), and Rule 6.3(c) can apply when a payout cannot be determined. Do not infer identical treatment merely from reaching the listed timestamps."
     },
     {
       "case_id": "acceptance-between-cutoffs",
       "polymarket_outcome": "unknown",
       "kalshi_outcome": "unknown",
-      "answer": "Official documentation does not make Gamma endDate a hard acceptance cutoff. This market-specific late-acceptance treatment remains unconfirmed. https://docs.polymarket.com/concepts/resolution.md The event would follow the contractual expiration; the reviewed terms do not specify a shared cross-platform exceptional payout."
+      "answer": "Polymarket endDate is resolution eligibility, not a confirmed acceptance cutoff. Kalshi Rule 7.2(b) can adjust expiration in stated circumstances; a currently listed latest_expiration_time is not an unconditional hard cutoff. No matching market-specific late-acceptance payout was established."
     },
     {
       "case_id": "nomination-cancelled",
       "polymarket_outcome": "unknown",
       "kalshi_outcome": "unknown",
-      "answer": "No applicable cancellation clarification was verified. General dispute rules allow Unknown/50-50, but do not assign that result to this case. https://help.polymarket.com/en/articles/13364551-how-are-markets-disputed The binding contract retains outcome-review discretion. An exact cancellation settlement was not established; the latest general rulebook could not be verified."
+      "answer": "Polymarket has no returned market/question-specific clarification assigning this outcome; its general Unknown/50-50 process is not a cancellation rule. Kalshi Rule 7.2(b) permits expiration adjustment, and Rules 6.3(c)/7.1 permit discretionary settlement/review when applicable. Exact equal payouts remain unverified."
     },
     {
       "case_id": "disputed-acceptance",
       "polymarket_outcome": "unknown",
       "kalshi_outcome": "unknown",
-      "answer": "UMA dispute resolution can return a rare Unknown/50-50 result; the actual disputed-acceptance payout is not prescribed by this general documentation. https://help.polymarket.com/en/articles/13364551-how-are-markets-disputed The contract reserves a separate outcome-review process. No common predetermined resolution with UMA was established."
+      "answer": "Polymarket uses its UMA process and may rarely return Unknown/50-50. Kalshi Rules 6.3(c) and 7.1 provide independent fair-allocation/review authority. Neither source requires the two processes to assign the same result."
     }
   ],
   "retrieval_limitations": [
     {
-      "resource": "market, event and question-specific Polymarket clarifications",
-      "state": "timed_out",
-      "interpretation": "No clarification contents or absence were established.",
-      "documentation": "https://docs.polymarket.com/api-reference/markets/list-market-clarifications",
-      "filters": {
-        "market_id": "559652",
-        "event_id": "30829",
-        "question_id": "0x2c3d7e0eee6f058be3006baabf0d54a07da254ba47fe6e3e095e7990c7814700"
-      }
-    },
-    {
-      "resource": "Current Kalshi rulebook version",
-      "state": "not_verified",
-      "interpretation": "Official listing returned 429 via direct fetch and exposed no current document link in the accessible page. A secondary-discovered v1.29 URL returned 404. Older versions were not treated as current.",
-      "official_listing": "https://kalshi.com/regulatory/rulebook"
+      "resource": "Kalshi full market-specific Additional Details",
+      "state": "not_exhaustively_verified",
+      "interpretation": "The fresh market API rules_secondary is empty and the accessible public-page rendering did not expose a complete Additional Details section. This does not prove that no additional details exist.",
+      "sources": [
+        "https://external-api.kalshi.com/trade-api/v2/markets/KXPRESNOMD-28-GN",
+        "https://kalshi.com/markets/kxpresnomd/democratic-primary-winner/kxpresnomd-28?op_market_ticker=KXPRESNOMD-28-GN"
+      ]
     }
   ],
   "implementation_limitations": [
-    "The existing fingerprint covers saved contract metadata and the binding PDF, not the Polymarket bulletin board or every general platform rulebook. An unchanged fingerprint does not prove an exhaustive rules review."
+    "The existing fingerprint covers saved contract metadata and the binding PDF, not the Polymarket bulletin board or every general platform rulebook. An unchanged fingerprint does not prove an exhaustive rules review.",
+    "The seven required nomination categories and current binary/unknown/void scenario outcomes do not represent every general-rulebook contingency or discretionary fractional payoff. No expansion or approval is implied by this research-only update."
   ],
   "unsent_clarification_questions": [
     {
@@ -95,5 +125,260 @@
       "question": "What exact market-specific treatment applies to a cancelled nomination process or disputed acceptance? Identify any binding clarification or rule version."
     }
   ],
-  "communications_sent": false
+  "communications_sent": false,
+  "public_source_followup": {
+    "retrieved_at": "2026-11-25T01:16:28.694067+00:00",
+    "communications_sent": false,
+    "clarification_queries": [
+      {
+        "url": "https://gamma-api.polymarket.com/market-clarifications?market_id=559652&limit=100&offset=0",
+        "http_status": 200,
+        "count": 0,
+        "records": [],
+        "interpretation": "No entries returned for this filter at retrieval time.",
+        "pagination": "First page limit 100 returned fewer than 100 records. This is a point-in-time API result, not proof of absence from all other publication channels."
+      },
+      {
+        "url": "https://gamma-api.polymarket.com/market-clarifications?event_id=30829&limit=100&offset=0",
+        "http_status": 200,
+        "count": 8,
+        "records": [
+          {
+            "adapterAddress": "0x2F5e3684cb1F318ec51b00Edba38d79Ac2c0aA9d",
+            "clearBook": true,
+            "content": "Hunter Biden has been added as an option to this market.",
+            "createdAt": "2025-11-13T23:21:22.393012Z",
+            "eventId": 30829,
+            "id": 854,
+            "marketId": 559682,
+            "negRiskRequestId": "0x18e5be98d8543e78b97c6b9adb611165672dc56447cd0137f692624637fe8898",
+            "notifyDiscord": true,
+            "questionId": "0x2c3d7e0eee6f058be3006baabf0d54a07da254ba47fe6e3e095e7990c781471e",
+            "queuedAt": "2025-07-21T20:24:27Z",
+            "scheduledFor": "2025-07-21T20:24:27Z",
+            "showInFrontend": true,
+            "state": "success",
+            "txHash": "0x62863b96edad8fdd5513d468e7fddc0bd84a7b6889d08f8455a5772281c90b97",
+            "txTimestamp": "2025-07-21T20:24:27Z"
+          },
+          {
+            "adapterAddress": "0x2F5e3684cb1F318ec51b00Edba38d79Ac2c0aA9d",
+            "clearBook": true,
+            "content": "Beto O’Rourke has been added as an option to this market.",
+            "createdAt": "2025-11-13T23:21:26.475817Z",
+            "eventId": 30829,
+            "id": 866,
+            "marketId": 559689,
+            "negRiskRequestId": "0x77ea8cf9bcb6cec8e95961d81c599e8e189c5674d8905f02aac6db90a3a8b752",
+            "notifyDiscord": true,
+            "questionId": "0x2c3d7e0eee6f058be3006baabf0d54a07da254ba47fe6e3e095e7990c7814725",
+            "queuedAt": "2025-07-25T17:28:01Z",
+            "scheduledFor": "2025-07-25T17:28:01Z",
+            "showInFrontend": true,
+            "state": "success",
+            "txHash": "0x2c8a3c62eb64aa91fb85d800e8621bfe2de36620ad6e2d7a9b9833aae40e5848",
+            "txTimestamp": "2025-07-25T17:28:01Z"
+          },
+          {
+            "adapterAddress": "0x2F5e3684cb1F318ec51b00Edba38d79Ac2c0aA9d",
+            "clearBook": true,
+            "content": "George Clooney has been added as an option to this market.",
+            "createdAt": "2025-11-13T23:21:24.16371Z",
+            "eventId": 30829,
+            "id": 859,
+            "marketId": 559683,
+            "negRiskRequestId": "0xb4ad7ebb28d739633d1da667a0c51a410374ab6e5ea11500c071b85ca56ff527",
+            "notifyDiscord": true,
+            "questionId": "0x2c3d7e0eee6f058be3006baabf0d54a07da254ba47fe6e3e095e7990c781471f",
+            "queuedAt": "2025-07-23T18:04:11Z",
+            "scheduledFor": "2025-07-23T18:04:11Z",
+            "showInFrontend": true,
+            "state": "success",
+            "txHash": "0xf525427ed84932ee0365729ec765bd661035d20acfb7cbc9bde4207612399ea9",
+            "txTimestamp": "2025-07-23T18:04:11Z"
+          },
+          {
+            "adapterAddress": "0x2F5e3684cb1F318ec51b00Edba38d79Ac2c0aA9d",
+            "clearBook": true,
+            "content": "Chelsea Clinton has been added as an option to this market.",
+            "createdAt": "2025-11-13T23:21:24.486198Z",
+            "eventId": 30829,
+            "id": 860,
+            "marketId": 559684,
+            "negRiskRequestId": "0x6cb92d0c49e59fc9ddcf14f68880084d5629d73f1220b98fa255518907b01b09",
+            "notifyDiscord": true,
+            "questionId": "0x2c3d7e0eee6f058be3006baabf0d54a07da254ba47fe6e3e095e7990c7814720",
+            "queuedAt": "2025-07-23T18:07:03Z",
+            "scheduledFor": "2025-07-23T18:07:03Z",
+            "showInFrontend": true,
+            "state": "success",
+            "txHash": "0x5c97c870e833626c68560036a729a314d495ec3e392fb75cce398f009cf69c2d",
+            "txTimestamp": "2025-07-23T18:07:03Z"
+          },
+          {
+            "adapterAddress": "0x2F5e3684cb1F318ec51b00Edba38d79Ac2c0aA9d",
+            "clearBook": true,
+            "content": "MrBeast has been added as an option to this market.",
+            "createdAt": "2025-11-13T23:21:24.816265Z",
+            "eventId": 30829,
+            "id": 861,
+            "marketId": 559685,
+            "negRiskRequestId": "0xa81830351e6e170a08f27907226e46a30c8afb491f467a7e7ededef64cd3b05a",
+            "notifyDiscord": true,
+            "questionId": "0x2c3d7e0eee6f058be3006baabf0d54a07da254ba47fe6e3e095e7990c7814721",
+            "queuedAt": "2025-07-23T18:21:39Z",
+            "scheduledFor": "2025-07-23T18:21:39Z",
+            "showInFrontend": true,
+            "state": "success",
+            "txHash": "0xfaea31c6dd776b08a1f0ff294b73040e8e6932b81f12d9251d7b7d5e47e865e5",
+            "txTimestamp": "2025-07-23T18:21:39Z"
+          },
+          {
+            "adapterAddress": "0x2F5e3684cb1F318ec51b00Edba38d79Ac2c0aA9d",
+            "clearBook": true,
+            "content": "Dwayne 'The Rock' Johnson has been added as an option to this market.",
+            "createdAt": "2025-11-13T23:21:25.238835Z",
+            "eventId": 30829,
+            "id": 862,
+            "marketId": 559686,
+            "negRiskRequestId": "0x6550ae63dd732eea64ad4d9b2755abc59b599ee9ecf49da54fd4a6205e944a7c",
+            "notifyDiscord": true,
+            "questionId": "0x2c3d7e0eee6f058be3006baabf0d54a07da254ba47fe6e3e095e7990c7814722",
+            "queuedAt": "2025-07-23T18:28:25Z",
+            "scheduledFor": "2025-07-23T18:28:25Z",
+            "showInFrontend": true,
+            "state": "success",
+            "txHash": "0x45fd97112ff4380e449aaa9ffb2fb646d4d5b8cbf3dd3b9a9aa485a3db20b36c",
+            "txTimestamp": "2025-07-23T18:28:25Z"
+          },
+          {
+            "adapterAddress": "0x2F5e3684cb1F318ec51b00Edba38d79Ac2c0aA9d",
+            "clearBook": true,
+            "content": "Oprah Winfrey has been added as an option to this market.",
+            "createdAt": "2025-11-13T23:21:25.849187Z",
+            "eventId": 30829,
+            "id": 864,
+            "marketId": 559687,
+            "negRiskRequestId": "0xcb2c4412cfa9f543bb2d6a1422cf6b4e10cdf10b9aaafb4d92db3bd320d1b259",
+            "notifyDiscord": true,
+            "questionId": "0x2c3d7e0eee6f058be3006baabf0d54a07da254ba47fe6e3e095e7990c7814723",
+            "queuedAt": "2025-07-25T17:06:51Z",
+            "scheduledFor": "2025-07-25T17:06:51Z",
+            "showInFrontend": true,
+            "state": "success",
+            "txHash": "0x3fae38fe3fcf372ec4daa5fb8ba07a3612d75890abfa85eb8481021569fcc63a",
+            "txTimestamp": "2025-07-25T17:06:51Z"
+          },
+          {
+            "adapterAddress": "0x2F5e3684cb1F318ec51b00Edba38d79Ac2c0aA9d",
+            "clearBook": true,
+            "content": "Andrew Yang has been added as an option to this market.",
+            "createdAt": "2025-11-13T23:21:26.165544Z",
+            "eventId": 30829,
+            "id": 865,
+            "marketId": 559688,
+            "negRiskRequestId": "0x4b509a8ebae93ae3a5aa0476d954d14e875178c5146cc4d560102432bbf39c9b",
+            "notifyDiscord": true,
+            "questionId": "0x2c3d7e0eee6f058be3006baabf0d54a07da254ba47fe6e3e095e7990c7814724",
+            "queuedAt": "2025-07-25T17:13:23Z",
+            "scheduledFor": "2025-07-25T17:13:23Z",
+            "showInFrontend": true,
+            "state": "success",
+            "txHash": "0xe8ee2c784fb9f92cd395d41bd657f78d55559dc39708f7f88df86ee5578d6cff",
+            "txTimestamp": "2025-07-25T17:13:23Z"
+          }
+        ],
+        "interpretation": "All eight returned notices concern adding other candidate options; none addresses the reviewed Newsom exception scenarios.",
+        "pagination": "First page limit 100 returned fewer than 100 records. This is a point-in-time API result, not proof of absence from all other publication channels."
+      },
+      {
+        "url": "https://gamma-api.polymarket.com/market-clarifications?question_id=0x2c3d7e0eee6f058be3006baabf0d54a07da254ba47fe6e3e095e7990c7814700&limit=100&offset=0",
+        "http_status": 200,
+        "count": 0,
+        "records": [],
+        "interpretation": "No entries returned for this filter at retrieval time.",
+        "pagination": "First page limit 100 returned fewer than 100 records. This is a point-in-time API result, not proof of absence from all other publication channels."
+      }
+    ],
+    "current_rulebook": {
+      "version": "1.32",
+      "listing_date": "2026-11-19",
+      "listing_url": "https://kalshi.com/regulatory/rulebook",
+      "url": "https://kalshi-public-docs.s3.amazonaws.com/regulatory/rulebook/Kalshi%20DCM%20Rulebook%20v.1.32.docx.pdf",
+      "sha256": "707a90e23a59821cf53af76e80cab4d5a02408ab6db26599a16e36b13e603259",
+      "relevant_rules": [
+        "6.3(c)",
+        "6.3(e)",
+        "7.1",
+        "7.2(b)"
+      ],
+      "currentness_limit": "Current listing at retrieval time; future amendments must be rechecked."
+    },
+    "historical_research": {
+      "polymarket_sources": [
+        "https://gamma-api.polymarket.com/events?slug=who-will-win-the-us-2024-democratic-presidential-nomination",
+        "https://polymarket.com/event/who-will-win-the-us-2024-democratic-presidential-nomination/will-joe-biden-win-the-us-2024-democratic-presidential-nomination"
+      ],
+      "polymarket_records": [
+        {
+          "id": "240382",
+          "question": "[Single Market] Will Joe Biden win the U.S. 2024 Democratic presidential nomination?",
+          "description": "This market will resolve to “Yes” if Joe Biden wins the 2024 nomination of the Democratic Party for U.S. president. Otherwise, this market will resolve to “No”.\n\nThe resolution source for this market will be a consensus of official Democratic Party sources, including https://democrats.org/.\n\nAny replacement of the nominee before election day will not change the resolution of the market.",
+          "closed": true,
+          "outcomes": "[\"Yes\", \"No\"]",
+          "outcomePrices": "[\"0\", \"1\"]",
+          "umaResolutionStatus": "resolved",
+          "endDate": "2024-08-09T12:00:00Z"
+        },
+        {
+          "id": "240383",
+          "question": "[Single Market] Will Kamala Harris win the U.S. 2024 Democratic presidential nomination?",
+          "description": "This market will resolve to “Yes” if Kamala Harris wins the 2024 nomination of the Democratic Party for U.S. president. Otherwise, this market will resolve to “No”.\n\nThe resolution source for this market will be a consensus of official Democratic Party sources, including https://democrats.org/.\n\nAny replacement of the nominee before election day will not change the resolution of the market.",
+          "closed": true,
+          "outcomes": "[\"Yes\", \"No\"]",
+          "outcomePrices": "[\"1\", \"0\"]",
+          "umaResolutionStatus": "resolved",
+          "endDate": "2024-08-10T00:00:00Z"
+        }
+      ],
+      "interpretation": "The official page shows Biden final No and Harris final Yes; API records are resolved and consistent. These 2024 rules say wins rather than wins and accepts. They do not test cancellation, no acceptance, late acceptance or disputed acceptance for the 2028 contracts. They are background evidence, not equivalent-contract precedent.",
+      "kalshi_archive_queries": [
+        {
+          "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets?series_ticker=PRESNOMD&limit=100",
+          "http_status": 200,
+          "count": 0,
+          "cursor": ""
+        },
+        {
+          "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets?series_ticker=KXPRESNOMD&limit=100",
+          "http_status": 200,
+          "count": 0,
+          "cursor": ""
+        }
+      ],
+      "kalshi_limit": "Both bounded series queries returned empty lists. No comparable exceptional nomination settlement was verified; this does not establish none exists under another series or publication channel."
+    },
+    "registry_status": "needs_review",
+    "registry_modified": false,
+    "scenario_model_modified": false,
+    "next_action": "Keep all unresolved scenario outcomes unknown. Research candidate death before acceptance and after acceptance, and account for general-rulebook/clarification updates before any approval."
+  },
+  "additional_scenarios_requiring_review": [
+    {
+      "case_id": "candidate-death-before-acceptance",
+      "status": "unresolved",
+      "reason": "Assess interaction of Kalshi Rule 6.3(e) with the nomination contract and Polymarket outcome rules."
+    },
+    {
+      "case_id": "candidate-death-after-acceptance-before-expiration",
+      "status": "unresolved",
+      "reason": "Assess whether the nomination has already resolved, replacement-finality wording, and applicability of Rule 6.3(e); do not presume the same payout."
+    }
+  ],
+  "shortlist_implementation_followup": {
+    "date": "2026-11-30",
+    "registry_status": "needs_review",
+    "scenario_model_update": "Two unresolved death cases added; nine nomination categories now required. Six exceptional cases remain unresolved. No general-rulebook evidence was added as machine-verified source text.",
+    "approval_changed": false
+  }
 }

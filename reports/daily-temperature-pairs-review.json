@@ -1,0 +1,51 @@
+{
+  "reviewed_at": "2026-11-30T23:07:56.136366+00:00",
+  "family": "daily_temperature",
+  "discovery_scope": {
+    "polymarket": "One public-search page each for NYC and Chicago highest temperature on December 1, 2026; each returned one event with eleven temperature brackets. Selected the common 44-45°F bracket.",
+    "kalshi": "One Climate and Weather series listing, then one open-markets page (limit 100) each for KXHIGHNY and KXHIGHCHI; selected December 1 44-45°F brackets. No full-catalog coverage is claimed."
+  },
+  "findings": "Both pairs have documented observation-location/source and missing-data differences. Measurement and rounding interpretation remain unresolved. Neither was approved.",
+  "location_identity_context": [
+    {
+      "code": "CLINYC",
+      "nws_label": "Central Park NY",
+      "source": "https://forecast.weather.gov/product.php?site=NWS&issuedby=NYC&product=CLI&format=TXT&version=1&glossary=0",
+      "limitation": "NWS product context supports interpretation of the climate code; Kalshi current primary source remains The Weather Company."
+    },
+    {
+      "code": "CLIMDW",
+      "nws_label": "Chicago-Midway",
+      "source": "https://forecast.weather.gov/product.php?site=NWS&issuedby=MDW&product=CLI&format=TXT&version=1&glossary=0",
+      "limitation": "Accessible NWS page was an older March 2026 report. Used only to identify the product/location, not for current weather values or a December outcome."
+    }
+  ],
+  "polymarket_missing_question_id": "The selected NYC search record did not include questionID. Its shortlist query therefore checks market/event filters and explicitly warns that question-level clarifications were not requested.",
+  "terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "terms_sha256": "7d0bc031326bf6adcf0e5b50757a9f56c4e30bf21d84e331906869d39411c5a7",
+  "pdf_review": "Both pages extracted and visually inspected. Generic latest expiry (three months) and API instantiated latest expiry (December 8) are not treated as identical; event_cutoff remains unresolved.",
+  "pairs": [
+    {
+      "id": "december-1-chicago-high-44-45",
+      "polymarket_id": "7444530",
+      "kalshi_ticker": "KXHIGHCHI-26DEC01-B44.5",
+      "sources": [
+        "https://gamma-api.polymarket.com/markets/7444530",
+        "https://external-api.kalshi.com/trade-api/v2/markets/KXHIGHCHI-26DEC01-B44.5"
+      ]
+    },
+    {
+      "id": "december-1-nyc-high-44-45",
+      "polymarket_id": "7444342",
+      "kalshi_ticker": "KXHIGHNY-26DEC01-B44.5",
+      "sources": [
+        "https://gamma-api.polymarket.com/markets/7444342",
+        "https://external-api.kalshi.com/trade-api/v2/markets/KXHIGHNY-26DEC01-B44.5"
+      ]
+    }
+  ],
+  "approved": false,
+  "registry_modified": false,
+  "trading_performed": false,
+  "communications_sent": false
+}

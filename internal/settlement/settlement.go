@@ -13,7 +13,7 @@ import (
 	"github.com/Vaibhav2430/Prediction-Market-Arbitrage/internal/matching"
 )
 
-var required = []string{"named_candidate_accepts", "other_candidate_accepts", "replacement_after_acceptance", "no_accepted_nominee", "late_acceptance", "cancellation", "disputed_outcome"}
+var required = []string{"named_candidate_accepts", "other_candidate_accepts", "replacement_after_acceptance", "no_accepted_nominee", "late_acceptance", "cancellation", "disputed_outcome", "death_before_acceptance", "death_after_acceptance"}
 
 func RequiredCategories() []string { return append([]string{}, required...) }
 

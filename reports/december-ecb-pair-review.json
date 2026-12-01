@@ -1,0 +1,65 @@
+{
+  "reviewed_at": "2026-11-25T00:57:50.070144+00:00",
+  "polymarket_id": "4570946",
+  "kalshi_ticker": "KXCBDECISIONEU-26DEC17-HOLD",
+  "ordinary_yes_relation": "same",
+  "status": "not_equivalent_under_postponed_meeting_scenario",
+  "approved": false,
+  "ordinary_alignment": "Both appear to concern no change at the December 2026 ECB meeting. Polymarket specifies the deposit facility rate; Kalshi refers to the primary policy rate, which still requires explicit confirmation.",
+  "material_difference": "Polymarket follows the postponed meeting until the start of the next scheduled meeting. Kalshi resolves No change to Yes when the meeting is delayed past latest expiration. These are different fallback triggers.",
+  "hypothetical_counterexample": {
+    "is_observed_data": false,
+    "conditions": "The December meeting is postponed beyond Kalshi latest expiration but remains before the start of the next scheduled ECB meeting; its eventual decision changes the deposit facility rate. This assumes that rate is also the Kalshi primary policy rate.",
+    "polymarket_yes_outcome": "no",
+    "kalshi_yes_outcome": "yes",
+    "same_relation_polymarket_yes_plus_kalshi_no_nominal_payout": "0.00",
+    "same_relation_polymarket_no_plus_kalshi_yes_nominal_payout": "2.00",
+    "conclusion": "Normal no-change alignment does not establish a $1 hedge under the differing delay fallbacks."
+  },
+  "additional_uncertainties": [
+    "The API latest expiration is 2026-12-24T13:15:00Z, while the generic PDF specifies 10:00 AM ET; the exact instantiated expiration requires clarification. The counterexample assumes delay beyond either time.",
+    "Kalshi permits a hierarchy of alternative source agencies and outcome review; these have not been shown equivalent to Polymarket resolution.",
+    "Polymarket basis-point rounding differs from Kalshi small-change buckets for adjacent hike/cut contracts; this report concerns only the no-change pair."
+  ],
+  "evidence": {
+    "polymarket": {
+      "id": "4570946",
+      "question": "Will the ECB announce no change at the December 2026 meeting?",
+      "description": "This market will resolve according to the change in basis points in the deposit facility rate resulting from the December 2026 meeting of the European Central Bank, relative to the level it was prior to this meeting.\n\nThe resolution source will be official information from the European Central Bank, including the statement or release from its December 2026 meeting, scheduled for December 16-17, 2026, as listed on the official European Central Bank calendar (https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html). This market may resolve as soon as the statement or release of the European Central Bank's December 2026 meeting with relevant data is issued.\n\nIf the specified rate is defined by an upper and lower bound, the relevant change will be the change to the upper bound.\n\nIf the specified rate is changed to a level not expressed in the displayed options, the change will be rounded according to the following guidelines. Increases or decreases of less than 25 bps will be rounded to 25 bps (e.g. an increase or decrease of 10 bps would be considered to be an increase or decrease of 25 bps). Increases or decreases of greater than 25 bps will be rounded to the nearest 25 bps and will be rounded away from 0 in cases of equidistance (e.g., an increase or decrease of 37.5 bps would be considered to be an increase or decrease of 50 bps). Displayed options of \u201cIncrease\u201d or \u201cDecrease\u201d will include policy rate increases or decreases of any size.\n\nIf the specified meeting is postponed to a date and time before the start of the next scheduled meeting, this market will resolve based on the outcome of that postponed meeting. If the specified meeting is cancelled, or postponed such that no decision is announced by the start of the next scheduled meeting, this market will resolve to the \u201cNo Change\u201d bracket. Emergency changes to the specified rate not resulting from the specified meeting will not be considered.",
+      "endDate": "2026-12-17T11:59:00Z",
+      "resolutionSource": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+    },
+    "kalshi": {
+      "ticker": "KXCBDECISIONEU-26DEC17-HOLD",
+      "title": "Will the European Central Bank Maintain current rate at the December ECB Governing Council monetary policy meeting?",
+      "rules_primary": "If the European Central Bank takes the action of Maintain current rate at December ECB Governing Council monetary policy meeting, then the market resolves to Yes.",
+      "rules_secondary": "The market resolves based on the official policy rate decision announced by the central bank. For central banks with multiple policy rates, only changes to the primary policy rate count. If the meeting is cancelled or delayed past the expiration date, markets for \"No change\" resolve to Yes and all others resolve to No. Emergency rate changes between scheduled meetings do not affect resolution of contracts tied to scheduled meetings. The specific basis point ranges are inclusive (e.g., \"25-50bp\" includes both 25bp and 50bp changes).",
+      "close_time": "2026-12-17T13:14:00Z",
+      "latest_expiration_time": "2026-12-24T13:15:00Z",
+      "early_close_condition": "This market will close and expire early if the central bank announces its decision."
+    },
+    "kalshi_series": {
+      "ticker": "KXCBDECISIONEU",
+      "contract_terms_url": "https://assets.kalshi.com/contract_terms/CBDECISION.pdf",
+      "settlement_sources": [
+        {
+          "name": "European Central Bank",
+          "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html"
+        },
+        {
+          "name": "Trading Economics",
+          "url": "https://tradingeconomics.com/euro-area/interest-rate"
+        }
+      ]
+    }
+  },
+  "terms_sha256": "626886122033bbef087b2cc3b207f3512559022336b4bfca8b819a9a92bada4f",
+  "sources": [
+    "https://gamma-api.polymarket.com/markets/4570946",
+    "https://external-api.kalshi.com/trade-api/v2/markets/KXCBDECISIONEU-26DEC17-HOLD",
+    "https://external-api.kalshi.com/trade-api/v2/series/KXCBDECISIONEU",
+    "https://assets.kalshi.com/contract_terms/CBDECISION.pdf"
+  ],
+  "trading_performed": false,
+  "registry_modified": false
+}

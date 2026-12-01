@@ -65,7 +65,7 @@ func TestMissingCoverageBlocksFloor(t *testing.T) {
 	m, b := fixture()
 	m.Cases = m.Cases[:2]
 	r, err := Assess(m, b)
-	if err != nil || r.Status != "needs_review" || len(r.MissingCategories) != 5 || r.PayoutFloorKnown {
+	if err != nil || r.Status != "needs_review" || len(r.MissingCategories) != len(RequiredCategories())-2 || r.PayoutFloorKnown {
 		t.Fatalf("report=%+v err=%v", r, err)
 	}
 }
@@ -113,5 +113,14 @@ func TestUnsupportedProfileAndBlankEvidence(t *testing.T) {
 	m.Sources[0].Excerpt = "   "
 	if _, err := Assess(m, b); err == nil {
 		t.Fatal("blank evidence accepted")
+	}
+}
+
+func TestOldNominationCoverageWithoutDeathCannotClearReview(t *testing.T) {
+	m, b := fixture()
+	m.Cases = m.Cases[:len(m.Cases)-2]
+	r, err := Assess(m, b)
+	if err != nil || r.Status != "needs_review" || r.PayoutFloorKnown || len(r.MissingCategories) != 2 {
+		t.Fatalf("report=%+v err=%v", r, err)
 	}
 }

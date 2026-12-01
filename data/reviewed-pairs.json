@@ -90,7 +90,7 @@
         "pair_id": "newsom-democratic-nominee-2028",
         "rules_fingerprint": "742d883ef85c2dfa251332b372a2800e3e085d82493d03951ed035591f728270",
         "yes_relation": "same",
-        "scope": "Manual model of 2028 Democratic presidential nomination acceptance for Gavin Newsom, including replacement and exceptional timing; no automatic equivalence claim.",
+        "scope": "Manual model of 2028 Democratic presidential nomination acceptance for Gavin Newsom, including replacement and exceptional timing; no automatic equivalence claim. Includes two unresolved death contingencies identified in Kalshi general Rule 6.3(e); no claim of exhaustive coverage or modeled fractional payouts.",
         "sources": [
           {
             "id": "p-accept",
@@ -325,6 +325,36 @@
                 "k-review"
               ],
               "reason": "The contract reserves a separate outcome-review process. No common predetermined resolution with UMA was established."
+            }
+          },
+          {
+            "id": "death-before-acceptance",
+            "category": "death_before_acceptance",
+            "description": "Newsom dies before any nomination acceptance and before final settlement.",
+            "polymarket": {
+              "outcome": "unknown",
+              "evidence": [],
+              "reason": "The specific interaction of nomination, replacement-finality and death has not been verified; no matching fractional treatment is established."
+            },
+            "kalshi": {
+              "outcome": "unknown",
+              "evidence": [],
+              "reason": "General Rule 6.3(e) can permit a last-traded-price or committee fair settlement for death before expiration. Its application and timing for this nomination contract require review. Reference: https://kalshi-public-docs.s3.amazonaws.com/regulatory/rulebook/Kalshi%20DCM%20Rulebook%20v.1.32.docx.pdf"
+            }
+          },
+          {
+            "id": "death-after-acceptance",
+            "category": "death_after_acceptance",
+            "description": "Newsom accepts the nomination and dies before final settlement; applicability depends on when the contracts resolved.",
+            "polymarket": {
+              "outcome": "unknown",
+              "evidence": [],
+              "reason": "The specific interaction of nomination, replacement-finality and death has not been verified; no matching fractional treatment is established."
+            },
+            "kalshi": {
+              "outcome": "unknown",
+              "evidence": [],
+              "reason": "General Rule 6.3(e) can permit a last-traded-price or committee fair settlement for death before expiration. Its application and timing for this nomination contract require review. Reference: https://kalshi-public-docs.s3.amazonaws.com/regulatory/rulebook/Kalshi%20DCM%20Rulebook%20v.1.32.docx.pdf"
             }
           }
         ],

@@ -410,11 +410,12 @@ go run ./cmd/settlement -format json
 
 The initial supported scenario profile is `presidential_nomination`; other
 contract families need their own defined coverage profile rather than reusing
-nomination cases. The Newsom registry entry includes eight documented scenarios: first
+nomination cases. The Newsom registry entry includes ten documented scenarios: first
 acceptance by Newsom or someone else, both replacement directions, no accepted
 nominee, late acceptance between the listed terminal times, cancellation,
-and disputed acceptance. Four ordinary/replacement scenarios align in the
-manual model. Four exceptional scenarios remain unresolved, so the total
+disputed acceptance, and death before/after acceptance. Nine categories are
+required. Four ordinary/replacement scenarios align in the manual model.
+Six exceptional scenarios remain unresolved, so the total
 payout floor remains unknown and approval stays blocked. The validator never
 turns an unclear or void outcome into a $0/$1 assumption.
 
@@ -453,15 +454,26 @@ rules only. No registry file, review status, credentials or orders are modified.
 unanswered questions. The resolution guide distinguishes Polymarket end-date
 eligibility from a hard event cutoff, and its dispute documentation permits
 rare nonbinary outcomes. The table wording was corrected accordingly; four
-exceptional cases remain unresolved and the pair stays unapproved.
+original exceptional cases remain unresolved; the expanded model also includes
+two unresolved death cases and the pair stays unapproved.
 
-Market/event/question clarification requests timed out, so the report does
-not claim that no clarifications exist. The current Kalshi general rulebook
-version could not be verified; older search results were not applied as
-current authority. The contract's specific PDF was rechecked against its
-recorded hash. Pending questions are recorded for platform clarification;
-no messages have been sent. Rule fingerprints do not cover every external
-rulebook or bulletin-board update and are not an exhaustive review guarantee.
+A follow-up retrieved the public clarification API successfully: no Newsom
+market/question-specific entries and eight event-level candidate-addition notices
+were returned. None of those notices answers the exceptional settlement cases.
+This is a point-in-time API finding, not proof of absence from all channels.
+The official Kalshi listing now identifies DCM Rulebook v1.32 (November 19,
+2026). Rules 6.3(c), 6.3(e), 7.1 and 7.2 establish discretionary settlement,
+a death-related contingency, outcome review and expiration-adjustment powers.
+These provisions do not prescribe matching cross-platform payouts. Candidate
+death before/after acceptance needs additional review; it is not covered by an
+exhaustive scenario model. Finalized 2024 Polymarket nomination records have
+different wording and do not resolve these exceptional cases. Two Kalshi
+historical series queries returned no records; no absence of other precedents
+is inferred. Full market-specific Additional Details remain incompletely
+verified. No messages have been sent. Rule fingerprints do not cover every
+external rulebook or bulletin-board update and are not an exhaustive review
+guarantee. The report records sources, retrieval bounds and the rulebook hash;
+registry status and the scenario model are unchanged.
 
 `reports/november-unemployment-pair-review.json` documents an alternative
 BLS U-3 pair. Its ordinary monthly predicates align inversely, but delayed
@@ -469,3 +481,80 @@ release and revision windows differ. A hypothetical delay exposes a zero-payout
 package. The example numbers are illustrative, not observed unemployment data.
 This candidate was not approved. No matcher thresholds or approval gates were
 relaxed as a result of the research.
+
+
+## Rules-first research shortlist
+
+```sh
+# Refresh eight explicitly selected candidate pairs and rank review priorities:
+go run ./cmd/shortlist
+# Focus on the three December central-bank decisions:
+# Central-bank decision family:
+go run ./cmd/shortlist -family central_bank_decision
+# New daily-temperature family:
+go run ./cmd/shortlist -family daily_temperature
+# Full structured evidence for one pair:
+go run ./cmd/shortlist -pair-id december-fed-no-change -format json
+# Collect a new timestamped report (shell redirection writes the file):
+go run ./cmd/shortlist -format json > reports/rules-shortlist.json
+```
+
+`data/shortlist-pairs.json` is an explicit research manifest, separate from the
+approval registry. Its initial sample has December Fed, ECB and Bank of England
+no-change contracts, November CPI and unemployment threshold contracts, and the
+pending Newsom nomination pair, plus two December 1 NYC/Chicago daily-temperature
+brackets added in a later discovery pass. This is a bounded sample, not full-catalog
+coverage or a promise of equivalent markets. Use the existing topic matcher
+for discovery, then add exact candidate identities and verified event/question
+IDs to this manifest. The initial CPI/unemployment records do not supply event
+or question IDs; the command discloses those missing clarification channels.
+
+The command automatically fetches current active-market rules, Kalshi source
+metadata and linked binding terms, public Polymarket clarification pages, and
+explicitly selected general references. JSON retains original rule wording,
+clarification records (including publication/state fields), reference text for
+non-PDF documents, and PDF URL/hash identities. PDF bytes are fetched to hash
+them; PDF prose is not automatically extracted or semantically verified.
+Kalshi full market-page Additional Details and the completeness of notices
+still require manual inspection. A successful pinned rulebook fetch does not
+establish that it is the latest version; the official listing was manually
+rechecked on November 30, 2026 and still displayed DCM v1.32.
+
+The checklist separates event definition, outcome mapping, resolution source,
+event cutoff, cancellation, postponement, revisions and disputed outcomes.
+Nomination pairs additionally require death-before/after-acceptance review.
+Daily-temperature pairs additionally require station, measurement method,
+rounding, and missing-data review.
+Unreviewed dimensions remain `unresolved`. Explicit source-backed interpretations
+in the manifest are marked `aligned`, `conflict`, or `unresolved`; excerpt
+matching only checks provenance, not the truth or completeness of the analysis.
+PDF excerpts are manual transcriptions bound to the fetched document hash.
+No title-similarity score is used to infer agreement. The expanded eight-pair saved report
+records seven pairs with recognized conflicts and Newsom pending.
+`reports/daily-temperature-pairs-review.json` records the bounded discovery
+queries and station/source limitations for the new family. The airport METAR
+contracts and the Kalshi-specified climate locations/data sources differ;
+missing-data fallbacks also differ. Matching date and displayed temperature
+bracket is insufficient. These weather entries remain conflict examples,
+not approved equivalents. They are date-specific and may stop refreshing as
+active-market entries after December 1; future dates require new discovery
+and fresh review, never an automatic date/ticker substitution.
+
+Every interpretation is bound to an evidence fingerprint covering market
+snapshot fields, the assumed YES relation, returned clarifications and all
+selected reference hashes/identities. Changed evidence yields `review_stale`
+and withholds prior findings. `collection_incomplete` discloses request failures,
+repeated pages and clarification pagination caps. These states never turn into
+empty-success claims. Requests use ten-second timeouts and 4 MiB response caps;
+the command has a two-minute overall timeout, configurable with `-timeout`.
+Clarification pages are limited to 1..5 pages per filter (default 3, 100 per page).
+Partial collections still produce a report and exit with an error.
+
+Ranking puts pending reviews with complete requested collections first, then
+stale/incomplete reviews, then recognized conflicts. Within each group it uses
+unresolved/recorded-aligned checklist counts, with stable ID tie-breaking.
+This orders review work; it is not a likelihood, expected return, or approval.
+Even a fully aligned checklist remains `needs_review`. There are no price or
+order-book requests, approvals, registry writes, credentials or trading in this
+command. A future monitoring step still requires a separate defensible review
+and compatible settlement model for the relevant contract family.

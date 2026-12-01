@@ -19,14 +19,14 @@ func TestSavedNewsomModelKeepsUnresolvedCases(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if result.Status != "needs_review" || result.Aligned != 4 || result.Unresolved != 4 || result.PayoutFloorKnown {
+	if result.Status != "needs_review" || result.Aligned != 4 || result.Unresolved != 6 || result.PayoutFloorKnown {
 		t.Fatalf("report=%+v", result)
 	}
 	var out bytes.Buffer
 	if err := render(&out, result); err != nil {
 		t.Fatal(err)
 	}
-	for _, text := range []string{"no-acceptance", "acceptance-between-cutoffs", "Overall payout floor: unknown", "No registry status changed"} {
+	for _, text := range []string{"no-acceptance", "acceptance-between-cutoffs", "death-before-acceptance", "death-after-acceptance", "Overall payout floor: unknown", "No registry status changed"} {
 		if !strings.Contains(out.String(), text) {
 			t.Fatalf("missing %q", text)
 		}
