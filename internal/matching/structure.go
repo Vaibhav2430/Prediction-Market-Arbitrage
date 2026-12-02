@@ -14,17 +14,19 @@ import (
 // Facts are conservative extractions, not a semantic proof. Empty fields are
 // unknown. Evidence identifies original text used by each recognized pattern.
 type Facts struct {
-	Subject     string            `json:"subject,omitempty"`
-	Kind        string            `json:"contract_type,omitempty"`
-	Direction   string            `json:"direction,omitempty"`
-	Lower       string            `json:"lower_amount,omitempty"`
-	Upper       string            `json:"upper_amount,omitempty"`
-	Mode        string            `json:"observation_mode,omitempty"`
-	Source      string            `json:"resolution_source_family,omitempty"`
-	Measurement string            `json:"measurement,omitempty"`
-	Observation Observation       `json:"observation"`
-	Evidence    map[string]string `json:"evidence"`
-	Unknown     []string          `json:"unknown_details"`
+	ObservationPeriod string            `json:"observation_period,omitempty"`
+	Station           string            `json:"observation_station,omitempty"`
+	Subject           string            `json:"subject,omitempty"`
+	Kind              string            `json:"contract_type,omitempty"`
+	Direction         string            `json:"direction,omitempty"`
+	Lower             string            `json:"lower_amount,omitempty"`
+	Upper             string            `json:"upper_amount,omitempty"`
+	Mode              string            `json:"observation_mode,omitempty"`
+	Source            string            `json:"resolution_source_family,omitempty"`
+	Measurement       string            `json:"measurement,omitempty"`
+	Observation       Observation       `json:"observation"`
+	Evidence          map[string]string `json:"evidence"`
+	Unknown           []string          `json:"unknown_details"`
 }
 
 type Observation struct {
@@ -39,8 +41,12 @@ var amountPattern = `([0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?\s*[kKmM]?)`
 var rangePattern = regexp.MustCompile(`(?i)(?:between|from)\s*\$?` + amountPattern + `\s*(?:and|to)\s*\$?` + amountPattern)
 var labelRangePattern = regexp.MustCompile(`(?i)\$` + amountPattern + `\s*(?:to|[-–])\s*\$?` + amountPattern)
 var thresholdPattern = regexp.MustCompile(`(?i)\b(at least|at most|greater than or equal to|less than or equal to|greater than|less than|above|below|over|under|exceeds?|exceed|reach|hit|dip to)\s*\$?` + amountPattern)
-var suffixThresholdPattern = regexp.MustCompile(`(?i)\$?` + amountPattern + `\s+or\s+(above|below|higher|lower)\b`)
-var monthPattern = regexp.MustCompile(`(?i)\b(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\.?\s+([0-9]{1,2})(?:,?\s+(20[0-9]{2}))?\b`)
+var suffixThresholdPattern = regexp.MustCompile(`(?i)\$?` + amountPattern + `\s*(?:%|°[FC])?\s+or\s+(above|below|higher|lower|less|more)\b`)
+var exactPercentPattern = regexp.MustCompile(`(?i)\bbe\s+([0-9]+(?:\.[0-9]+)?)\s*%\s*\?$`)
+var percentRangePattern = regexp.MustCompile(`(?i)\bbetween\s+([0-9]+(?:\.[0-9]+)?)\s*[-–]\s*([0-9]+(?:\.[0-9]+)?)\s*%`)
+var symbolThresholdPattern = regexp.MustCompile(`([≤≥<>])\s*\$?` + amountPattern)
+var monthlyPeriodPattern = regexp.MustCompile(`(?i)\b(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\.?\s+(20[0-9]{2})\b`)
+var monthPattern = regexp.MustCompile(`(?i)\b(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\.?\s+([0-9]{1,2})\b(?:,?\s+(20[0-9]{2}))?\b`)
 var isoDayPattern = regexp.MustCompile(`\b(20[0-9]{2})-([0-9]{2})-([0-9]{2})\b`)
 var clockPattern = regexp.MustCompile(`(?i)\b([0-9]{1,2})(?::([0-9]{2}))?\s*(am|pm)?\s*(?:in\s+(?:the\s+)?)?(est|edt|et|utc|gmt)\b`)
 var negationPattern = regexp.MustCompile(`(?i)\b(not|never|won't|doesn't|isn't|cannot|can't)\b`)
@@ -81,6 +87,35 @@ func predicate(text string) (kind, direction, lower, upper, evidence string) {
 	// rather than interpreting a positive regex match inside the negation.
 	if negationPattern.MatchString(text) {
 		return
+	}
+	if exact := exactPercentPattern.FindStringSubmatch(text); len(exact) > 0 {
+		value, ok := normalizedAmount(exact[1])
+		if ok {
+			return "exact", "eq", value, "", exact[0]
+		}
+		return
+	}
+	if interval := percentRangePattern.FindStringSubmatch(text); len(interval) > 0 {
+		lo, a := normalizedAmount(interval[1])
+		hi, b := normalizedAmount(interval[2])
+		x, _ := new(big.Rat).SetString(lo)
+		y, _ := new(big.Rat).SetString(hi)
+		if a && b && x != nil && y != nil && x.Cmp(y) < 0 {
+			return "range", "between", lo, hi, interval[0]
+		}
+		return
+	}
+	symbols := symbolThresholdPattern.FindAllStringSubmatch(text, -1)
+	if len(symbols) > 1 {
+		return
+	}
+	if len(symbols) == 1 {
+		value, ok := normalizedAmount(symbols[0][2])
+		if !ok {
+			return
+		}
+		directions := map[string]string{"≤": "lte", "≥": "gte", "<": "lt", ">": "gt"}
+		return "threshold", directions[symbols[0][1]], value, "", symbols[0][0]
 	}
 	ranges := rangePattern.FindAllStringSubmatch(text, -1)
 	if len(ranges) == 0 {
@@ -132,7 +167,7 @@ func predicate(text string) (kind, direction, lower, upper, evidence string) {
 			return
 		}
 		direction = "gte"
-		if strings.EqualFold(suffix[0][2], "below") || strings.EqualFold(suffix[0][2], "lower") {
+		if strings.EqualFold(suffix[0][2], "below") || strings.EqualFold(suffix[0][2], "lower") || strings.EqualFold(suffix[0][2], "less") {
 			direction = "lte"
 		}
 		return "threshold", direction, value, "", suffix[0][0]
@@ -216,6 +251,11 @@ func Extract(c Contract) Facts {
 	}
 	if f.Measurement != "" {
 		f.Evidence["measurement"] = c.RulesPrimary
+	}
+	extractTemperature(c, &f)
+	f.ObservationPeriod = monthlyObservation(c)
+	if f.ObservationPeriod != "" {
+		f.Evidence["observation_period"] = "Title: " + c.Title + "; Primary rules: " + strings.Split(c.RulesPrimary, "\n\n")[0]
 	}
 	// Dates/clocks come from observation wording, never platform closing times.
 	// A missing year remains missing; do not invent it from a trading deadline.
@@ -333,6 +373,8 @@ func Conflicts(a, b Facts) []string {
 		}
 	}
 	different("subject", a.Subject, b.Subject)
+	different("observation_period", a.ObservationPeriod, b.ObservationPeriod)
+	different("observation_station", a.Station, b.Station)
 	different("contract_type", a.Kind, b.Kind)
 	if a.Kind != "" && a.Kind == b.Kind {
 		different("threshold", a.Lower, b.Lower)
@@ -386,4 +428,22 @@ func observationInstant(o Observation) (time.Time, bool) {
 	}
 	t, err := time.ParseInLocation("2006-1-2 15:04", fmt.Sprintf("%d-%d-%d %s", o.Year, o.Month, o.Day, o.Clock), zone)
 	return t, err == nil
+}
+
+func monthlyObservation(c Contract) string {
+	text := strings.ToLower(c.Title + " " + strings.Split(c.RulesPrimary, "\n\n")[0])
+	if !strings.Contains(text, "unemployment") && !strings.Contains(text, "inflation") && !strings.Contains(text, "consumer price index") {
+		return ""
+	}
+	values := map[string]bool{}
+	months := map[string]int{"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6, "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12}
+	for _, m := range monthlyPeriodPattern.FindAllStringSubmatch(text, -1) {
+		values[fmt.Sprintf("%s-%02d", m[2], months[strings.ToLower(m[1][:3])])] = true
+	}
+	if len(values) == 1 {
+		for v := range values {
+			return v
+		}
+	}
+	return ""
 }

@@ -98,6 +98,7 @@ func (c *Client) FetchActiveMarkets(ctx context.Context, limit, offset int) (Res
 type gammaMarket struct {
 	ID               string          `json:"id"`
 	Question         string          `json:"question"`
+	QuestionID       string          `json:"questionID"`
 	Slug             string          `json:"slug"`
 	ConditionID      string          `json:"conditionId"`
 	Active           *bool           `json:"active"`
@@ -116,7 +117,8 @@ type gammaMarket struct {
 		Exponent *int            `json:"exponent"`
 	} `json:"feeSchedule"`
 	Events []struct {
-		Title string `json:"title"`
+		ID    json.RawMessage `json:"id"`
+		Title string          `json:"title"`
 	} `json:"events"`
 }
 
@@ -173,12 +175,18 @@ func parseMarket(record json.RawMessage) (models.Market, bool, error) {
 		return market, false, fmt.Errorf("market %s missing outcomes or mismatched outcome/price/token lengths", wire.ID)
 	}
 	market = models.Market{ID: wire.ID, Question: wire.Question, Slug: wire.Slug, ConditionID: wire.ConditionID, Description: wire.Description, EndDate: wire.EndDate, ResolutionSource: wire.ResolutionSource}
+	if questionID.MatchString(wire.QuestionID) {
+		market.QuestionID = wire.QuestionID
+	}
 	market.FeesEnabled = wire.FeesEnabled
 	if wire.FeeSchedule != nil {
 		market.FeeRate = wire.FeeSchedule.Rate
 		market.FeeExponent = wire.FeeSchedule.Exponent
 	}
 	for _, event := range wire.Events {
+		if id := metadataID(event.ID); id != "" {
+			market.EventIDs = append(market.EventIDs, id)
+		}
 		if strings.TrimSpace(event.Title) != "" {
 			market.EventTitles = append(market.EventTitles, event.Title)
 		}
@@ -223,4 +231,19 @@ func parsePrice(raw json.RawMessage) (*float64, error) {
 		return nil, fmt.Errorf("expected finite price in [0,1]")
 	}
 	return &price, nil
+}
+
+// metadataID retains decimal provenance IDs without float64 conversion. Optional
+// malformed event IDs are omitted, never invented from titles or other IDs.
+func metadataID(raw json.RawMessage) string {
+	value := strings.TrimSpace(string(raw))
+	if len(value) > 0 && value[0] == '"' {
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return ""
+		}
+	}
+	if !decimalID.MatchString(value) {
+		return ""
+	}
+	return value
 }

@@ -26,6 +26,8 @@ type Market struct {
 	EndDate          string
 	ResolutionSource string
 	EventTitles      []string
+	EventIDs         []string
+	QuestionID       string
 	FeesEnabled      *bool
 	FeeRate          json.RawMessage
 	FeeExponent      *int

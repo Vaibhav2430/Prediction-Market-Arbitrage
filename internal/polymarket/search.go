@@ -70,6 +70,7 @@ func (c *Client) SearchActiveMarkets(ctx context.Context, topic string, limit, p
 	seen := map[string]bool{}
 	for i, raw := range events {
 		var event struct {
+			ID      json.RawMessage   `json:"id"`
 			Title   string            `json:"title"`
 			Markets []json.RawMessage `json:"markets"`
 		}
@@ -92,6 +93,17 @@ func (c *Client) SearchActiveMarkets(ctx context.Context, topic string, limit, p
 				continue
 			}
 			seen[market.ID] = true
+			if id := metadataID(event.ID); id != "" {
+				found := false
+				for _, existing := range market.EventIDs {
+					if id == existing {
+						found = true
+					}
+				}
+				if !found {
+					market.EventIDs = append(market.EventIDs, id)
+				}
+			}
 			if strings.TrimSpace(event.Title) != "" {
 				market.EventTitles = append(market.EventTitles, event.Title)
 			}

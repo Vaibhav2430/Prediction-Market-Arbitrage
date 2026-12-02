@@ -558,3 +558,91 @@ Even a fully aligned checklist remains `needs_review`. There are no price or
 order-book requests, approvals, registry writes, credentials or trading in this
 command. A future monitoring step still requires a separate defensible review
 and compatible settlement model for the relevant contract family.
+
+
+## Bounded multi-family discovery
+
+```sh
+# Search live catalogs, screen conflicts, and collect rules for at most 5 survivors:
+go run ./cmd/discover
+# Restrict to either a family or an individual profile:
+go run ./cmd/discover -family daily_temperature
+# Deliberately search more pages; retain any partial-response errors in the report:
+go run ./cmd/discover -family unemployment -pages 2 -scan-only
+# Full audit including rejection examples and a draft review manifest, if any:
+go run ./cmd/discover -format json > reports/discovery-scan.json
+```
+
+Unlike `shortlist`, `discover` searches new public catalog samples. The five
+profiles in `data/discovery-families.json` cover NYC/Chicago temperature,
+Bitcoin, unemployment and NBA games, using explicit related Kalshi series.
+Queries are live and not pinned to specific market IDs or observation dates.
+The default sample is one Polymarket search page (five events) and one page of
+100 Kalshi markets per profile/series, retaining at most 200 markets per venue
+and profile. Closed/invalid records, non-YES/NO outcomes, and missing or outside
+reported deadlines are omitted and counted. `-horizon` defaults to 720h, with a
+maximum of 2160h. This coarse upcoming window compares Gamma endDate with
+Kalshi close_time; it does not prove a common observation or settlement cutoff.
+Normal NBA moneylines with team-name outcomes are currently omitted because
+only explicit YES/NO contracts are supported.
+
+The matcher screens recognized source, observation-station, measurement,
+observation-date/period/time, contract-type and boundary differences before
+text ranking in this mode. Weather source declarations and two verified CLI
+location aliases are supported conservatively: CLINYC maps to Central Park
+(KNYC), and CLIMDW to Chicago-Midway (KMDW). Other CLI aliases and ambiguous
+station references remain unknown. Degree-delimited positive temperature
+ranges, explicit percentage/symbol comparisons, exact-percent outcomes and
+monthly unemployment/inflation periods are recognized. A month followed by a
+four-digit year is not interpreted as a day. Extraction is pattern-based,
+not a full semantic rules engine. Passing a filter is not agreement.
+
+This initial discovery queue assumes matching YES direction only. Recognized
+opposite directions are excluded from that queue, even if an independently
+reviewed inverted relation might be useful. Unknown direction, threshold,
+source or timing remains an explicit review gap; it is not inferred from a
+shared title or a platform closing timestamp. For each profile JSON reports
+comparison counts, rejection reason counts and up to 20 rejected examples with
+parsed facts and source wording. Counts can exceed textual candidates because
+rule screening runs first. Different reasons may apply to the same pair.
+
+Existing exact ID pairs in `data/shortlist-pairs.json` are excluded from the
+*new* queue as already tracked, including pending pairs. This is deduplication,
+not a declaration that an old conflict is still current. Refresh those pairs
+with `shortlist`; existing reviews and approvals are never modified by
+`discover`. Other threshold/date combinations are not suppressed merely because
+they share a series with a previously reviewed pair.
+
+At most 50 textual survivors per profile are retained, then deduplicated across
+profiles and ordered by the number of unparsed fact fields, lexical overlap,
+and stable IDs. The top `-top` candidates (default 5, maximum 10) generate a
+separate draft shortlist with no recorded positive review. Event and question
+IDs are retained from API search metadata, without guessing missing IDs.
+Unless `-scan-only` is set, their current rules, linked terms identity,
+clarifications and selected general references are collected using the existing
+shortlist collector. Even a complete collection remains `needs_review` with
+unresolved scenario checks. There are no prices or order-book requests.
+
+The command only writes stdout. JSON contains `draft_shortlist` and
+`collected_evidence` when there are candidates; when none survive those fields
+are omitted rather than emitting an invalid empty manifest. Nothing is appended
+to saved shortlists or approval registries automatically. A later approval and
+settlement-model review remain separate work.
+
+Every request retains the existing ten-second timeout and 4 MiB response limit.
+The command has a three-minute overall timeout. Page bounds (1..3), market caps,
+continuation cursors, omitted records and partial failures are disclosed;
+failed requests produce a partial report and a nonzero exit. Coverage warnings
+set `incomplete=true` even when all requested responses succeeded. The API has
+been observed returning pagination with `hasMore=true` but no events array on a
+later weather page. That response remains a visible collection error, not an
+empty end-of-catalog result; increasing page bounds is an explicit choice.
+
+`reports/discovery-scan.json` records the first corrected default live sample:
+five profiles, 5,994 cross-pairs screened, 5,951 recognized conflicts under the
+same-direction hypothesis, one already tracked pair, and no new review
+candidates. Remaining comparisons failed the text/shared-term threshold. The
+sample had no request errors but did have bounded-coverage warnings. This
+neither establishes full-catalog absence of overlapping contracts nor verifies
+any arbitrage opportunity. Broaden profiles deliberately rather than relaxing
+known rule conflicts just to populate the queue.

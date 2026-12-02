@@ -64,6 +64,9 @@ type Options struct {
 	Threshold float64
 	Top       int
 	Query     string
+	// Already tracked pairs are omitted from the new-review queue, not declared equivalent or currently conflicting.
+	TrackedPairs map[string]bool
+	RulesFirst   bool
 }
 
 type prepared struct {
@@ -75,10 +78,23 @@ type prepared struct {
 // Find returns the best bounded set and the total number above the threshold.
 // Rankings use lexical Dice overlap after rejecting recognized structured
 // conflicts. Unparsed details remain warnings; no pair is automatically approved.
+type Rejection struct {
+	PolymarketID    string   `json:"polymarket_id"`
+	KalshiID        string   `json:"kalshi_id"`
+	Reasons         []string `json:"reasons"`
+	PolymarketFacts Facts    `json:"polymarket_facts"`
+	KalshiFacts     Facts    `json:"kalshi_facts"`
+}
+
+func PairKey(polyID, kalshiID string) string { return polyID + "\x00" + kalshiID }
+
 type FilterStats struct {
-	TextCandidates   int            `json:"text_candidates"`
-	RejectedPairs    int            `json:"rejected_pairs"`
-	RejectionReasons map[string]int `json:"rejection_reasons"`
+	ComparedPairs     int            `json:"compared_pairs"`
+	TrackedPairs      int            `json:"already_tracked_pairs"`
+	RejectionExamples []Rejection    `json:"rejection_examples"`
+	TextCandidates    int            `json:"text_candidates"`
+	RejectedPairs     int            `json:"rejected_pairs"`
+	RejectionReasons  map[string]int `json:"rejection_reasons"`
 }
 
 func Find(ctx context.Context, poly, kal []Contract, options Options) ([]Candidate, int, error) {
@@ -87,7 +103,7 @@ func Find(ctx context.Context, poly, kal []Contract, options Options) ([]Candida
 }
 
 func FindDetailed(ctx context.Context, poly, kal []Contract, options Options) ([]Candidate, int, FilterStats, error) {
-	stats := FilterStats{RejectionReasons: map[string]int{}}
+	stats := FilterStats{RejectionReasons: map[string]int{}, RejectionExamples: []Rejection{}}
 	if math.IsNaN(options.Threshold) || math.IsInf(options.Threshold, 0) || options.Threshold <= 0 || options.Threshold > 1 || options.Top < 1 || options.Top > 50 {
 		return nil, 0, stats, fmt.Errorf("threshold must be in (0,1] and top must be 1..50")
 	}
@@ -110,6 +126,16 @@ func FindDetailed(ctx context.Context, poly, kal []Contract, options Options) ([
 			if err := ctx.Err(); err != nil {
 				return nil, 0, stats, err
 			}
+			stats.ComparedPairs++
+			conflicts := Conflicts(a.facts, b.facts)
+			if options.RulesFirst && options.TrackedPairs[PairKey(a.contract.ID, b.contract.ID)] {
+				stats.TrackedPairs++
+				continue
+			}
+			if options.RulesFirst && len(conflicts) > 0 {
+				recordRejection(&stats, a, b, conflicts)
+				continue
+			}
 			titleScore, titleShared := similarity(a.title, b.title)
 			contextScore, contextShared := similarity(a.context, b.context)
 			score, shared := titleScore, titleShared
@@ -120,12 +146,12 @@ func FindDetailed(ctx context.Context, poly, kal []Contract, options Options) ([
 				continue
 			}
 			stats.TextCandidates++
-			conflicts := Conflicts(a.facts, b.facts)
-			if len(conflicts) > 0 {
-				stats.RejectedPairs++
-				for _, reason := range conflicts {
-					stats.RejectionReasons[reason]++
-				}
+			if options.TrackedPairs[PairKey(a.contract.ID, b.contract.ID)] {
+				stats.TrackedPairs++
+				continue
+			}
+			if !options.RulesFirst && len(conflicts) > 0 {
+				recordRejection(&stats, a, b, conflicts)
 				continue
 			}
 			total++
@@ -276,4 +302,14 @@ func reviewWarnings(p, k Contract) []string {
 		warnings = append(warnings, "Polymarket resolution source is missing; consult the original contract.")
 	}
 	return warnings
+}
+
+func recordRejection(stats *FilterStats, a, b prepared, reasons []string) {
+	stats.RejectedPairs++
+	if len(stats.RejectionExamples) < 20 {
+		stats.RejectionExamples = append(stats.RejectionExamples, Rejection{a.contract.ID, b.contract.ID, reasons, a.facts, b.facts})
+	}
+	for _, reason := range reasons {
+		stats.RejectionReasons[reason]++
+	}
 }
