@@ -1,0 +1,1472 @@
+{
+  "mode": "read_only_bounded_discovery",
+  "generated_at": "2026-12-02T21:22:18.799297Z",
+  "reported_deadline_from": "2026-12-02T21:22:18.799297Z",
+  "reported_deadline_to": "2027-01-01T21:22:18.799297Z",
+  "note": "Pattern-based same-YES-direction screening only, not equivalence or a full-catalog search. Date window filters platform-reported deadlines, not proven event cutoffs. Unknown facts remain unresolved; inverted equivalents and lower-ranked/unsampled markets may be missed. No pricing, approval, registry changes or trading.",
+  "samples": [
+    {
+      "profile": {
+        "id": "fed-decisions",
+        "family": "central_bank_decision",
+        "polymarket_query": "Fed decision",
+        "kalshi_series": [
+          "KXFEDDECISION"
+        ]
+      },
+      "polymarket_markets": 5,
+      "kalshi_markets": 5,
+      "polymarket_pages": 1,
+      "kalshi_pages": 1,
+      "unsupported_family_omitted": 5,
+      "non_yes_no_omitted": 0,
+      "outside_or_missing_reported_deadline": 60,
+      "next_search_page": 2,
+      "search_has_more": true,
+      "kalshi_series_cursors": {
+        "KXFEDDECISION": ""
+      },
+      "market_cap_reached": false,
+      "filters": {
+        "compared_pairs": 25,
+        "already_tracked_pairs": 1,
+        "rejection_examples": [
+          {
+            "polymarket_id": "3215005",
+            "kalshi_id": "KXFEDDECISION-26DEC-H26",
+            "reasons": [
+              "direction",
+              "fed_action",
+              "fed_basis_points",
+              "fed_boundary",
+              "fed_exception_policy",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "cut",
+                "basis_points": "50",
+                "boundary": "gte",
+                "instrument": "target_range_upper_bound",
+                "exception_policy": "next_meeting_no_statement_hold",
+                "rounding_policy": "round_up_25bps"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "cut:gte",
+              "lower_amount": "50",
+              "resolution_source_family": "federalreserve.gov",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.\n",
+                "fed_rounding": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+                "fed_title": "Will the Fed decrease interest rates by 50+ bps after the December 2026 meeting?",
+                "resolution_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "observation mode",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "hike",
+                "basis_points": "25",
+                "boundary": "gt",
+                "exception_policy": "scheduled_date_cancellation_hold"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "hike:gt",
+              "lower_amount": "25",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "If the Federal Reserve does a Hike of   25bps on December 09, 2026, then the market resolves to Yes.\nThe outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike   25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+                "fed_title": "Will the Federal Reserve Hike rates by \u003e25bps at their December 2026 meeting?",
+                "predicate": "title: \u003e25"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "Fed rate instrument",
+                "Fed rounding policy",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "3215005",
+            "kalshi_id": "KXFEDDECISION-26DEC-H25",
+            "reasons": [
+              "direction",
+              "fed_action",
+              "fed_basis_points",
+              "fed_boundary",
+              "fed_exception_policy",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "cut",
+                "basis_points": "50",
+                "boundary": "gte",
+                "instrument": "target_range_upper_bound",
+                "exception_policy": "next_meeting_no_statement_hold",
+                "rounding_policy": "round_up_25bps"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "cut:gte",
+              "lower_amount": "50",
+              "resolution_source_family": "federalreserve.gov",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.\n",
+                "fed_rounding": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+                "fed_title": "Will the Fed decrease interest rates by 50+ bps after the December 2026 meeting?",
+                "resolution_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "observation mode",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "hike",
+                "basis_points": "25",
+                "boundary": "eq",
+                "exception_policy": "scheduled_date_cancellation_hold"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "hike:eq",
+              "lower_amount": "25",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "If the Federal Reserve does a Hike of 25bps on December 09, 2026, then the market resolves to Yes.\nThe outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike   25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+                "fed_title": "Will the Federal Reserve Hike rates by 25bps at their December 2026 meeting?"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "Fed rate instrument",
+                "Fed rounding policy",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "3215005",
+            "kalshi_id": "KXFEDDECISION-26DEC-H0",
+            "reasons": [
+              "direction",
+              "fed_action",
+              "fed_basis_points",
+              "fed_boundary",
+              "fed_exception_policy",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "cut",
+                "basis_points": "50",
+                "boundary": "gte",
+                "instrument": "target_range_upper_bound",
+                "exception_policy": "next_meeting_no_statement_hold",
+                "rounding_policy": "round_up_25bps"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "cut:gte",
+              "lower_amount": "50",
+              "resolution_source_family": "federalreserve.gov",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.\n",
+                "fed_rounding": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+                "fed_title": "Will the Fed decrease interest rates by 50+ bps after the December 2026 meeting?",
+                "resolution_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "observation mode",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "hold",
+                "basis_points": "0",
+                "boundary": "eq",
+                "exception_policy": "scheduled_date_cancellation_hold"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "hold:eq",
+              "lower_amount": "0",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "If the Federal Reserve does a Hike of 0bps on December 09, 2026, then the market resolves to Yes.\nThe outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike   25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+                "fed_title": "Will the Federal Reserve Hike rates by 0bps at their December 2026 meeting?"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "Fed rate instrument",
+                "Fed rounding policy",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "3215005",
+            "kalshi_id": "KXFEDDECISION-26DEC-C26",
+            "reasons": [
+              "direction",
+              "fed_basis_points",
+              "fed_boundary",
+              "fed_exception_policy",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "cut",
+                "basis_points": "50",
+                "boundary": "gte",
+                "instrument": "target_range_upper_bound",
+                "exception_policy": "next_meeting_no_statement_hold",
+                "rounding_policy": "round_up_25bps"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "cut:gte",
+              "lower_amount": "50",
+              "resolution_source_family": "federalreserve.gov",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.\n",
+                "fed_rounding": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+                "fed_title": "Will the Fed decrease interest rates by 50+ bps after the December 2026 meeting?",
+                "resolution_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "observation mode",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "cut",
+                "basis_points": "25",
+                "boundary": "gt",
+                "exception_policy": "scheduled_date_cancellation_hold"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "cut:gt",
+              "lower_amount": "25",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "If the Federal Reserve does a Cut of   25bps on December 09, 2026, then the market resolves to Yes.\nThe outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike   25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+                "fed_title": "Will the Federal Reserve Cut rates by \u003e25bps at their December 2026 meeting?",
+                "predicate": "title: \u003e25"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "Fed rate instrument",
+                "Fed rounding policy",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "3215005",
+            "kalshi_id": "KXFEDDECISION-26DEC-C25",
+            "reasons": [
+              "direction",
+              "fed_basis_points",
+              "fed_boundary",
+              "fed_exception_policy",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "cut",
+                "basis_points": "50",
+                "boundary": "gte",
+                "instrument": "target_range_upper_bound",
+                "exception_policy": "next_meeting_no_statement_hold",
+                "rounding_policy": "round_up_25bps"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "cut:gte",
+              "lower_amount": "50",
+              "resolution_source_family": "federalreserve.gov",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.\n",
+                "fed_rounding": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+                "fed_title": "Will the Fed decrease interest rates by 50+ bps after the December 2026 meeting?",
+                "resolution_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "observation mode",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "cut",
+                "basis_points": "25",
+                "boundary": "eq",
+                "exception_policy": "scheduled_date_cancellation_hold"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "cut:eq",
+              "lower_amount": "25",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "If the Federal Reserve does a Cut of 25bps on December 09, 2026, then the market resolves to Yes.\nThe outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike   25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+                "fed_title": "Will the Federal Reserve Cut rates by 25bps at their December 2026 meeting?"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "Fed rate instrument",
+                "Fed rounding policy",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "3215006",
+            "kalshi_id": "KXFEDDECISION-26DEC-H26",
+            "reasons": [
+              "direction",
+              "fed_action",
+              "fed_boundary",
+              "fed_exception_policy"
+            ],
+            "polymarket_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "cut",
+                "basis_points": "25",
+                "boundary": "eq",
+                "instrument": "target_range_upper_bound",
+                "exception_policy": "next_meeting_no_statement_hold",
+                "rounding_policy": "round_up_25bps"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "cut:eq",
+              "lower_amount": "25",
+              "resolution_source_family": "federalreserve.gov",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.\n",
+                "fed_rounding": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+                "fed_title": "Will the Fed decrease interest rates by 25 bps after the December 2026 meeting?",
+                "resolution_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "observation mode",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "hike",
+                "basis_points": "25",
+                "boundary": "gt",
+                "exception_policy": "scheduled_date_cancellation_hold"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "hike:gt",
+              "lower_amount": "25",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "If the Federal Reserve does a Hike of   25bps on December 09, 2026, then the market resolves to Yes.\nThe outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike   25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+                "fed_title": "Will the Federal Reserve Hike rates by \u003e25bps at their December 2026 meeting?",
+                "predicate": "title: \u003e25"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "Fed rate instrument",
+                "Fed rounding policy",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "3215006",
+            "kalshi_id": "KXFEDDECISION-26DEC-H25",
+            "reasons": [
+              "direction",
+              "fed_action",
+              "fed_exception_policy"
+            ],
+            "polymarket_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "cut",
+                "basis_points": "25",
+                "boundary": "eq",
+                "instrument": "target_range_upper_bound",
+                "exception_policy": "next_meeting_no_statement_hold",
+                "rounding_policy": "round_up_25bps"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "cut:eq",
+              "lower_amount": "25",
+              "resolution_source_family": "federalreserve.gov",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.\n",
+                "fed_rounding": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+                "fed_title": "Will the Fed decrease interest rates by 25 bps after the December 2026 meeting?",
+                "resolution_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "observation mode",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "hike",
+                "basis_points": "25",
+                "boundary": "eq",
+                "exception_policy": "scheduled_date_cancellation_hold"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "hike:eq",
+              "lower_amount": "25",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "If the Federal Reserve does a Hike of 25bps on December 09, 2026, then the market resolves to Yes.\nThe outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike   25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+                "fed_title": "Will the Federal Reserve Hike rates by 25bps at their December 2026 meeting?"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "Fed rate instrument",
+                "Fed rounding policy",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "3215006",
+            "kalshi_id": "KXFEDDECISION-26DEC-H0",
+            "reasons": [
+              "direction",
+              "fed_action",
+              "fed_basis_points",
+              "fed_exception_policy",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "cut",
+                "basis_points": "25",
+                "boundary": "eq",
+                "instrument": "target_range_upper_bound",
+                "exception_policy": "next_meeting_no_statement_hold",
+                "rounding_policy": "round_up_25bps"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "cut:eq",
+              "lower_amount": "25",
+              "resolution_source_family": "federalreserve.gov",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.\n",
+                "fed_rounding": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+                "fed_title": "Will the Fed decrease interest rates by 25 bps after the December 2026 meeting?",
+                "resolution_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "observation mode",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "hold",
+                "basis_points": "0",
+                "boundary": "eq",
+                "exception_policy": "scheduled_date_cancellation_hold"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "hold:eq",
+              "lower_amount": "0",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "If the Federal Reserve does a Hike of 0bps on December 09, 2026, then the market resolves to Yes.\nThe outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike   25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+                "fed_title": "Will the Federal Reserve Hike rates by 0bps at their December 2026 meeting?"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "Fed rate instrument",
+                "Fed rounding policy",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "3215006",
+            "kalshi_id": "KXFEDDECISION-26DEC-C26",
+            "reasons": [
+              "direction",
+              "fed_boundary",
+              "fed_exception_policy"
+            ],
+            "polymarket_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "cut",
+                "basis_points": "25",
+                "boundary": "eq",
+                "instrument": "target_range_upper_bound",
+                "exception_policy": "next_meeting_no_statement_hold",
+                "rounding_policy": "round_up_25bps"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "cut:eq",
+              "lower_amount": "25",
+              "resolution_source_family": "federalreserve.gov",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.\n",
+                "fed_rounding": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+                "fed_title": "Will the Fed decrease interest rates by 25 bps after the December 2026 meeting?",
+                "resolution_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "observation mode",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "cut",
+                "basis_points": "25",
+                "boundary": "gt",
+                "exception_policy": "scheduled_date_cancellation_hold"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "cut:gt",
+              "lower_amount": "25",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "If the Federal Reserve does a Cut of   25bps on December 09, 2026, then the market resolves to Yes.\nThe outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike   25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+                "fed_title": "Will the Federal Reserve Cut rates by \u003e25bps at their December 2026 meeting?",
+                "predicate": "title: \u003e25"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "Fed rate instrument",
+                "Fed rounding policy",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "3215006",
+            "kalshi_id": "KXFEDDECISION-26DEC-C25",
+            "reasons": [
+              "fed_exception_policy"
+            ],
+            "polymarket_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "cut",
+                "basis_points": "25",
+                "boundary": "eq",
+                "instrument": "target_range_upper_bound",
+                "exception_policy": "next_meeting_no_statement_hold",
+                "rounding_policy": "round_up_25bps"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "cut:eq",
+              "lower_amount": "25",
+              "resolution_source_family": "federalreserve.gov",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.\n",
+                "fed_rounding": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+                "fed_title": "Will the Fed decrease interest rates by 25 bps after the December 2026 meeting?",
+                "resolution_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "observation mode",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "cut",
+                "basis_points": "25",
+                "boundary": "eq",
+                "exception_policy": "scheduled_date_cancellation_hold"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "cut:eq",
+              "lower_amount": "25",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "If the Federal Reserve does a Cut of 25bps on December 09, 2026, then the market resolves to Yes.\nThe outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike   25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+                "fed_title": "Will the Federal Reserve Cut rates by 25bps at their December 2026 meeting?"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "Fed rate instrument",
+                "Fed rounding policy",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "3215007",
+            "kalshi_id": "KXFEDDECISION-26DEC-H26",
+            "reasons": [
+              "direction",
+              "fed_action",
+              "fed_basis_points",
+              "fed_boundary",
+              "fed_exception_policy",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "hold",
+                "basis_points": "0",
+                "boundary": "eq",
+                "instrument": "target_range_upper_bound",
+                "exception_policy": "next_meeting_no_statement_hold",
+                "rounding_policy": "round_up_25bps"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "hold:eq",
+              "lower_amount": "0",
+              "resolution_source_family": "federalreserve.gov",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.\n",
+                "fed_rounding": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+                "fed_title": "Will there be no change in Fed interest rates after the December 2026 meeting?",
+                "resolution_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "observation mode",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "hike",
+                "basis_points": "25",
+                "boundary": "gt",
+                "exception_policy": "scheduled_date_cancellation_hold"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "hike:gt",
+              "lower_amount": "25",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "If the Federal Reserve does a Hike of   25bps on December 09, 2026, then the market resolves to Yes.\nThe outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike   25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+                "fed_title": "Will the Federal Reserve Hike rates by \u003e25bps at their December 2026 meeting?",
+                "predicate": "title: \u003e25"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "Fed rate instrument",
+                "Fed rounding policy",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "3215007",
+            "kalshi_id": "KXFEDDECISION-26DEC-H25",
+            "reasons": [
+              "direction",
+              "fed_action",
+              "fed_basis_points",
+              "fed_exception_policy",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "hold",
+                "basis_points": "0",
+                "boundary": "eq",
+                "instrument": "target_range_upper_bound",
+                "exception_policy": "next_meeting_no_statement_hold",
+                "rounding_policy": "round_up_25bps"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "hold:eq",
+              "lower_amount": "0",
+              "resolution_source_family": "federalreserve.gov",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.\n",
+                "fed_rounding": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+                "fed_title": "Will there be no change in Fed interest rates after the December 2026 meeting?",
+                "resolution_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "observation mode",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "hike",
+                "basis_points": "25",
+                "boundary": "eq",
+                "exception_policy": "scheduled_date_cancellation_hold"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "hike:eq",
+              "lower_amount": "25",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "If the Federal Reserve does a Hike of 25bps on December 09, 2026, then the market resolves to Yes.\nThe outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike   25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+                "fed_title": "Will the Federal Reserve Hike rates by 25bps at their December 2026 meeting?"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "Fed rate instrument",
+                "Fed rounding policy",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "3215007",
+            "kalshi_id": "KXFEDDECISION-26DEC-C26",
+            "reasons": [
+              "direction",
+              "fed_action",
+              "fed_basis_points",
+              "fed_boundary",
+              "fed_exception_policy",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "hold",
+                "basis_points": "0",
+                "boundary": "eq",
+                "instrument": "target_range_upper_bound",
+                "exception_policy": "next_meeting_no_statement_hold",
+                "rounding_policy": "round_up_25bps"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "hold:eq",
+              "lower_amount": "0",
+              "resolution_source_family": "federalreserve.gov",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.\n",
+                "fed_rounding": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+                "fed_title": "Will there be no change in Fed interest rates after the December 2026 meeting?",
+                "resolution_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "observation mode",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "cut",
+                "basis_points": "25",
+                "boundary": "gt",
+                "exception_policy": "scheduled_date_cancellation_hold"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "cut:gt",
+              "lower_amount": "25",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "If the Federal Reserve does a Cut of   25bps on December 09, 2026, then the market resolves to Yes.\nThe outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike   25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+                "fed_title": "Will the Federal Reserve Cut rates by \u003e25bps at their December 2026 meeting?",
+                "predicate": "title: \u003e25"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "Fed rate instrument",
+                "Fed rounding policy",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "3215007",
+            "kalshi_id": "KXFEDDECISION-26DEC-C25",
+            "reasons": [
+              "direction",
+              "fed_action",
+              "fed_basis_points",
+              "fed_exception_policy",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "hold",
+                "basis_points": "0",
+                "boundary": "eq",
+                "instrument": "target_range_upper_bound",
+                "exception_policy": "next_meeting_no_statement_hold",
+                "rounding_policy": "round_up_25bps"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "hold:eq",
+              "lower_amount": "0",
+              "resolution_source_family": "federalreserve.gov",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.\n",
+                "fed_rounding": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+                "fed_title": "Will there be no change in Fed interest rates after the December 2026 meeting?",
+                "resolution_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "observation mode",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "cut",
+                "basis_points": "25",
+                "boundary": "eq",
+                "exception_policy": "scheduled_date_cancellation_hold"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "cut:eq",
+              "lower_amount": "25",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "If the Federal Reserve does a Cut of 25bps on December 09, 2026, then the market resolves to Yes.\nThe outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike   25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+                "fed_title": "Will the Federal Reserve Cut rates by 25bps at their December 2026 meeting?"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "Fed rate instrument",
+                "Fed rounding policy",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "3215008",
+            "kalshi_id": "KXFEDDECISION-26DEC-H26",
+            "reasons": [
+              "direction",
+              "fed_boundary",
+              "fed_exception_policy"
+            ],
+            "polymarket_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "hike",
+                "basis_points": "25",
+                "boundary": "eq",
+                "instrument": "target_range_upper_bound",
+                "exception_policy": "next_meeting_no_statement_hold",
+                "rounding_policy": "round_up_25bps"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "hike:eq",
+              "lower_amount": "25",
+              "resolution_source_family": "federalreserve.gov",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.\n",
+                "fed_rounding": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+                "fed_title": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
+                "resolution_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "observation mode",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "hike",
+                "basis_points": "25",
+                "boundary": "gt",
+                "exception_policy": "scheduled_date_cancellation_hold"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "hike:gt",
+              "lower_amount": "25",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "If the Federal Reserve does a Hike of   25bps on December 09, 2026, then the market resolves to Yes.\nThe outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike   25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+                "fed_title": "Will the Federal Reserve Hike rates by \u003e25bps at their December 2026 meeting?",
+                "predicate": "title: \u003e25"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "Fed rate instrument",
+                "Fed rounding policy",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "3215008",
+            "kalshi_id": "KXFEDDECISION-26DEC-H25",
+            "reasons": [
+              "fed_exception_policy"
+            ],
+            "polymarket_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "hike",
+                "basis_points": "25",
+                "boundary": "eq",
+                "instrument": "target_range_upper_bound",
+                "exception_policy": "next_meeting_no_statement_hold",
+                "rounding_policy": "round_up_25bps"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "hike:eq",
+              "lower_amount": "25",
+              "resolution_source_family": "federalreserve.gov",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.\n",
+                "fed_rounding": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+                "fed_title": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
+                "resolution_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "observation mode",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "hike",
+                "basis_points": "25",
+                "boundary": "eq",
+                "exception_policy": "scheduled_date_cancellation_hold"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "hike:eq",
+              "lower_amount": "25",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "If the Federal Reserve does a Hike of 25bps on December 09, 2026, then the market resolves to Yes.\nThe outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike   25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+                "fed_title": "Will the Federal Reserve Hike rates by 25bps at their December 2026 meeting?"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "Fed rate instrument",
+                "Fed rounding policy",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "3215008",
+            "kalshi_id": "KXFEDDECISION-26DEC-H0",
+            "reasons": [
+              "direction",
+              "fed_action",
+              "fed_basis_points",
+              "fed_exception_policy",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "hike",
+                "basis_points": "25",
+                "boundary": "eq",
+                "instrument": "target_range_upper_bound",
+                "exception_policy": "next_meeting_no_statement_hold",
+                "rounding_policy": "round_up_25bps"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "hike:eq",
+              "lower_amount": "25",
+              "resolution_source_family": "federalreserve.gov",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.\n",
+                "fed_rounding": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+                "fed_title": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
+                "resolution_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "observation mode",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "hold",
+                "basis_points": "0",
+                "boundary": "eq",
+                "exception_policy": "scheduled_date_cancellation_hold"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "hold:eq",
+              "lower_amount": "0",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "If the Federal Reserve does a Hike of 0bps on December 09, 2026, then the market resolves to Yes.\nThe outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike   25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+                "fed_title": "Will the Federal Reserve Hike rates by 0bps at their December 2026 meeting?"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "Fed rate instrument",
+                "Fed rounding policy",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "3215008",
+            "kalshi_id": "KXFEDDECISION-26DEC-C26",
+            "reasons": [
+              "direction",
+              "fed_action",
+              "fed_boundary",
+              "fed_exception_policy"
+            ],
+            "polymarket_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "hike",
+                "basis_points": "25",
+                "boundary": "eq",
+                "instrument": "target_range_upper_bound",
+                "exception_policy": "next_meeting_no_statement_hold",
+                "rounding_policy": "round_up_25bps"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "hike:eq",
+              "lower_amount": "25",
+              "resolution_source_family": "federalreserve.gov",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.\n",
+                "fed_rounding": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+                "fed_title": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
+                "resolution_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "observation mode",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "cut",
+                "basis_points": "25",
+                "boundary": "gt",
+                "exception_policy": "scheduled_date_cancellation_hold"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "cut:gt",
+              "lower_amount": "25",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "If the Federal Reserve does a Cut of   25bps on December 09, 2026, then the market resolves to Yes.\nThe outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike   25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+                "fed_title": "Will the Federal Reserve Cut rates by \u003e25bps at their December 2026 meeting?",
+                "predicate": "title: \u003e25"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "Fed rate instrument",
+                "Fed rounding policy",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "3215008",
+            "kalshi_id": "KXFEDDECISION-26DEC-C25",
+            "reasons": [
+              "direction",
+              "fed_action",
+              "fed_exception_policy"
+            ],
+            "polymarket_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "hike",
+                "basis_points": "25",
+                "boundary": "eq",
+                "instrument": "target_range_upper_bound",
+                "exception_policy": "next_meeting_no_statement_hold",
+                "rounding_policy": "round_up_25bps"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "hike:eq",
+              "lower_amount": "25",
+              "resolution_source_family": "federalreserve.gov",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.\n",
+                "fed_rounding": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+                "fed_title": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
+                "resolution_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "observation mode",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "cut",
+                "basis_points": "25",
+                "boundary": "eq",
+                "exception_policy": "scheduled_date_cancellation_hold"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "cut:eq",
+              "lower_amount": "25",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "If the Federal Reserve does a Cut of 25bps on December 09, 2026, then the market resolves to Yes.\nThe outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike   25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+                "fed_title": "Will the Federal Reserve Cut rates by 25bps at their December 2026 meeting?"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "Fed rate instrument",
+                "Fed rounding policy",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "3215009",
+            "kalshi_id": "KXFEDDECISION-26DEC-H26",
+            "reasons": [
+              "direction",
+              "fed_basis_points",
+              "fed_boundary",
+              "fed_exception_policy",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "hike",
+                "basis_points": "50",
+                "boundary": "gte",
+                "instrument": "target_range_upper_bound",
+                "exception_policy": "next_meeting_no_statement_hold",
+                "rounding_policy": "round_up_25bps"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "hike:gte",
+              "lower_amount": "50",
+              "resolution_source_family": "federalreserve.gov",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.\n",
+                "fed_rounding": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+                "fed_title": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?",
+                "resolution_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "observation mode",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "fed_decision": {
+                "meeting": "2026-12",
+                "action": "hike",
+                "basis_points": "25",
+                "boundary": "gt",
+                "exception_policy": "scheduled_date_cancellation_hold"
+              },
+              "subject": "fed_rate_decision",
+              "contract_type": "fed_change",
+              "direction": "hike:gt",
+              "lower_amount": "25",
+              "observation": {},
+              "evidence": {
+                "fed_exception": "If the Federal Reserve does a Hike of   25bps on December 09, 2026, then the market resolves to Yes.\nThe outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike   25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+                "fed_title": "Will the Federal Reserve Hike rates by \u003e25bps at their December 2026 meeting?",
+                "predicate": "title: \u003e25"
+              },
+              "unknown_details": [
+                "Fed title versus binding-term predicate reconciliation",
+                "Fed rate instrument",
+                "Fed rounding policy",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          }
+        ],
+        "text_candidates": 0,
+        "rejected_pairs": 24,
+        "rejection_reasons": {
+          "direction": 22,
+          "fed_action": 16,
+          "fed_basis_points": 16,
+          "fed_boundary": 16,
+          "fed_exception_policy": 24,
+          "threshold": 16
+        }
+      },
+      "surviving_pairs": 0,
+      "retained_candidates": 0,
+      "warnings": [
+        "Page bounds reached with more results possible; continuation is reported, not fetched automatically."
+      ],
+      "errors": []
+    }
+  ],
+  "new_review_queue": [],
+  "incomplete": true
+}

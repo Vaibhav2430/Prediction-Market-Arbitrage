@@ -133,7 +133,7 @@ func printReport(out io.Writer, r discovery.Report, scanOnly bool) error {
 		if _, e := fmt.Fprintf(out, "\n%s [%s]: %d Polymarket / %d Kalshi markets\n  %d cross-pairs screened; %d recognized conflicts; %d already tracked; %d survivors\n", s.Profile.ID, s.Profile.Family, s.PolymarketMarkets, s.KalshiMarkets, s.Filters.ComparedPairs, s.Filters.RejectedPairs, s.Filters.TrackedPairs, s.SurvivingPairs); e != nil {
 			return e
 		}
-		if _, e := fmt.Fprintf(out, "  Omitted: %d non-YES/NO markets; %d missing or outside the reported-deadline window\n", s.NonYesNo, s.OutsideWindow); e != nil {
+		if _, e := fmt.Fprintf(out, "  Omitted: %d non-YES/NO markets; %d unsupported family markets; %d missing or outside the reported-deadline window\n", s.NonYesNo, s.Unsupported, s.OutsideWindow); e != nil {
 			return e
 		}
 		for _, w := range s.Warnings {

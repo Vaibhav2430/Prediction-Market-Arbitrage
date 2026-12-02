@@ -96,6 +96,7 @@ type Sample struct {
 	KalshiMarkets      int                  `json:"kalshi_markets"`
 	PolymarketPages    int                  `json:"polymarket_pages"`
 	KalshiPages        int                  `json:"kalshi_pages"`
+	Unsupported        int                  `json:"unsupported_family_omitted"`
 	NonYesNo           int                  `json:"non_yes_no_omitted"`
 	OutsideWindow      int                  `json:"outside_or_missing_reported_deadline"`
 	NextSearchPage     int                  `json:"next_search_page"`
@@ -173,6 +174,10 @@ func Discover(ctx context.Context, cfg Config, tracked shortlist.Config, gamma G
 					sample.NonYesNo++
 					continue
 				}
+				if profile.ID == "fed-decisions" && matching.Extract(c).Fed == nil {
+					sample.Unsupported++
+					continue
+				}
 				if !inWindow(c, o) {
 					sample.OutsideWindow++
 					continue
@@ -211,6 +216,10 @@ func Discover(ctx context.Context, cfg Config, tracked shortlist.Config, gamma G
 					}
 					seenK[m.Ticker] = true
 					c := matching.FromKalshi(m)
+					if profile.ID == "fed-decisions" && matching.Extract(c).Fed == nil {
+						sample.Unsupported++
+						continue
+					}
 					if !inWindow(c, o) {
 						sample.OutsideWindow++
 						continue

@@ -158,3 +158,24 @@ func TestConfigValidationAndBounds(t *testing.T) {
 		t.Fatal("unbounded top accepted")
 	}
 }
+
+func TestFedProfileScreensMeetingBucketsAndExceptions(t *testing.T) {
+	cfg, tracked, g, k, o := fixture()
+	cfg.Profiles[0] = Profile{ID: "fed-decisions", Family: "central_bank_decision", Query: "Fed decision", Series: []string{"KXFEDDECISION"}}
+	title := "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?"
+	g.page.Markets[0].Question = title
+	k.page.Markets[0].Title = title
+	m := g.page.Markets[0]
+	m.ID = "456"
+	m.Question = "Will no one dissent the December Fed decision?"
+	g.page.Markets = append(g.page.Markets, m)
+	r, e := Discover(context.Background(), cfg, tracked, g, k, o)
+	if e != nil || len(r.Queue) != 1 || r.Samples[0].Unsupported != 1 || r.Draft.Pairs[0].Review != nil {
+		t.Fatalf("%+v %v", r, e)
+	}
+	k.page.Markets[0].Title = "Will the Fed decrease interest rates by 25 bps after the December 2026 meeting?"
+	r, e = Discover(context.Background(), cfg, tracked, g, k, o)
+	if e != nil || len(r.Queue) != 0 || r.Samples[0].Filters.RejectionReasons["fed_action"] != 1 {
+		t.Fatalf("%+v %v", r, e)
+	}
+}

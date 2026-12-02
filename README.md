@@ -573,9 +573,9 @@ go run ./cmd/discover -family unemployment -pages 2 -scan-only
 go run ./cmd/discover -format json > reports/discovery-scan.json
 ```
 
-Unlike `shortlist`, `discover` searches new public catalog samples. The five
+Unlike `shortlist`, `discover` searches new public catalog samples. The six
 profiles in `data/discovery-families.json` cover NYC/Chicago temperature,
-Bitcoin, unemployment and NBA games, using explicit related Kalshi series.
+Bitcoin, unemployment, NBA games and Fed rate decisions, using explicit related Kalshi series.
 Queries are live and not pinned to specific market IDs or observation dates.
 The default sample is one Polymarket search page (five events) and one page of
 100 Kalshi markets per profile/series, retaining at most 200 markets per venue
@@ -646,3 +646,35 @@ sample had no request errors but did have bounded-coverage warnings. This
 neither establishes full-catalog absence of overlapping contracts nor verifies
 any arbitrage opportunity. Broaden profiles deliberately rather than relaxing
 known rule conflicts just to populate the queue.
+
+### Fed decision discovery
+
+```sh
+go run ./cmd/discover -family fed-decisions
+go run ./cmd/discover -family fed-decisions -pages 3 -format json > /tmp/fed-discovery.json
+```
+
+The `central_bank_decision` family now includes a Fed-only profile using the
+public `KXFEDDECISION` series and Gamma search for `Fed decision`. Dissent-count
+and other unsupported Fed questions are omitted and counted. Calendar identity
+comes from an explicit meeting month and year, never a ticker or closing time.
+Title predicates distinguish cuts, hikes and holds, exact amounts, `>25bps` and
+`50+ bps`; these boundaries are not treated as equal. Instrument, rounding and
+exception policies are retained when recognized. Explicit next-meeting fallback
+versus scheduled-date cancellation policies are screened as conflicts. Missing
+policies remain unknown, and title predicates must still be reconciled with
+primary rules and linked terms. Matching ordinary outcomes does not establish
+identical exceptional payouts. Trading deadlines retain their existing coarse
+window semantics.
+
+The existing December Fed hold pair remains tracked with its prior conflict;
+discovery neither re-approves it nor changes the shortlist or registry. New
+survivors receive the existing rule-evidence collection and `needs_review`
+status. No order books, fees, trading or credentials are used by this command.
+
+`reports/fed-discovery-scan.json` records the December 2, 2026 live check:
+five in-window markets per venue, 25 cross-pairs, one already tracked,
+24 recognized conflicts (all include the explicit exception-policy difference),
+and zero new candidates. There were no request errors; Polymarket search had
+more pages, so coverage is bounded. The report is a diagnostic snapshot, not
+an approval or a verified arbitrage result.

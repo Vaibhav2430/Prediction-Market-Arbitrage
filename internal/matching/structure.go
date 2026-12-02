@@ -14,6 +14,7 @@ import (
 // Facts are conservative extractions, not a semantic proof. Empty fields are
 // unknown. Evidence identifies original text used by each recognized pattern.
 type Facts struct {
+	Fed               *FedDecision      `json:"fed_decision,omitempty"`
 	ObservationPeriod string            `json:"observation_period,omitempty"`
 	Station           string            `json:"observation_station,omitempty"`
 	Subject           string            `json:"subject,omitempty"`
@@ -270,6 +271,15 @@ func Extract(c Contract) Facts {
 		f.Observation.Clock, f.Observation.Zone = clock, zone
 		f.Evidence["observation_clock"] = c.RulesPrimary
 	}
+	extractFed(c, &f)
+	if f.Fed != nil {
+		f.Unknown = append(f.Unknown, "Fed title versus binding-term predicate reconciliation")
+		for _, item := range []struct{ name, value string }{{"Fed meeting", f.Fed.Meeting}, {"Fed action", f.Fed.Action}, {"Fed rate instrument", f.Fed.Instrument}, {"Fed rounding policy", f.Fed.Rounding}, {"Fed exception policy", f.Fed.Exception}} {
+			if item.value == "" {
+				f.Unknown = append(f.Unknown, item.name)
+			}
+		}
+	}
 	for _, item := range []struct{ name, value string }{{"subject", f.Subject}, {"contract type", f.Kind}, {"direction/boundaries", f.Direction}, {"observation mode", f.Mode}, {"resolution source", f.Source}, {"measurement", f.Measurement}} {
 		if item.value == "" {
 			f.Unknown = append(f.Unknown, item.name)
@@ -373,6 +383,15 @@ func Conflicts(a, b Facts) []string {
 		}
 	}
 	different("subject", a.Subject, b.Subject)
+	if a.Fed != nil && b.Fed != nil {
+		different("fed_meeting", a.Fed.Meeting, b.Fed.Meeting)
+		different("fed_action", a.Fed.Action, b.Fed.Action)
+		different("fed_basis_points", a.Fed.Amount, b.Fed.Amount)
+		different("fed_boundary", a.Fed.Boundary, b.Fed.Boundary)
+		different("fed_instrument", a.Fed.Instrument, b.Fed.Instrument)
+		different("fed_exception_policy", a.Fed.Exception, b.Fed.Exception)
+		different("fed_rounding_policy", a.Fed.Rounding, b.Fed.Rounding)
+	}
 	different("observation_period", a.ObservationPeriod, b.ObservationPeriod)
 	different("observation_station", a.Station, b.Station)
 	different("contract_type", a.Kind, b.Kind)

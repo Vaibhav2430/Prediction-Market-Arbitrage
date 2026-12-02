@@ -1,6 +1,7 @@
 {
   "version": 1,
   "profiles": [
+    {"id":"fed-decisions","family":"central_bank_decision","polymarket_query":"Fed decision","kalshi_series":["KXFEDDECISION"]},
     {"id":"weather-nyc","family":"daily_temperature","polymarket_query":"highest temperature NYC","kalshi_series":["KXHIGHNY"]},
     {"id":"weather-chicago","family":"daily_temperature","polymarket_query":"highest temperature Chicago","kalshi_series":["KXHIGHCHI"]},
     {"id":"bitcoin","family":"crypto_price","polymarket_query":"Bitcoin","kalshi_series":["KXBTCD"]},
