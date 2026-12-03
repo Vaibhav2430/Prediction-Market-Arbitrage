@@ -1,0 +1,47 @@
+{
+  "reviewed_at": "2026-12-03T21:54:17.330384Z",
+  "pair_id": "nba-2026-12-03-uta-por-research",
+  "terms_url": "https://assets.kalshi.com/contract_terms/BASKETBALLGAMEWIN.pdf",
+  "pdf_sha256": "7db0904a1d578a2bca0f6a1f55d0d7962d32b76ce5fafb0e23823e5444381556",
+  "saved_pdf": "reports/sources/BASKETBALLGAMEWIN.pdf",
+  "pages_visually_reviewed": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "series_metadata_url": "https://api.elections.kalshi.com/trade-api/v2/series/KXNBAGAME",
+  "market_page": {
+    "url": "https://kalshi.com/markets/kxnbagame/professional-basketball-game/kxnbagame-26dec03utapor",
+    "observed_title": "Jazz vs. Trail Blazers Odds & Prediction, Dec 3 | Kalshi",
+    "additional_details_status": "not_located_in_public_view",
+    "limitation": "The inspected public view exposed game/market labels, order-book expansion and a Stats panel; no separate rules/Additional Details control was located. This is not evidence that additional instructions do not exist."
+  },
+  "findings": [
+    {
+      "page": 2,
+      "finding": "Regulation plus overtime is the default unless a different time period is specified. Full-game application is a manual interpretation of captured game-winner wording."
+    },
+    {
+      "page": 3,
+      "finding": "An incomplete abandoned NBA game without a league-declared official outcome uses discretionary last fair price when the stated resume window is exceeded; no fixed amount is supplied."
+    },
+    {
+      "page": 3,
+      "finding": "Post-Expiration official-record revisions do not affect the Expiration Value."
+    },
+    {
+      "page": 5,
+      "finding": "Before Settlement, Kalshi reserves Rule 7.1 market outcome review; unspecified disputes remain unresolved."
+    }
+  ],
+  "remaining_blockers": [
+    "Additional market-page instructions not verified",
+    "No fixed numeric last-fair-price payout",
+    "Rule 7.1 and governing-league dispute treatment not exhaustively reviewed",
+    "Scenario set is not exhaustive"
+  ],
+  "registry_changed": false,
+  "trading": false
+}

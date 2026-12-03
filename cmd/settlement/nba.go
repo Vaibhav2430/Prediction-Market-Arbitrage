@@ -2,6 +2,8 @@ package main
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -12,6 +14,7 @@ import (
 	"github.com/Vaibhav2430/Prediction-Market-Arbitrage/internal/kalshi"
 	"github.com/Vaibhav2430/Prediction-Market-Arbitrage/internal/matching"
 	"github.com/Vaibhav2430/Prediction-Market-Arbitrage/internal/polymarket"
+	"github.com/Vaibhav2430/Prediction-Market-Arbitrage/internal/registry"
 	"github.com/Vaibhav2430/Prediction-Market-Arbitrage/internal/settlement"
 )
 
@@ -25,7 +28,7 @@ func runNBA(ctx context.Context, path string, offline bool, format string, timeo
 	if e != nil {
 		return e
 	}
-	r, e := settlement.Assess(research.Model, settlement.Binding{PairID: research.Model.PairID, RulesFingerprint: research.Model.RulesFingerprint, Relation: "same", Polymarket: research.Polymarket, Kalshi: research.Kalshi})
+	r, e := settlement.Assess(research.Model, research.Binding())
 	if e != nil {
 		return e
 	}
@@ -46,7 +49,22 @@ func runNBA(ctx context.Context, path string, offline bool, format string, timeo
 			return fmt.Errorf("NBA current game/mapping unsupported; saved scenario table withheld")
 		}
 		pc = matching.OrientNBAPolymarket(pc, kc.NBA.Winner)
-		r = checkNBARules(r, pc, kc)
+		var currentTerms *settlement.NBATerms
+		if research.Terms != nil {
+			sources, err := kalshi.NewClient().FetchRuleSources(ctx, km.EventTicker)
+			if err != nil {
+				return fmt.Errorf("NBA linked terms identity could not be verified; table withheld: %w", err)
+			}
+			document, err := registry.NewTermsClient().Read(ctx, sources.TermsURL)
+			if err != nil {
+				return fmt.Errorf("NBA current linked terms could not be verified; table withheld: %w", err)
+			}
+			sum := sha256.Sum256(document)
+			t := *research.Terms
+			t.URL, t.SHA256 = sources.TermsURL, hex.EncodeToString(sum[:])
+			currentTerms = &t
+		}
+		r = checkNBARules(r, pc, kc, currentTerms)
 	}
 	r.Notes = append(r.Notes, research.Notes...)
 	if format == "json" {
@@ -97,9 +115,16 @@ func renderNBA(out io.Writer, r settlement.Report) error {
 	return e
 }
 
-func checkNBARules(r settlement.Report, p, k matching.Contract) settlement.Report {
-	r.CurrentRulesFingerprint = settlement.NBARulesFingerprint(p, k)
+func checkNBARules(r settlement.Report, p, k matching.Contract, terms ...*settlement.NBATerms) settlement.Report {
+	var t *settlement.NBATerms
+	if len(terms) > 0 {
+		t = terms[0]
+	}
+	r.CurrentRulesFingerprint = settlement.NBAFingerprint(p, k, t)
 	r.Mode = "live_api_rules_check"
+	if t != nil {
+		r.Mode = "live_api_and_terms_check"
+	}
 	if r.CurrentRulesFingerprint != r.RulesFingerprint {
 		r.Status = "rules_changed"
 		r.Cases = nil

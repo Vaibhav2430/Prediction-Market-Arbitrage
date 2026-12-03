@@ -1,6 +1,8 @@
 package settlement
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"os"
 	"strings"
@@ -21,7 +23,7 @@ func nbaResearchFixture(t *testing.T) NBAResearch {
 	return r
 }
 func nbaBinding(r NBAResearch) Binding {
-	return Binding{PairID: r.Model.PairID, RulesFingerprint: r.Model.RulesFingerprint, Relation: "same", Polymarket: r.Polymarket, Kalshi: r.Kalshi}
+	return r.Binding()
 }
 func TestNBAUnknownFairPriceWithholdsPackageAndFloor(t *testing.T) {
 	x := nbaResearchFixture(t)
@@ -29,7 +31,7 @@ func TestNBAUnknownFairPriceWithholdsPackageAndFloor(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	if r.Status != "needs_review" || r.Aligned != 3 || r.Unresolved != 7 || r.PayoutFloorKnown || r.FirstMinimum != "" || len(r.MissingCategories) != 0 {
+	if r.Status != "needs_review" || r.Aligned != 5 || r.Unresolved != 5 || r.PayoutFloorKnown || r.FirstMinimum != "" || len(r.MissingCategories) != 0 {
 		t.Fatalf("%+v", r)
 	}
 	for _, c := range r.Cases {
@@ -109,5 +111,62 @@ func TestNBAResearchReaderIsBoundedStrictAndResearchOnly(t *testing.T) {
 	r, e := Assess(x.Model, nbaBinding(x))
 	if e != nil || r.Status == "compatible_in_model" || !r.PayoutFloorKnown {
 		t.Fatal(r, e)
+	}
+}
+
+func TestNBAReviewedTermsEvidenceBinding(t *testing.T) {
+	for _, kind := range []string{"hash", "url", "text", "missing_document", "wrong_evidence_hash", "wrong_evidence_url", "absent_excerpt"} {
+		t.Run(kind, func(t *testing.T) {
+			x := nbaResearchFixture(t)
+			b := x.Binding()
+			terms := *x.Terms
+			b.NBATerms = &terms
+			switch kind {
+			case "hash":
+				terms.SHA256 = strings.Repeat("0", 64)
+			case "url":
+				terms.URL = "https://assets.kalshi.com/contract_terms/CHANGED.pdf"
+			case "text":
+				terms.Text += " changed extraction"
+			case "missing_document":
+				b.NBATerms = nil
+			case "wrong_evidence_hash":
+				x.Model.Sources[6].DocumentSHA256 = strings.Repeat("0", 64)
+			case "wrong_evidence_url":
+				x.Model.Sources[6].URL = "https://example.com/terms.pdf"
+			case "absent_excerpt":
+				x.Model.Sources[6].Excerpt = "Invented payout rule."
+			}
+			if _, err := Assess(x.Model, b); err == nil {
+				t.Fatal("changed or unbound terms accepted")
+			}
+		})
+	}
+}
+func TestNBAReviewedOvertimeAndAbandonment(t *testing.T) {
+	x := nbaResearchFixture(t)
+	r, err := Assess(x.Model, x.Binding())
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range r.Cases {
+		if strings.HasSuffix(c.ID, "-overtime") && (c.Status != "aligned_in_model" || c.FirstPayout != "1.0000" || c.SecondPayout != "1.0000") {
+			t.Fatal(c)
+		}
+		if c.ID == "abandoned-no-result" && (c.KalshiPayouts != nil || c.Status != "unresolved" || !strings.Contains(strings.Join(c.Reasons, " "), "sole discretion")) {
+			t.Fatal(c)
+		}
+	}
+}
+
+func TestNBAArchivedPDFMatchesReviewedDigest(t *testing.T) {
+	x := nbaResearchFixture(t)
+	pdf, err := os.ReadFile("../../reports/sources/BASKETBALLGAMEWIN.pdf")
+	if err != nil {
+		t.Fatal(err)
+	}
+	digest := sha256.Sum256(pdf)
+	if x.Terms == nil || hex.EncodeToString(digest[:]) != x.Terms.SHA256 {
+		t.Fatal("archived PDF differs from reviewed source")
 	}
 }

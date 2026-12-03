@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"math/big"
+	"net/url"
 	"regexp"
 	"strings"
 	"time"
@@ -21,7 +22,17 @@ type PayoutPair struct {
 	Selected string `json:"selected"`
 	Other    string `json:"other"`
 }
+
+// NBATerms records a manually reviewed extraction. The PDF digest binds the
+// source bytes; Text is reviewed research, not an automatic legal interpretation.
+type NBATerms struct {
+	URL        string    `json:"url"`
+	SHA256     string    `json:"sha256"`
+	ReviewedAt time.Time `json:"reviewed_at"`
+	Text       string    `json:"reviewed_text"`
+}
 type NBAResearch struct {
+	Terms      *NBATerms         `json:"terms,omitempty"`
 	CapturedAt time.Time         `json:"captured_at"`
 	Polymarket matching.Contract `json:"polymarket"`
 	Kalshi     matching.Contract `json:"kalshi"`
@@ -37,6 +48,24 @@ func NBARulesFingerprint(p, k matching.Contract) string {
 	sum := sha256.Sum256(b)
 	return hex.EncodeToString(sum[:])
 }
+
+// NBAFingerprint includes reviewed document identity and extraction when present.
+// Legacy API-only research retains its original fingerprint.
+func NBAFingerprint(p, k matching.Contract, terms *NBATerms) string {
+	if terms == nil {
+		return NBARulesFingerprint(p, k)
+	}
+	b, _ := json.Marshal(struct {
+		API   string
+		Terms *NBATerms
+	}{NBARulesFingerprint(p, k), terms})
+	sum := sha256.Sum256(b)
+	return hex.EncodeToString(sum[:])
+}
+func (r NBAResearch) Binding() Binding {
+	return Binding{PairID: r.Model.PairID, RulesFingerprint: NBAFingerprint(r.Polymarket, r.Kalshi, r.Terms), Relation: "same", Polymarket: r.Polymarket, Kalshi: r.Kalshi, NBATerms: r.Terms}
+}
+
 func ReadNBAResearch(r io.Reader) (NBAResearch, error) {
 	var result NBAResearch
 	b, e := io.ReadAll(io.LimitReader(r, (4<<20)+1))
@@ -60,7 +89,7 @@ func ReadNBAResearch(r io.Reader) (NBAResearch, error) {
 	if result.CapturedAt.IsZero() {
 		return result, fmt.Errorf("missing NBA capture timestamp")
 	}
-	_, e = Assess(result.Model, Binding{PairID: result.Model.PairID, RulesFingerprint: NBARulesFingerprint(result.Polymarket, result.Kalshi), Relation: "same", Polymarket: result.Polymarket, Kalshi: result.Kalshi})
+	_, e = Assess(result.Model, result.Binding())
 	return result, e
 }
 
@@ -123,7 +152,7 @@ func assessNBA(m Model, b Binding) (Report, error) {
 		"Unspecified fair-price and void outcomes remain unresolved. No numeric payout or overall payout floor is inferred from a missing amount.",
 	}}
 	p, k := b.Polymarket, b.Kalshi
-	if m.Version != 2 || m.Relation != "same" || b.Relation != "same" || m.PairID == "" || m.PairID != b.PairID || m.RulesFingerprint != b.RulesFingerprint || b.RulesFingerprint != NBARulesFingerprint(p, k) || strings.TrimSpace(m.Scope) == "" {
+	if m.Version != 2 || m.Relation != "same" || b.Relation != "same" || m.PairID == "" || m.PairID != b.PairID || m.RulesFingerprint != b.RulesFingerprint || b.RulesFingerprint != NBAFingerprint(p, k, b.NBATerms) || strings.TrimSpace(m.Scope) == "" {
 		return r, fmt.Errorf("invalid NBA model identity, version, mapping or rule binding")
 	}
 	if p.NBA == nil || k.NBA == nil || p.NBA.Mapping == nil || !matching.ValidNBAMapping(*p.NBA.Mapping) || matching.NBAIdentity(p) != matching.NBAIdentity(k) || p.NBA.Winner != k.NBA.Winner || p.NBA.Mapping.SelectedTeam != k.NBA.Winner {
@@ -133,14 +162,29 @@ func assessNBA(m Model, b Binding) (Report, error) {
 	if len(m.Cases) < 1 || len(m.Cases) > 100 || len(m.Sources) > 100 {
 		return r, fmt.Errorf("NBA model requires 1..100 cases and at most 100 sources")
 	}
+	if t := b.NBATerms; t != nil {
+		u, err := url.Parse(t.URL)
+		digest, hashErr := hex.DecodeString(t.SHA256)
+		if err != nil || u.Scheme != "https" || u.Host != "assets.kalshi.com" || u.User != nil || !strings.HasPrefix(u.Path, "/contract_terms/") || u.RawQuery != "" || u.Fragment != "" || hashErr != nil || len(digest) != sha256.Size || t.ReviewedAt.IsZero() || strings.TrimSpace(t.Text) == "" {
+			return r, fmt.Errorf("invalid reviewed NBA terms identity, digest or extraction")
+		}
+		r.Notes = append(r.Notes, "Linked Kalshi PDF reviewed manually; document/extraction bound to this model. Public market-page Additional Details was not located; completeness of additional instructions remains unverified.")
+	}
 	sources := map[string]Evidence{}
 	for _, s := range m.Sources {
 		c := p
 		if s.Venue == "kalshi" {
 			c = k
 		}
-		if s.ID == "" || sources[s.ID].ID != "" || (s.Venue != "polymarket" && s.Venue != "kalshi") || strings.TrimSpace(s.Excerpt) == "" || strings.TrimSpace(s.Explanation) == "" || !strings.Contains(normalized(field(c, s.Field)), normalized(s.Excerpt)) {
-			return r, fmt.Errorf("NBA evidence missing, duplicated or absent from bound API rule field")
+		text := field(c, s.Field)
+		if s.Field == "nba_terms" {
+			if b.NBATerms == nil || s.Venue != "kalshi" || s.URL != b.NBATerms.URL || s.DocumentSHA256 != b.NBATerms.SHA256 {
+				return r, fmt.Errorf("NBA terms evidence is not bound to reviewed document")
+			}
+			text = b.NBATerms.Text
+		}
+		if s.ID == "" || sources[s.ID].ID != "" || (s.Venue != "polymarket" && s.Venue != "kalshi") || strings.TrimSpace(s.Excerpt) == "" || strings.TrimSpace(s.Explanation) == "" || !strings.Contains(normalized(text), normalized(s.Excerpt)) {
+			return r, fmt.Errorf("NBA evidence missing, duplicated or absent from bound rule field or reviewed terms")
 		}
 		sources[s.ID] = s
 	}

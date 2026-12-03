@@ -757,7 +757,7 @@ removes an outcome-format discovery gap; it does not verify equivalent payouts.
 ### NBA settlement scenario research
 
 ```sh
-# Verify the saved example's public API rules and outcome assets, then assess:
+# Verify public API rules, outcome assets and linked terms PDF, then assess:
 go run ./cmd/settlement -nba
 # Reproduce the saved example without network access:
 go run ./cmd/settlement -nba -offline
@@ -778,9 +778,20 @@ Ten documented scenarios cover both regulation winners, both overtime winners,
 postponement within both windows, delay beyond Kalshi's window, no start beyond
 both windows, cancellation, abandonment and a disputed result. The table is a
 source-backed interpretation of explicit hypothetical facts, not automatic rule
-semantics or an exhaustive review. Only API rule wording is bound in this initial
-example; linked terms, Additional Details and governing-league dispute/OT rules
-have not been exhaustively reviewed. Kalshi overtime remains unresolved here.
+semantics or an exhaustive review. The reviewed linked `BASKETBALLGAMEWIN` PDF
+now supports a conditional full-game overtime interpretation: its default is
+regulation plus overtime unless another period is specified, and the captured
+winner predicate specifies no override. All five pages were extracted and visually
+reviewed. The model binds the PDF URL, SHA-256 and reviewed extraction; live mode
+refreshes the series link and digest as well as API rules/assets. A changed link
+or digest withholds the table; fetch failures return an error without payouts.
+The extraction is manually reviewed research, not an automatic legal parser.
+
+`reports/nba-terms-review.json` records this review and its limits; the PDF is saved
+under `reports/sources/`. No separate Additional Details disclosure was located
+in the public game page. This does not establish that none exists. Additional
+instructions, governing-league rules and Rule 7.1 review remain incompletely
+verified, so the overtime interpretation cannot approve the pair.
 
 Each known payout explicitly states both selected/opponent amounts. Nominal
 arithmetic uses exact rational numbers; neither unknown nor void outcomes get
@@ -790,8 +801,8 @@ then pays $0.50 plus its Kalshi leg: a leg below $0.50 would make that package p
 below $1, but no realized fair price or positive payout floor is asserted.
 These are payouts before purchase costs, fees or execution, not profits.
 
-`reports/nba-settlement-scenarios.json` records the initial live API rule check:
-three aligned modeled cases, seven unresolved, zero fully quantified conflicts
+`reports/nba-settlement-scenarios.json` records the updated rule check:
+five aligned modeled cases, five unresolved, zero fully quantified conflicts
 and an unknown overall modeled payout floor. The zero quantified-conflict count
 does not erase the discovery-stage policy difference; an unspecified fair price
 prevents a complete numerical comparison. Even a fully specified compatible NBA

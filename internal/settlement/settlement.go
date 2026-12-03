@@ -50,6 +50,7 @@ type Model struct {
 	Cases            []Case     `json:"cases"`
 }
 type Binding struct {
+	NBATerms                           *NBATerms
 	PairID, RulesFingerprint, Relation string
 	Polymarket, Kalshi                 matching.Contract
 	TermsURL, TermsSHA256              string
