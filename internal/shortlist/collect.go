@@ -9,6 +9,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"reflect"
 	"sort"
 	"strings"
 	"time"
@@ -16,6 +17,8 @@ import (
 	"github.com/Vaibhav2430/Prediction-Market-Arbitrage/internal/kalshi"
 	"github.com/Vaibhav2430/Prediction-Market-Arbitrage/internal/polymarket"
 	"github.com/Vaibhav2430/Prediction-Market-Arbitrage/internal/registry"
+
+	"github.com/Vaibhav2430/Prediction-Market-Arbitrage/internal/matching"
 )
 
 type Services struct {
@@ -27,6 +30,9 @@ type Services struct {
 func NewServices() Services {
 	gamma, kal, terms := polymarket.NewClient(), kalshi.NewClient(), registry.NewTermsClient()
 	return Services{Capture: func(ctx context.Context, p Pair) (registry.Snapshot, error) {
+		if p.Family == "sports_game" {
+			return captureNBA(ctx, p, gamma, kal, terms)
+		}
 		s, _, _, e := registry.Capture(ctx, gamma, kal, terms, p.PolymarketID, p.KalshiTicker)
 		return s, e
 	}, Clarifications: gamma.FetchClarifications, Document: NewDocumentClient().Read}
@@ -115,13 +121,21 @@ func EvidenceFingerprint(pair Pair, snapshot *registry.Snapshot, pages []polymar
 	for _, d := range docs {
 		refs = append(refs, identity{d.ID, d.URL, d.Note, d.SHA256})
 	}
-	return digest(struct {
+	base := digest(struct {
 		Version              int
 		ID, Family, Relation string
 		Snapshot             *registry.Snapshot
 		Clarifications       []polymarket.ClarificationPage
 		References           []identity
 	}{1, pair.ID, pair.Family, pair.Relation, snapshot, pages, refs})
+	if pair.NBAMapping != nil {
+		return digest(struct {
+			Version int
+			Base    string
+			Mapping *matching.NBAOutcomeMapping
+		}{2, base, pair.NBAMapping})
+	}
+	return base
 }
 func Collect(ctx context.Context, cfg Config, services Services, maxPages int) (Report, error) {
 	r := Report{Mode: "read_only_rules_shortlist", Scope: cfg.Scope, GeneratedAt: time.Now().UTC(), Note: "Explicit bounded candidate list, not a full-catalog search. Rank measures documented review progress, not probability, equivalence or profit. All pairs require manual review; no prices, registry approval or trading.", Documents: []Document{}, Results: []Result{}}
@@ -321,4 +335,48 @@ func supports(e Evidence, s *registry.Snapshot, docs []Document) bool {
 	}
 	normalize := func(x string) string { return strings.Join(strings.Fields(x), " ") }
 	return strings.TrimSpace(e.Excerpt) != "" && strings.Contains(normalize(text), normalize(e.Excerpt))
+}
+
+type nbaRuleClient interface {
+	FetchMarket(context.Context, string) (kalshi.Market, error)
+	FetchRuleSources(context.Context, string) (kalshi.RuleSources, error)
+}
+
+// captureNBA is evidence-only. Registry Capture/Refresh still require literal YES/NO.
+// This cannot enable NBA pricing or registry approval through the old binary path.
+func captureNBA(ctx context.Context, p Pair, gamma registry.Gamma, kal nbaRuleClient, terms registry.Terms) (registry.Snapshot, error) {
+	var zero registry.Snapshot
+	if p.NBAMapping == nil || !matching.ValidNBAMapping(*p.NBAMapping) {
+		return zero, fmt.Errorf("NBA mapping missing/invalid")
+	}
+	pm, e := gamma.FetchMarket(ctx, p.PolymarketID)
+	if e != nil {
+		return zero, e
+	}
+	km, e := kal.FetchMarket(ctx, p.KalshiTicker)
+	if e != nil {
+		return zero, e
+	}
+	pc, ok := matching.FromNBAPolymarket(pm)
+	kc, kok := matching.FromNBAKalshi(km)
+	if !ok || !kok || pm.ID != p.PolymarketID || km.Ticker != p.KalshiTicker || pm.ConditionID == "" || matching.NBAIdentity(pc) != matching.NBAIdentity(kc) {
+		return zero, fmt.Errorf("NBA game identity changed or unsupported")
+	}
+	pc = matching.OrientNBAPolymarket(pc, kc.NBA.Winner)
+	if !reflect.DeepEqual(pc.NBA.Mapping, p.NBAMapping) {
+		return zero, fmt.Errorf("NBA team/asset mapping changed")
+	}
+	sources, e := kal.FetchRuleSources(ctx, km.EventTicker)
+	if e != nil {
+		return zero, e
+	}
+	if sources.EventTicker != km.EventTicker || sources.SeriesTicker != "KXNBAGAME" || sources.TermsURL == "" {
+		return zero, fmt.Errorf("NBA source identity differs")
+	}
+	b, e := terms.Read(ctx, sources.TermsURL)
+	if e != nil {
+		return zero, e
+	}
+	sum := sha256.Sum256(b)
+	return registry.Snapshot{Polymarket: pc, Kalshi: kc, ConditionID: pm.ConditionID, Outcomes: []registry.Outcome{{Name: p.NBAMapping.SelectedLabel, AssetID: p.NBAMapping.SelectedAsset}, {Name: p.NBAMapping.OpponentLabel, AssetID: p.NBAMapping.OpponentAsset}}, Sources: sources, TermsSHA256: hex.EncodeToString(sum[:])}, nil
 }

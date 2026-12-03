@@ -134,7 +134,7 @@ func inWindow(c matching.Contract, o Options) bool {
 	return e == nil && !t.Before(o.Now) && !t.After(o.Now.Add(o.Horizon))
 }
 func Discover(ctx context.Context, cfg Config, tracked shortlist.Config, gamma Gamma, kal Kalshi, o Options) (Report, error) {
-	r := Report{Mode: "read_only_bounded_discovery", GeneratedAt: o.Now.UTC(), WindowStart: o.Now.UTC(), WindowEnd: o.Now.Add(o.Horizon).UTC(), Note: "Pattern-based same-YES-direction screening only, not equivalence or a full-catalog search. Date window filters platform-reported deadlines, not proven event cutoffs. Unknown facts remain unresolved; inverted equivalents and lower-ranked/unsampled markets may be missed. No pricing, approval, registry changes or trading.", Samples: []Sample{}, Queue: []Candidate{}}
+	r := Report{Mode: "read_only_bounded_discovery", GeneratedAt: o.Now.UTC(), WindowStart: o.Now.UTC(), WindowEnd: o.Now.Add(o.Horizon).UTC(), Note: "Pattern-based same-direction screening (NBA uses explicit team-outcome mapping), not equivalence or a full-catalog search. Date window filters platform-reported deadlines, not proven event cutoffs. Unknown facts remain unresolved; inverted equivalents and lower-ranked/unsampled markets may be missed. No pricing, approval, registry changes or trading.", Samples: []Sample{}, Queue: []Candidate{}}
 	if e := o.Validate(); e != nil {
 		return r, e
 	}
@@ -153,7 +153,11 @@ func Discover(ctx context.Context, cfg Config, tracked shortlist.Config, gamma G
 				sample.Errors = append(sample.Errors, e.Error())
 				break
 			}
-			data, e := gamma.SearchActiveMarkets(ctx, profile.Query, o.Events, page)
+			eventLimit := o.Events
+			if profile.Family == "sports_game" && eventLimit > 2 {
+				eventLimit = 2
+			}
+			data, e := gamma.SearchActiveMarkets(ctx, profile.Query, eventLimit, page)
 			if e != nil {
 				sample.Errors = append(sample.Errors, "Polymarket: "+e.Error())
 				break
@@ -170,6 +174,13 @@ func Discover(ctx context.Context, cfg Config, tracked shortlist.Config, gamma G
 				}
 				seenP[m.ID] = true
 				c, ok := matching.FromPolymarket(m)
+				if profile.Family == "sports_game" {
+					c, ok = matching.FromNBAPolymarket(m)
+					if !ok {
+						sample.Unsupported++
+						continue
+					}
+				}
 				if !ok {
 					sample.NonYesNo++
 					continue
@@ -178,7 +189,7 @@ func Discover(ctx context.Context, cfg Config, tracked shortlist.Config, gamma G
 					sample.Unsupported++
 					continue
 				}
-				if !inWindow(c, o) {
+				if !inWindow(c, o) || (profile.Family == "sports_game" && !matching.NBAScheduledDateWithin(c, o.Now, o.Horizon)) {
 					sample.OutsideWindow++
 					continue
 				}
@@ -216,11 +227,19 @@ func Discover(ctx context.Context, cfg Config, tracked shortlist.Config, gamma G
 					}
 					seenK[m.Ticker] = true
 					c := matching.FromKalshi(m)
+					if profile.Family == "sports_game" {
+						var ok bool
+						c, ok = matching.FromNBAKalshi(m)
+						if !ok {
+							sample.Unsupported++
+							continue
+						}
+					}
 					if profile.ID == "fed-decisions" && matching.Extract(c).Fed == nil {
 						sample.Unsupported++
 						continue
 					}
-					if !inWindow(c, o) {
+					if !inWindow(c, o) || (profile.Family == "sports_game" && !matching.NBAScheduledDateWithin(c, o.Now, o.Horizon)) {
 						sample.OutsideWindow++
 						continue
 					}
@@ -273,6 +292,9 @@ func Discover(ctx context.Context, cfg Config, tracked shortlist.Config, gamma G
 		for _, c := range candidates {
 			m := provenance[c.Polymarket.ID]
 			pair := shortlist.Pair{ID: "discovered-" + m.ID + "-" + strings.ToLower(c.Kalshi.ID), Family: profile.Family, PolymarketID: m.ID, KalshiTicker: c.Kalshi.ID, Relation: "same", EventIDs: unique(m.EventIDs), QuestionID: m.QuestionID}
+			if c.Polymarket.NBA != nil {
+				pair.NBAMapping = c.Polymarket.NBA.Mapping
+			}
 			if len(pair.EventIDs) > 5 {
 				pair.EventIDs = pair.EventIDs[:5]
 				c.Warnings = append(c.Warnings, "Event IDs limited to five for draft collection.")
@@ -294,7 +316,7 @@ func Discover(ctx context.Context, cfg Config, tracked shortlist.Config, gamma G
 		r.Queue = r.Queue[:o.Top]
 	}
 	if len(r.Queue) > 0 {
-		draft := shortlist.Config{Version: 1, Scope: "Automatically discovered bounded same-direction candidates; all require manual review. Not the approval registry.", Documents: tracked.Documents, Pairs: []shortlist.Pair{}}
+		draft := shortlist.Config{Version: 1, Scope: "Automatically discovered bounded same-direction candidates (NBA team labels explicitly mapped to Kalshi YES); all require manual review. Not the approval registry.", Documents: tracked.Documents, Pairs: []shortlist.Pair{}}
 		for _, c := range r.Queue {
 			draft.Pairs = append(draft.Pairs, c.Pair)
 		}

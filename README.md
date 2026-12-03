@@ -583,8 +583,8 @@ and profile. Closed/invalid records, non-YES/NO outcomes, and missing or outside
 reported deadlines are omitted and counted. `-horizon` defaults to 720h, with a
 maximum of 2160h. This coarse upcoming window compares Gamma endDate with
 Kalshi close_time; it does not prove a common observation or settlement cutoff.
-Normal NBA moneylines with team-name outcomes are currently omitted because
-only explicit YES/NO contracts are supported.
+NBA full-game moneylines have a separate team-label mapping path; other profiles
+continue to require explicit YES/NO contracts.
 
 The matcher screens recognized source, observation-station, measurement,
 observation-date/period/time, contract-type and boundary differences before
@@ -597,7 +597,8 @@ monthly unemployment/inflation periods are recognized. A month followed by a
 four-digit year is not interpreted as a day. Extraction is pattern-based,
 not a full semantic rules engine. Passing a filter is not agreement.
 
-This initial discovery queue assumes matching YES direction only. Recognized
+This discovery queue assumes matching direction (NBA explicitly selects the
+team outcome corresponding to Kalshi YES). Recognized
 opposite directions are excluded from that queue, even if an independently
 reviewed inverted relation might be useful. Unknown direction, threshold,
 source or timing remains an explicit review gap; it is not inferred from a
@@ -694,3 +695,61 @@ Contradictory dates stay unresolved. Later fallback dates, URL dates and clocks
 are not observation dates or instants. Daily local-time windows, DST, publication
 cutoffs, rounding and corrections remain manual review dimensions. These parser
 corrections preserve the station/source conflicts in all 528 sampled cross-pairs.
+
+### NBA game-winner discovery
+
+```sh
+go run ./cmd/discover -family nba-games
+go run ./cmd/discover -family nba-games -pages 3 -format json > /tmp/nba-discovery.json
+```
+
+The NBA profile now searches `NBA vs` rather than broad season futures. NBA
+search pages are capped at two events (or a smaller `-events` value) to keep
+large nested prop catalogs within the existing 4 MiB response cap. Search still
+is bounded and may return futures first. Unsupported family records are counted;
+page continuation is reported. Spreads, totals, props, futures, three-outcome
+markets, unrecognized aliases, missing/distinct-asset failures and unsupported
+rule wording are excluded. No catalog fields are guessed from array position.
+
+Only explicitly typed `moneyline` markets with two recognized team labels,
+matching matchup wording and two affirmative winner-to-outcome rule clauses
+enter the NBA path. Original labels and asset IDs remain linked. The selected
+team can be the first or second array outcome; JSON contains the explicit mapping
+to Kalshi YES and the opponent as the ordinary-result NO hypothesis. `same` in an
+NBA draft refers to this selected outcome, not a literal Polymarket YES label.
+No-result payouts may break this relationship, so it is never treated as verified.
+
+Kalshi recognition requires `KXNBAGAME`, an explicit original-date game-winner
+rule and a matching YES team subtitle. A narrow NBA alias table distinguishes
+Los Angeles C/Clippers from Los Angeles L/Lakers; bare Los Angeles is unknown.
+Matching uses the two teams and original scheduled calendar date in rule wording,
+never trading close times or ticker dates. UTC trading deadlines can be on a
+following day. The original scheduled date is separately bounded with one day
+of UTC/local-date tolerance; that tolerance is not used to merge game identities.
+Multiple different game/market identities for the same teams/date are withheld
+as ambiguous. Original start wording is retained and game identity still needs
+manual review; cross-platform game IDs and identical tipoff times are not proven.
+
+For NBA only, the reported score of 1 means parsed team/date mapping matched,
+not shared-word similarity, probability, settlement equivalence or profit. Known
+team/date, winner, overtime and no-result-policy differences are screened.
+Missing overtime, postponement, abandonment and final-result semantics remain
+unresolved. JSON additionally retains up to 20 same-game rejection examples so
+relevant rule conflicts do not disappear among unrelated cross-pairs.
+
+Survivors get a draft mapping and the existing evidence-collection workflow,
+with additional game-identity, overtime, abandonment and no-result review rows.
+Fresh rule capture checks the labels/assets again and fingerprints the mapping.
+Literal YES/NO registry approval and price-monitoring paths remain unchanged:
+team markets are supported here for discovery and research evidence only.
+No approved registry entries, saved shortlist reviews, order books, prices,
+credentials or orders are created by discovery.
+
+`reports/nba-discovery-scan.json` records the December 3, 2026 three-page
+read-only check: five Polymarket full-game moneylines, 36 Kalshi contracts and
+180 cross-pairs. Ten comparisons shared parsed teams/original date (five games,
+each with two Kalshi winner contracts); all ten had a recognized no-result
+payout-policy difference. Polymarket's 50–50 clause and Kalshi's exchange fair-price
+clause are retained in the same-game examples. Zero new review candidates were
+produced, with no request errors and further Polymarket pages available. This
+removes an outcome-format discovery gap; it does not verify equivalent payouts.

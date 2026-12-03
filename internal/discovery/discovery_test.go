@@ -179,3 +179,39 @@ func TestFedProfileScreensMeetingBucketsAndExceptions(t *testing.T) {
 		t.Fatalf("%+v %v", r, e)
 	}
 }
+
+func TestNBADiscoveryRetainsMappedTeamAssetsAndSkipsProps(t *testing.T) {
+	cfg, tracked, g, k, o := fixture()
+	o.Horizon = 7 * 24 * time.Hour
+	cfg.Profiles[0] = Profile{ID: "nba-games", Family: "sports_game", Query: "NBA vs", Series: []string{"KXNBAGAME"}}
+	p := &g.page.Markets[0]
+	p.Question = "Jazz vs. Trail Blazers"
+	p.SportsMarketType = "moneyline"
+	p.Description = "In the upcoming NBA game between Jazz and Trail Blazers, originally scheduled for Thursday, December 3, 2026 at 10:00 PM ET:\nIf the Jazz win, the market will resolve to \"Jazz\". If the Trail Blazers win, the market will resolve to \"Trail Blazers\"."
+	p.Outcomes = []models.Outcome{{Name: "Trail Blazers", TokenID: "22"}, {Name: "Jazz", TokenID: "11"}}
+	prop := *p
+	prop.ID = "456"
+	prop.SportsMarketType = "spreads"
+	g.page.Markets = append(g.page.Markets, prop)
+	k.page.Markets[0].Ticker = "KXNBAGAME-26DEC03UTAPOR-UTA"
+	k.page.Markets[0].EventTicker = "KXNBAGAME-26DEC03UTAPOR"
+	k.page.Markets[0].YesSubtitle = "Utah"
+	k.page.Markets[0].RulesPrimary = "If Utah wins the Utah vs Portland Pro Basketball game originally scheduled for Dec 3, 2026, then the market resolves to Yes."
+	r, e := Discover(context.Background(), cfg, tracked, g, k, o)
+	if e != nil || len(r.Queue) != 1 || r.Samples[0].Unsupported != 1 {
+		t.Fatalf("%+v %v", r, e)
+	}
+	pair := r.Queue[0].Pair
+	if pair.NBAMapping == nil || pair.NBAMapping.SelectedAsset != "11" || pair.NBAMapping.SelectedTeam != "UTA" || pair.Review != nil || pair.Relation != "same" {
+		t.Fatal(pair)
+	}
+	b, _ := json.Marshal(r.Draft)
+	if _, e := shortlist.Read(strings.NewReader(string(b))); e != nil {
+		t.Fatal(e)
+	}
+	tracked.Pairs = []shortlist.Pair{pair}
+	r, e = Discover(context.Background(), cfg, tracked, g, k, o)
+	if e != nil || len(r.Queue) != 0 || r.Samples[0].Filters.TrackedPairs != 1 {
+		t.Fatal(r, e)
+	}
+}

@@ -18,20 +18,21 @@ import (
 
 // Contract preserves original wording and deadline semantics for comparison.
 type Contract struct {
-	Venue               string `json:"venue"`
-	ID                  string `json:"id"`
-	Title               string `json:"title"`
-	Event               string `json:"event"`
-	YesLabel            string `json:"yes_label"`
-	NoLabel             string `json:"no_label"`
-	Deadline            string `json:"deadline"`
-	DeadlineKind        string `json:"deadline_kind"`
-	ExpectedExpiration  string `json:"expected_expiration,omitempty"`
-	LatestExpiration    string `json:"latest_expiration,omitempty"`
-	EarlyCloseCondition string `json:"early_close_condition,omitempty"`
-	RulesPrimary        string `json:"rules_primary"`
-	RulesSecondary      string `json:"rules_secondary,omitempty"`
-	ResolutionSource    string `json:"resolution_source,omitempty"`
+	NBA                 *NBAGame `json:"nba_game,omitempty"`
+	Venue               string   `json:"venue"`
+	ID                  string   `json:"id"`
+	Title               string   `json:"title"`
+	Event               string   `json:"event"`
+	YesLabel            string   `json:"yes_label"`
+	NoLabel             string   `json:"no_label"`
+	Deadline            string   `json:"deadline"`
+	DeadlineKind        string   `json:"deadline_kind"`
+	ExpectedExpiration  string   `json:"expected_expiration,omitempty"`
+	LatestExpiration    string   `json:"latest_expiration,omitempty"`
+	EarlyCloseCondition string   `json:"early_close_condition,omitempty"`
+	RulesPrimary        string   `json:"rules_primary"`
+	RulesSecondary      string   `json:"rules_secondary,omitempty"`
+	ResolutionSource    string   `json:"resolution_source,omitempty"`
 }
 
 func FromPolymarket(m models.Market) (Contract, bool) {
@@ -89,12 +90,14 @@ type Rejection struct {
 func PairKey(polyID, kalshiID string) string { return polyID + "\x00" + kalshiID }
 
 type FilterStats struct {
-	ComparedPairs     int            `json:"compared_pairs"`
-	TrackedPairs      int            `json:"already_tracked_pairs"`
-	RejectionExamples []Rejection    `json:"rejection_examples"`
-	TextCandidates    int            `json:"text_candidates"`
-	RejectedPairs     int            `json:"rejected_pairs"`
-	RejectionReasons  map[string]int `json:"rejection_reasons"`
+	NBAIdentityPairs      int            `json:"nba_same_game_pairs,omitempty"`
+	NBAIdentityRejections []Rejection    `json:"nba_same_game_rejections,omitempty"`
+	ComparedPairs         int            `json:"compared_pairs"`
+	TrackedPairs          int            `json:"already_tracked_pairs"`
+	RejectionExamples     []Rejection    `json:"rejection_examples"`
+	TextCandidates        int            `json:"text_candidates"`
+	RejectedPairs         int            `json:"rejected_pairs"`
+	RejectionReasons      map[string]int `json:"rejection_reasons"`
 }
 
 func Find(ctx context.Context, poly, kal []Contract, options Options) ([]Candidate, int, error) {
@@ -119,6 +122,7 @@ func FindDetailed(ctx context.Context, poly, kal []Contract, options Options) ([
 		return result
 	}
 	p, k := prepare(poly), prepare(kal)
+	ambiguousP, ambiguousK := AmbiguousNBAGames(poly), AmbiguousNBAGames(kal)
 	best := make([]Candidate, 0, options.Top)
 	total := 0
 	for _, a := range p {
@@ -127,6 +131,17 @@ func FindDetailed(ctx context.Context, poly, kal []Contract, options Options) ([
 				return nil, 0, stats, err
 			}
 			stats.ComparedPairs++
+			if a.contract.NBA != nil && b.contract.NBA != nil {
+				if ambiguousP[NBAIdentity(a.contract)] || ambiguousK[NBAIdentity(b.contract)] {
+					recordRejection(&stats, a, b, []string{"nba_ambiguous_game"})
+					continue
+				}
+				a.contract = orientNBA(a.contract, b.contract.NBA.Winner)
+				a.facts = Extract(a.contract)
+				if NBAIdentity(a.contract) == NBAIdentity(b.contract) {
+					stats.NBAIdentityPairs++
+				}
+			}
 			conflicts := Conflicts(a.facts, b.facts)
 			if options.RulesFirst && options.TrackedPairs[PairKey(a.contract.ID, b.contract.ID)] {
 				stats.TrackedPairs++
@@ -141,6 +156,13 @@ func FindDetailed(ctx context.Context, poly, kal []Contract, options Options) ([
 			score, shared := titleScore, titleShared
 			if contextScore > score {
 				score, shared = contextScore, contextShared
+			}
+			if a.contract.NBA != nil && b.contract.NBA != nil {
+				if NBAIdentity(a.contract) != NBAIdentity(b.contract) || a.contract.NBA.Winner != b.contract.NBA.Winner {
+					continue
+				}
+				score = 1
+				shared = strings.Split(a.contract.NBA.Teams, "/")
 			}
 			if score < options.Threshold || len(shared) < 2 {
 				continue
@@ -277,6 +299,9 @@ func reviewWarnings(p, k Contract) []string {
 		"Gamma endDate and Kalshi close_time have different meanings; verify event cutoff, time zone, and settlement timing.",
 		"Review resolution sources, thresholds, cancellation/postponement rules, and exceptional settlement conditions in full.",
 	}
+	if p.NBA != nil || k.NBA != nil {
+		warnings = append(warnings, "NBA score measures parsed teams/date mapping only, not probability or equivalence. Team labels remain actual outcomes, not literal YES/NO. Review original game identity, overtime, cancellation, postponement, abandonment and official final-result rules; missing policies remain unknown.")
+	}
 	if numericTerms(p) != numericTerms(k) {
 		warnings = append(warnings, "Numbers in titles/outcome labels differ or are missing; verify thresholds and event dates.")
 	}
@@ -306,6 +331,9 @@ func reviewWarnings(p, k Contract) []string {
 
 func recordRejection(stats *FilterStats, a, b prepared, reasons []string) {
 	stats.RejectedPairs++
+	if a.contract.NBA != nil && b.contract.NBA != nil && NBAIdentity(a.contract) == NBAIdentity(b.contract) && len(stats.NBAIdentityRejections) < 20 {
+		stats.NBAIdentityRejections = append(stats.NBAIdentityRejections, Rejection{a.contract.ID, b.contract.ID, reasons, a.facts, b.facts})
+	}
 	if len(stats.RejectionExamples) < 20 {
 		stats.RejectionExamples = append(stats.RejectionExamples, Rejection{a.contract.ID, b.contract.ID, reasons, a.facts, b.facts})
 	}

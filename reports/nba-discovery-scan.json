@@ -1,0 +1,2437 @@
+{
+  "mode": "read_only_bounded_discovery",
+  "generated_at": "2026-12-03T20:00:16.953934Z",
+  "reported_deadline_from": "2026-12-03T20:00:16.953934Z",
+  "reported_deadline_to": "2027-01-02T20:00:16.953934Z",
+  "note": "Pattern-based same-direction screening (NBA uses explicit team-outcome mapping), not equivalence or a full-catalog search. Date window filters platform-reported deadlines, not proven event cutoffs. Unknown facts remain unresolved; inverted equivalents and lower-ranked/unsampled markets may be missed. No pricing, approval, registry changes or trading.",
+  "samples": [
+    {
+      "profile": {
+        "id": "nba-games",
+        "family": "sports_game",
+        "polymarket_query": "NBA vs",
+        "kalshi_series": [
+          "KXNBAGAME"
+        ]
+      },
+      "polymarket_markets": 5,
+      "kalshi_markets": 36,
+      "polymarket_pages": 3,
+      "kalshi_pages": 1,
+      "unsupported_family_omitted": 1910,
+      "non_yes_no_omitted": 0,
+      "outside_or_missing_reported_deadline": 0,
+      "next_search_page": 4,
+      "search_has_more": true,
+      "kalshi_series_cursors": {
+        "KXNBAGAME": ""
+      },
+      "market_cap_reached": false,
+      "filters": {
+        "nba_same_game_pairs": 10,
+        "nba_same_game_rejections": [
+          {
+            "polymarket_id": "7166221",
+            "kalshi_id": "KXNBAGAME-26DEC03UTAPOR-UTA",
+            "reasons": [
+              "nba_no_result_policy"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "POR/UTA",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "UTA",
+                "original_start_wording": "Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "UTA",
+                  "selected_label": "Jazz",
+                  "selected_asset_id": "92906281135155118056214599210267829607363769291726512822420579707638242361432",
+                  "opponent_team": "POR",
+                  "opponent_label": "Trail Blazers",
+                  "opponent_asset_id": "75501016955080792353081111484561643095034000072492940902552794154709386423719"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "UTA",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Jazz and Trail Blazers, originally scheduled for Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event):\nIf the Jazz win, the market will resolve to \"Jazz\".\nIf the Trail Blazers win, the market will resolve to \"Trail Blazers\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "POR/UTA",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "UTA",
+                "original_start_wording": "Dec 3, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "UTA",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "If Utah wins the Utah vs Portland Pro Basketball game originally scheduled for Dec 3, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the Utah vs Portland game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Utah wins the Utah vs Portland Pro Basketball game originally scheduled for Dec 3, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7166221",
+            "kalshi_id": "KXNBAGAME-26DEC03UTAPOR-POR",
+            "reasons": [
+              "nba_no_result_policy"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "POR/UTA",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "POR",
+                "original_start_wording": "Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "POR",
+                  "selected_label": "Trail Blazers",
+                  "selected_asset_id": "75501016955080792353081111484561643095034000072492940902552794154709386423719",
+                  "opponent_team": "UTA",
+                  "opponent_label": "Jazz",
+                  "opponent_asset_id": "92906281135155118056214599210267829607363769291726512822420579707638242361432"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "POR",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Jazz and Trail Blazers, originally scheduled for Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event):\nIf the Jazz win, the market will resolve to \"Jazz\".\nIf the Trail Blazers win, the market will resolve to \"Trail Blazers\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "POR/UTA",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "POR",
+                "original_start_wording": "Dec 3, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "POR",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "If Portland wins the Utah vs Portland Pro Basketball game originally scheduled for Dec 3, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the Utah vs Portland game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Portland wins the Utah vs Portland Pro Basketball game originally scheduled for Dec 3, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7166207",
+            "kalshi_id": "KXNBAGAME-26DEC03WASMIA-WAS",
+            "reasons": [
+              "nba_no_result_policy"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "MIA/WAS",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "WAS",
+                "original_start_wording": "Thursday, December 3, 2026 at 7:30 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "WAS",
+                  "selected_label": "Wizards",
+                  "selected_asset_id": "105426785463374522069343252785158212507372409184321993521191917200251587638020",
+                  "opponent_team": "MIA",
+                  "opponent_label": "Heat",
+                  "opponent_asset_id": "84513360779135737160216422962916515951500350125253565027746701390434115537373"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "WAS",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Wizards and Heat, originally scheduled for Thursday, December 3, 2026 at 7:30 PM ET (as of creation of the first market related to the event):\nIf the Wizards win, the market will resolve to \"Wizards\".\nIf the Heat win, the market will resolve to \"Heat\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "MIA/WAS",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "WAS",
+                "original_start_wording": "Dec 3, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "WAS",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "If Washington wins the Washington vs Miami Pro Basketball game originally scheduled for Dec 3, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the Washington vs Miami game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Washington wins the Washington vs Miami Pro Basketball game originally scheduled for Dec 3, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7166207",
+            "kalshi_id": "KXNBAGAME-26DEC03WASMIA-MIA",
+            "reasons": [
+              "nba_no_result_policy"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "MIA/WAS",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "MIA",
+                "original_start_wording": "Thursday, December 3, 2026 at 7:30 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "MIA",
+                  "selected_label": "Heat",
+                  "selected_asset_id": "84513360779135737160216422962916515951500350125253565027746701390434115537373",
+                  "opponent_team": "WAS",
+                  "opponent_label": "Wizards",
+                  "opponent_asset_id": "105426785463374522069343252785158212507372409184321993521191917200251587638020"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "MIA",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Wizards and Heat, originally scheduled for Thursday, December 3, 2026 at 7:30 PM ET (as of creation of the first market related to the event):\nIf the Wizards win, the market will resolve to \"Wizards\".\nIf the Heat win, the market will resolve to \"Heat\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "MIA/WAS",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "MIA",
+                "original_start_wording": "Dec 3, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "MIA",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "If Miami wins the Washington vs Miami Pro Basketball game originally scheduled for Dec 3, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the Washington vs Miami game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Miami wins the Washington vs Miami Pro Basketball game originally scheduled for Dec 3, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7166210",
+            "kalshi_id": "KXNBAGAME-26DEC03CLECHI-CLE",
+            "reasons": [
+              "nba_no_result_policy"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "CHI/CLE",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "CLE",
+                "original_start_wording": "Thursday, December 3, 2026 at 8:00 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "CLE",
+                  "selected_label": "Cavaliers",
+                  "selected_asset_id": "39351960546255984813761540046786736649368533633718045188722935287551733345248",
+                  "opponent_team": "CHI",
+                  "opponent_label": "Bulls",
+                  "opponent_asset_id": "48593878149515255134630779420065481803638765598711595416173800860905109263968"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "CLE",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Cavaliers and Bulls, originally scheduled for Thursday, December 3, 2026 at 8:00 PM ET (as of creation of the first market related to the event):\nIf the Cavaliers win, the market will resolve to \"Cavaliers\".\nIf the Bulls win, the market will resolve to \"Bulls\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "CHI/CLE",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "CLE",
+                "original_start_wording": "Dec 3, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "CLE",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "If Cleveland wins the Cleveland vs Chicago Pro Basketball game originally scheduled for Dec 3, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the Cleveland vs Chicago game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Cleveland wins the Cleveland vs Chicago Pro Basketball game originally scheduled for Dec 3, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7166210",
+            "kalshi_id": "KXNBAGAME-26DEC03CLECHI-CHI",
+            "reasons": [
+              "nba_no_result_policy"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "CHI/CLE",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "CHI",
+                "original_start_wording": "Thursday, December 3, 2026 at 8:00 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "CHI",
+                  "selected_label": "Bulls",
+                  "selected_asset_id": "48593878149515255134630779420065481803638765598711595416173800860905109263968",
+                  "opponent_team": "CLE",
+                  "opponent_label": "Cavaliers",
+                  "opponent_asset_id": "39351960546255984813761540046786736649368533633718045188722935287551733345248"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "CHI",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Cavaliers and Bulls, originally scheduled for Thursday, December 3, 2026 at 8:00 PM ET (as of creation of the first market related to the event):\nIf the Cavaliers win, the market will resolve to \"Cavaliers\".\nIf the Bulls win, the market will resolve to \"Bulls\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "CHI/CLE",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "CHI",
+                "original_start_wording": "Dec 3, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "CHI",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "If Chicago wins the Cleveland vs Chicago Pro Basketball game originally scheduled for Dec 3, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the Cleveland vs Chicago game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Chicago wins the Cleveland vs Chicago Pro Basketball game originally scheduled for Dec 3, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7411302",
+            "kalshi_id": "KXNBAGAME-26DEC04PHIATL-PHI",
+            "reasons": [
+              "nba_no_result_policy"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "ATL/PHI",
+                "original_scheduled_date": "2026-12-04",
+                "winner_team": "PHI",
+                "original_start_wording": "Friday, December 4, 2026 at 12:00 AM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "PHI",
+                  "selected_label": "76ers",
+                  "selected_asset_id": "97947644558187219768063485034639417599914368897701520893380209428671848187367",
+                  "opponent_team": "ATL",
+                  "opponent_label": "Hawks",
+                  "opponent_asset_id": "64367014743182417111741824086767724481745550306108203421150040765003944136035"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "PHI",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between 76ers and Hawks, originally scheduled for Friday, December 4, 2026 at 12:00 AM ET (as of creation of the first market related to the event):\nIf the 76ers win, the market will resolve to \"76ers\".\nIf the Hawks win, the market will resolve to \"Hawks\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Sunday, December 6, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "ATL/PHI",
+                "original_scheduled_date": "2026-12-04",
+                "winner_team": "PHI",
+                "original_start_wording": "Dec 4, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "PHI",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4
+              },
+              "evidence": {
+                "nba_game": "If Philadelphia wins the Philadelphia vs Atlanta Pro Basketball game originally scheduled for Dec 4, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the Philadelphia vs Atlanta game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Philadelphia wins the Philadelphia vs Atlanta Pro Basketball game originally scheduled for Dec 4, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7411302",
+            "kalshi_id": "KXNBAGAME-26DEC04PHIATL-ATL",
+            "reasons": [
+              "nba_no_result_policy"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "ATL/PHI",
+                "original_scheduled_date": "2026-12-04",
+                "winner_team": "ATL",
+                "original_start_wording": "Friday, December 4, 2026 at 12:00 AM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "ATL",
+                  "selected_label": "Hawks",
+                  "selected_asset_id": "64367014743182417111741824086767724481745550306108203421150040765003944136035",
+                  "opponent_team": "PHI",
+                  "opponent_label": "76ers",
+                  "opponent_asset_id": "97947644558187219768063485034639417599914368897701520893380209428671848187367"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "ATL",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between 76ers and Hawks, originally scheduled for Friday, December 4, 2026 at 12:00 AM ET (as of creation of the first market related to the event):\nIf the 76ers win, the market will resolve to \"76ers\".\nIf the Hawks win, the market will resolve to \"Hawks\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Sunday, December 6, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "ATL/PHI",
+                "original_scheduled_date": "2026-12-04",
+                "winner_team": "ATL",
+                "original_start_wording": "Dec 4, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "ATL",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4
+              },
+              "evidence": {
+                "nba_game": "If Atlanta wins the Philadelphia vs Atlanta Pro Basketball game originally scheduled for Dec 4, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the Philadelphia vs Atlanta game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Atlanta wins the Philadelphia vs Atlanta Pro Basketball game originally scheduled for Dec 4, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7413115",
+            "kalshi_id": "KXNBAGAME-26DEC04SASDAL-SAS",
+            "reasons": [
+              "nba_no_result_policy"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "DAL/SAS",
+                "original_scheduled_date": "2026-12-04",
+                "winner_team": "SAS",
+                "original_start_wording": "Friday, December 4, 2026 at 9:30 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "SAS",
+                  "selected_label": "Spurs",
+                  "selected_asset_id": "55798759804166358404699052607431904626880766676245544548316889878912386909033",
+                  "opponent_team": "DAL",
+                  "opponent_label": "Mavericks",
+                  "opponent_asset_id": "89044307599851131939513767747171223346904248256680561059750615218173856307983"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "SAS",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Spurs and Mavericks, originally scheduled for Friday, December 4, 2026 at 9:30 PM ET (as of creation of the first market related to the event):\nIf the Spurs win, the market will resolve to \"Spurs\".\nIf the Mavericks win, the market will resolve to \"Mavericks\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Sunday, December 6, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "DAL/SAS",
+                "original_scheduled_date": "2026-12-04",
+                "winner_team": "SAS",
+                "original_start_wording": "Dec 4, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "SAS",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4
+              },
+              "evidence": {
+                "nba_game": "If San Antonio wins the San Antonio vs Dallas Pro Basketball game originally scheduled for Dec 4, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the San Antonio vs Dallas game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If San Antonio wins the San Antonio vs Dallas Pro Basketball game originally scheduled for Dec 4, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7413115",
+            "kalshi_id": "KXNBAGAME-26DEC04SASDAL-DAL",
+            "reasons": [
+              "nba_no_result_policy"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "DAL/SAS",
+                "original_scheduled_date": "2026-12-04",
+                "winner_team": "DAL",
+                "original_start_wording": "Friday, December 4, 2026 at 9:30 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "DAL",
+                  "selected_label": "Mavericks",
+                  "selected_asset_id": "89044307599851131939513767747171223346904248256680561059750615218173856307983",
+                  "opponent_team": "SAS",
+                  "opponent_label": "Spurs",
+                  "opponent_asset_id": "55798759804166358404699052607431904626880766676245544548316889878912386909033"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "DAL",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Spurs and Mavericks, originally scheduled for Friday, December 4, 2026 at 9:30 PM ET (as of creation of the first market related to the event):\nIf the Spurs win, the market will resolve to \"Spurs\".\nIf the Mavericks win, the market will resolve to \"Mavericks\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Sunday, December 6, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "DAL/SAS",
+                "original_scheduled_date": "2026-12-04",
+                "winner_team": "DAL",
+                "original_start_wording": "Dec 4, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "DAL",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4
+              },
+              "evidence": {
+                "nba_game": "If Dallas wins the San Antonio vs Dallas Pro Basketball game originally scheduled for Dec 4, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the San Antonio vs Dallas game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Dallas wins the San Antonio vs Dallas Pro Basketball game originally scheduled for Dec 4, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          }
+        ],
+        "compared_pairs": 180,
+        "already_tracked_pairs": 0,
+        "rejection_examples": [
+          {
+            "polymarket_id": "7166221",
+            "kalshi_id": "KXNBAGAME-26DEC06LACMIN-MIN",
+            "reasons": [
+              "direction",
+              "nba_game_date",
+              "nba_no_result_policy",
+              "nba_teams",
+              "nba_winner",
+              "observation_date"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "POR/UTA",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "POR",
+                "original_start_wording": "Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "POR",
+                  "selected_label": "Trail Blazers",
+                  "selected_asset_id": "75501016955080792353081111484561643095034000072492940902552794154709386423719",
+                  "opponent_team": "UTA",
+                  "opponent_label": "Jazz",
+                  "opponent_asset_id": "92906281135155118056214599210267829607363769291726512822420579707638242361432"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "POR",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Jazz and Trail Blazers, originally scheduled for Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event):\nIf the Jazz win, the market will resolve to \"Jazz\".\nIf the Trail Blazers win, the market will resolve to \"Trail Blazers\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "LAC/MIN",
+                "original_scheduled_date": "2026-12-06",
+                "winner_team": "MIN",
+                "original_start_wording": "Dec 6, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "MIN",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 6
+              },
+              "evidence": {
+                "nba_game": "If Minnesota wins the Los Angeles C vs Minnesota Pro Basketball game originally scheduled for Dec 6, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the Los Angeles C vs Minnesota game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Minnesota wins the Los Angeles C vs Minnesota Pro Basketball game originally scheduled for Dec 6, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7166221",
+            "kalshi_id": "KXNBAGAME-26DEC06LACMIN-LAC",
+            "reasons": [
+              "direction",
+              "nba_game_date",
+              "nba_no_result_policy",
+              "nba_teams",
+              "nba_winner",
+              "observation_date"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "POR/UTA",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "POR",
+                "original_start_wording": "Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "POR",
+                  "selected_label": "Trail Blazers",
+                  "selected_asset_id": "75501016955080792353081111484561643095034000072492940902552794154709386423719",
+                  "opponent_team": "UTA",
+                  "opponent_label": "Jazz",
+                  "opponent_asset_id": "92906281135155118056214599210267829607363769291726512822420579707638242361432"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "POR",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Jazz and Trail Blazers, originally scheduled for Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event):\nIf the Jazz win, the market will resolve to \"Jazz\".\nIf the Trail Blazers win, the market will resolve to \"Trail Blazers\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "LAC/MIN",
+                "original_scheduled_date": "2026-12-06",
+                "winner_team": "LAC",
+                "original_start_wording": "Dec 6, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "LAC",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 6
+              },
+              "evidence": {
+                "nba_game": "If Los Angeles C wins the Los Angeles C vs Minnesota Pro Basketball game originally scheduled for Dec 6, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the Los Angeles C vs Minnesota game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Los Angeles C wins the Los Angeles C vs Minnesota Pro Basketball game originally scheduled for Dec 6, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7166221",
+            "kalshi_id": "KXNBAGAME-26DEC07BKNCHI-CHI",
+            "reasons": [
+              "direction",
+              "nba_game_date",
+              "nba_no_result_policy",
+              "nba_teams",
+              "nba_winner",
+              "observation_date"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "POR/UTA",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "POR",
+                "original_start_wording": "Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "POR",
+                  "selected_label": "Trail Blazers",
+                  "selected_asset_id": "75501016955080792353081111484561643095034000072492940902552794154709386423719",
+                  "opponent_team": "UTA",
+                  "opponent_label": "Jazz",
+                  "opponent_asset_id": "92906281135155118056214599210267829607363769291726512822420579707638242361432"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "POR",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Jazz and Trail Blazers, originally scheduled for Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event):\nIf the Jazz win, the market will resolve to \"Jazz\".\nIf the Trail Blazers win, the market will resolve to \"Trail Blazers\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "BKN/CHI",
+                "original_scheduled_date": "2026-12-07",
+                "winner_team": "CHI",
+                "original_start_wording": "Dec 7, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "CHI",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 7
+              },
+              "evidence": {
+                "nba_game": "If Chicago wins the Brooklyn vs Chicago Pro Basketball game originally scheduled for Dec 7, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the Brooklyn vs Chicago game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Chicago wins the Brooklyn vs Chicago Pro Basketball game originally scheduled for Dec 7, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7166221",
+            "kalshi_id": "KXNBAGAME-26DEC07BKNCHI-BKN",
+            "reasons": [
+              "direction",
+              "nba_game_date",
+              "nba_no_result_policy",
+              "nba_teams",
+              "nba_winner",
+              "observation_date"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "POR/UTA",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "POR",
+                "original_start_wording": "Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "POR",
+                  "selected_label": "Trail Blazers",
+                  "selected_asset_id": "75501016955080792353081111484561643095034000072492940902552794154709386423719",
+                  "opponent_team": "UTA",
+                  "opponent_label": "Jazz",
+                  "opponent_asset_id": "92906281135155118056214599210267829607363769291726512822420579707638242361432"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "POR",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Jazz and Trail Blazers, originally scheduled for Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event):\nIf the Jazz win, the market will resolve to \"Jazz\".\nIf the Trail Blazers win, the market will resolve to \"Trail Blazers\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "BKN/CHI",
+                "original_scheduled_date": "2026-12-07",
+                "winner_team": "BKN",
+                "original_start_wording": "Dec 7, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "BKN",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 7
+              },
+              "evidence": {
+                "nba_game": "If Brooklyn wins the Brooklyn vs Chicago Pro Basketball game originally scheduled for Dec 7, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the Brooklyn vs Chicago game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Brooklyn wins the Brooklyn vs Chicago Pro Basketball game originally scheduled for Dec 7, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7166221",
+            "kalshi_id": "KXNBAGAME-26DEC07MIAIND-MIA",
+            "reasons": [
+              "direction",
+              "nba_game_date",
+              "nba_no_result_policy",
+              "nba_teams",
+              "nba_winner",
+              "observation_date"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "POR/UTA",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "POR",
+                "original_start_wording": "Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "POR",
+                  "selected_label": "Trail Blazers",
+                  "selected_asset_id": "75501016955080792353081111484561643095034000072492940902552794154709386423719",
+                  "opponent_team": "UTA",
+                  "opponent_label": "Jazz",
+                  "opponent_asset_id": "92906281135155118056214599210267829607363769291726512822420579707638242361432"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "POR",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Jazz and Trail Blazers, originally scheduled for Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event):\nIf the Jazz win, the market will resolve to \"Jazz\".\nIf the Trail Blazers win, the market will resolve to \"Trail Blazers\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "IND/MIA",
+                "original_scheduled_date": "2026-12-07",
+                "winner_team": "MIA",
+                "original_start_wording": "Dec 7, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "MIA",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 7
+              },
+              "evidence": {
+                "nba_game": "If Miami wins the Miami vs Indiana Pro Basketball game originally scheduled for Dec 7, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the Miami vs Indiana game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Miami wins the Miami vs Indiana Pro Basketball game originally scheduled for Dec 7, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7166221",
+            "kalshi_id": "KXNBAGAME-26DEC07MIAIND-IND",
+            "reasons": [
+              "direction",
+              "nba_game_date",
+              "nba_no_result_policy",
+              "nba_teams",
+              "nba_winner",
+              "observation_date"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "POR/UTA",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "POR",
+                "original_start_wording": "Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "POR",
+                  "selected_label": "Trail Blazers",
+                  "selected_asset_id": "75501016955080792353081111484561643095034000072492940902552794154709386423719",
+                  "opponent_team": "UTA",
+                  "opponent_label": "Jazz",
+                  "opponent_asset_id": "92906281135155118056214599210267829607363769291726512822420579707638242361432"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "POR",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Jazz and Trail Blazers, originally scheduled for Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event):\nIf the Jazz win, the market will resolve to \"Jazz\".\nIf the Trail Blazers win, the market will resolve to \"Trail Blazers\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "IND/MIA",
+                "original_scheduled_date": "2026-12-07",
+                "winner_team": "IND",
+                "original_start_wording": "Dec 7, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "IND",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 7
+              },
+              "evidence": {
+                "nba_game": "If Indiana wins the Miami vs Indiana Pro Basketball game originally scheduled for Dec 7, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the Miami vs Indiana game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Indiana wins the Miami vs Indiana Pro Basketball game originally scheduled for Dec 7, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7166221",
+            "kalshi_id": "KXNBAGAME-26DEC06LALOKC-OKC",
+            "reasons": [
+              "direction",
+              "nba_game_date",
+              "nba_no_result_policy",
+              "nba_teams",
+              "nba_winner",
+              "observation_date"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "POR/UTA",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "POR",
+                "original_start_wording": "Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "POR",
+                  "selected_label": "Trail Blazers",
+                  "selected_asset_id": "75501016955080792353081111484561643095034000072492940902552794154709386423719",
+                  "opponent_team": "UTA",
+                  "opponent_label": "Jazz",
+                  "opponent_asset_id": "92906281135155118056214599210267829607363769291726512822420579707638242361432"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "POR",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Jazz and Trail Blazers, originally scheduled for Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event):\nIf the Jazz win, the market will resolve to \"Jazz\".\nIf the Trail Blazers win, the market will resolve to \"Trail Blazers\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "LAL/OKC",
+                "original_scheduled_date": "2026-12-06",
+                "winner_team": "OKC",
+                "original_start_wording": "Dec 6, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "OKC",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 6
+              },
+              "evidence": {
+                "nba_game": "If Oklahoma City wins the Los Angeles L vs Oklahoma City Pro Basketball game originally scheduled for Dec 6, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the Los Angeles L vs Oklahoma City game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Oklahoma City wins the Los Angeles L vs Oklahoma City Pro Basketball game originally scheduled for Dec 6, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7166221",
+            "kalshi_id": "KXNBAGAME-26DEC06LALOKC-LAL",
+            "reasons": [
+              "direction",
+              "nba_game_date",
+              "nba_no_result_policy",
+              "nba_teams",
+              "nba_winner",
+              "observation_date"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "POR/UTA",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "POR",
+                "original_start_wording": "Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "POR",
+                  "selected_label": "Trail Blazers",
+                  "selected_asset_id": "75501016955080792353081111484561643095034000072492940902552794154709386423719",
+                  "opponent_team": "UTA",
+                  "opponent_label": "Jazz",
+                  "opponent_asset_id": "92906281135155118056214599210267829607363769291726512822420579707638242361432"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "POR",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Jazz and Trail Blazers, originally scheduled for Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event):\nIf the Jazz win, the market will resolve to \"Jazz\".\nIf the Trail Blazers win, the market will resolve to \"Trail Blazers\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "LAL/OKC",
+                "original_scheduled_date": "2026-12-06",
+                "winner_team": "LAL",
+                "original_start_wording": "Dec 6, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "LAL",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 6
+              },
+              "evidence": {
+                "nba_game": "If Los Angeles L wins the Los Angeles L vs Oklahoma City Pro Basketball game originally scheduled for Dec 6, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the Los Angeles L vs Oklahoma City game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Los Angeles L wins the Los Angeles L vs Oklahoma City Pro Basketball game originally scheduled for Dec 6, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7166221",
+            "kalshi_id": "KXNBAGAME-26DEC06WASNYK-WAS",
+            "reasons": [
+              "direction",
+              "nba_game_date",
+              "nba_no_result_policy",
+              "nba_teams",
+              "nba_winner",
+              "observation_date"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "POR/UTA",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "POR",
+                "original_start_wording": "Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "POR",
+                  "selected_label": "Trail Blazers",
+                  "selected_asset_id": "75501016955080792353081111484561643095034000072492940902552794154709386423719",
+                  "opponent_team": "UTA",
+                  "opponent_label": "Jazz",
+                  "opponent_asset_id": "92906281135155118056214599210267829607363769291726512822420579707638242361432"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "POR",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Jazz and Trail Blazers, originally scheduled for Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event):\nIf the Jazz win, the market will resolve to \"Jazz\".\nIf the Trail Blazers win, the market will resolve to \"Trail Blazers\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "NYK/WAS",
+                "original_scheduled_date": "2026-12-06",
+                "winner_team": "WAS",
+                "original_start_wording": "Dec 6, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "WAS",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 6
+              },
+              "evidence": {
+                "nba_game": "If Washington wins the Washington vs New York Pro Basketball game originally scheduled for Dec 6, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the Washington vs New York game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Washington wins the Washington vs New York Pro Basketball game originally scheduled for Dec 6, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7166221",
+            "kalshi_id": "KXNBAGAME-26DEC06WASNYK-NYK",
+            "reasons": [
+              "direction",
+              "nba_game_date",
+              "nba_no_result_policy",
+              "nba_teams",
+              "nba_winner",
+              "observation_date"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "POR/UTA",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "POR",
+                "original_start_wording": "Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "POR",
+                  "selected_label": "Trail Blazers",
+                  "selected_asset_id": "75501016955080792353081111484561643095034000072492940902552794154709386423719",
+                  "opponent_team": "UTA",
+                  "opponent_label": "Jazz",
+                  "opponent_asset_id": "92906281135155118056214599210267829607363769291726512822420579707638242361432"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "POR",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Jazz and Trail Blazers, originally scheduled for Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event):\nIf the Jazz win, the market will resolve to \"Jazz\".\nIf the Trail Blazers win, the market will resolve to \"Trail Blazers\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "NYK/WAS",
+                "original_scheduled_date": "2026-12-06",
+                "winner_team": "NYK",
+                "original_start_wording": "Dec 6, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "NYK",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 6
+              },
+              "evidence": {
+                "nba_game": "If New York wins the Washington vs New York Pro Basketball game originally scheduled for Dec 6, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the Washington vs New York game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If New York wins the Washington vs New York Pro Basketball game originally scheduled for Dec 6, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7166221",
+            "kalshi_id": "KXNBAGAME-26DEC06ORLCLE-ORL",
+            "reasons": [
+              "direction",
+              "nba_game_date",
+              "nba_no_result_policy",
+              "nba_teams",
+              "nba_winner",
+              "observation_date"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "POR/UTA",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "POR",
+                "original_start_wording": "Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "POR",
+                  "selected_label": "Trail Blazers",
+                  "selected_asset_id": "75501016955080792353081111484561643095034000072492940902552794154709386423719",
+                  "opponent_team": "UTA",
+                  "opponent_label": "Jazz",
+                  "opponent_asset_id": "92906281135155118056214599210267829607363769291726512822420579707638242361432"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "POR",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Jazz and Trail Blazers, originally scheduled for Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event):\nIf the Jazz win, the market will resolve to \"Jazz\".\nIf the Trail Blazers win, the market will resolve to \"Trail Blazers\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "CLE/ORL",
+                "original_scheduled_date": "2026-12-06",
+                "winner_team": "ORL",
+                "original_start_wording": "Dec 6, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "ORL",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 6
+              },
+              "evidence": {
+                "nba_game": "If Orlando wins the Orlando vs Cleveland Pro Basketball game originally scheduled for Dec 6, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the Orlando vs Cleveland game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Orlando wins the Orlando vs Cleveland Pro Basketball game originally scheduled for Dec 6, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7166221",
+            "kalshi_id": "KXNBAGAME-26DEC06ORLCLE-CLE",
+            "reasons": [
+              "direction",
+              "nba_game_date",
+              "nba_no_result_policy",
+              "nba_teams",
+              "nba_winner",
+              "observation_date"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "POR/UTA",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "POR",
+                "original_start_wording": "Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "POR",
+                  "selected_label": "Trail Blazers",
+                  "selected_asset_id": "75501016955080792353081111484561643095034000072492940902552794154709386423719",
+                  "opponent_team": "UTA",
+                  "opponent_label": "Jazz",
+                  "opponent_asset_id": "92906281135155118056214599210267829607363769291726512822420579707638242361432"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "POR",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Jazz and Trail Blazers, originally scheduled for Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event):\nIf the Jazz win, the market will resolve to \"Jazz\".\nIf the Trail Blazers win, the market will resolve to \"Trail Blazers\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "CLE/ORL",
+                "original_scheduled_date": "2026-12-06",
+                "winner_team": "CLE",
+                "original_start_wording": "Dec 6, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "CLE",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 6
+              },
+              "evidence": {
+                "nba_game": "If Cleveland wins the Orlando vs Cleveland Pro Basketball game originally scheduled for Dec 6, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the Orlando vs Cleveland game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Cleveland wins the Orlando vs Cleveland Pro Basketball game originally scheduled for Dec 6, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7166221",
+            "kalshi_id": "KXNBAGAME-26DEC06MILUTA-UTA",
+            "reasons": [
+              "nba_game_date",
+              "nba_no_result_policy",
+              "nba_teams",
+              "observation_date"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "POR/UTA",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "UTA",
+                "original_start_wording": "Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "UTA",
+                  "selected_label": "Jazz",
+                  "selected_asset_id": "92906281135155118056214599210267829607363769291726512822420579707638242361432",
+                  "opponent_team": "POR",
+                  "opponent_label": "Trail Blazers",
+                  "opponent_asset_id": "75501016955080792353081111484561643095034000072492940902552794154709386423719"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "UTA",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Jazz and Trail Blazers, originally scheduled for Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event):\nIf the Jazz win, the market will resolve to \"Jazz\".\nIf the Trail Blazers win, the market will resolve to \"Trail Blazers\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "MIL/UTA",
+                "original_scheduled_date": "2026-12-06",
+                "winner_team": "UTA",
+                "original_start_wording": "Dec 6, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "UTA",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 6
+              },
+              "evidence": {
+                "nba_game": "If Utah wins the Milwaukee vs Utah Pro Basketball game originally scheduled for Dec 6, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the Milwaukee vs Utah game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Utah wins the Milwaukee vs Utah Pro Basketball game originally scheduled for Dec 6, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7166221",
+            "kalshi_id": "KXNBAGAME-26DEC06MILUTA-MIL",
+            "reasons": [
+              "direction",
+              "nba_game_date",
+              "nba_no_result_policy",
+              "nba_teams",
+              "nba_winner",
+              "observation_date"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "POR/UTA",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "UTA",
+                "original_start_wording": "Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "UTA",
+                  "selected_label": "Jazz",
+                  "selected_asset_id": "92906281135155118056214599210267829607363769291726512822420579707638242361432",
+                  "opponent_team": "POR",
+                  "opponent_label": "Trail Blazers",
+                  "opponent_asset_id": "75501016955080792353081111484561643095034000072492940902552794154709386423719"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "UTA",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Jazz and Trail Blazers, originally scheduled for Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event):\nIf the Jazz win, the market will resolve to \"Jazz\".\nIf the Trail Blazers win, the market will resolve to \"Trail Blazers\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "MIL/UTA",
+                "original_scheduled_date": "2026-12-06",
+                "winner_team": "MIL",
+                "original_start_wording": "Dec 6, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "MIL",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 6
+              },
+              "evidence": {
+                "nba_game": "If Milwaukee wins the Milwaukee vs Utah Pro Basketball game originally scheduled for Dec 6, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the Milwaukee vs Utah game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Milwaukee wins the Milwaukee vs Utah Pro Basketball game originally scheduled for Dec 6, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7166221",
+            "kalshi_id": "KXNBAGAME-26DEC04SASDAL-SAS",
+            "reasons": [
+              "direction",
+              "nba_game_date",
+              "nba_no_result_policy",
+              "nba_teams",
+              "nba_winner",
+              "observation_date"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "POR/UTA",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "UTA",
+                "original_start_wording": "Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "UTA",
+                  "selected_label": "Jazz",
+                  "selected_asset_id": "92906281135155118056214599210267829607363769291726512822420579707638242361432",
+                  "opponent_team": "POR",
+                  "opponent_label": "Trail Blazers",
+                  "opponent_asset_id": "75501016955080792353081111484561643095034000072492940902552794154709386423719"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "UTA",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Jazz and Trail Blazers, originally scheduled for Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event):\nIf the Jazz win, the market will resolve to \"Jazz\".\nIf the Trail Blazers win, the market will resolve to \"Trail Blazers\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "DAL/SAS",
+                "original_scheduled_date": "2026-12-04",
+                "winner_team": "SAS",
+                "original_start_wording": "Dec 4, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "SAS",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4
+              },
+              "evidence": {
+                "nba_game": "If San Antonio wins the San Antonio vs Dallas Pro Basketball game originally scheduled for Dec 4, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the San Antonio vs Dallas game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If San Antonio wins the San Antonio vs Dallas Pro Basketball game originally scheduled for Dec 4, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7166221",
+            "kalshi_id": "KXNBAGAME-26DEC04SASDAL-DAL",
+            "reasons": [
+              "direction",
+              "nba_game_date",
+              "nba_no_result_policy",
+              "nba_teams",
+              "nba_winner",
+              "observation_date"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "POR/UTA",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "UTA",
+                "original_start_wording": "Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "UTA",
+                  "selected_label": "Jazz",
+                  "selected_asset_id": "92906281135155118056214599210267829607363769291726512822420579707638242361432",
+                  "opponent_team": "POR",
+                  "opponent_label": "Trail Blazers",
+                  "opponent_asset_id": "75501016955080792353081111484561643095034000072492940902552794154709386423719"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "UTA",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Jazz and Trail Blazers, originally scheduled for Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event):\nIf the Jazz win, the market will resolve to \"Jazz\".\nIf the Trail Blazers win, the market will resolve to \"Trail Blazers\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "DAL/SAS",
+                "original_scheduled_date": "2026-12-04",
+                "winner_team": "DAL",
+                "original_start_wording": "Dec 4, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "DAL",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4
+              },
+              "evidence": {
+                "nba_game": "If Dallas wins the San Antonio vs Dallas Pro Basketball game originally scheduled for Dec 4, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the San Antonio vs Dallas game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Dallas wins the San Antonio vs Dallas Pro Basketball game originally scheduled for Dec 4, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7166221",
+            "kalshi_id": "KXNBAGAME-26DEC07CHATOR-TOR",
+            "reasons": [
+              "direction",
+              "nba_game_date",
+              "nba_no_result_policy",
+              "nba_teams",
+              "nba_winner",
+              "observation_date"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "POR/UTA",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "UTA",
+                "original_start_wording": "Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "UTA",
+                  "selected_label": "Jazz",
+                  "selected_asset_id": "92906281135155118056214599210267829607363769291726512822420579707638242361432",
+                  "opponent_team": "POR",
+                  "opponent_label": "Trail Blazers",
+                  "opponent_asset_id": "75501016955080792353081111484561643095034000072492940902552794154709386423719"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "UTA",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Jazz and Trail Blazers, originally scheduled for Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event):\nIf the Jazz win, the market will resolve to \"Jazz\".\nIf the Trail Blazers win, the market will resolve to \"Trail Blazers\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "CHA/TOR",
+                "original_scheduled_date": "2026-12-07",
+                "winner_team": "TOR",
+                "original_start_wording": "Dec 7, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "TOR",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 7
+              },
+              "evidence": {
+                "nba_game": "If Toronto wins the Charlotte vs Toronto Pro Basketball game originally scheduled for Dec 7, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the Charlotte vs Toronto game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Toronto wins the Charlotte vs Toronto Pro Basketball game originally scheduled for Dec 7, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7166221",
+            "kalshi_id": "KXNBAGAME-26DEC07CHATOR-CHA",
+            "reasons": [
+              "direction",
+              "nba_game_date",
+              "nba_no_result_policy",
+              "nba_teams",
+              "nba_winner",
+              "observation_date"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "POR/UTA",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "UTA",
+                "original_start_wording": "Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "UTA",
+                  "selected_label": "Jazz",
+                  "selected_asset_id": "92906281135155118056214599210267829607363769291726512822420579707638242361432",
+                  "opponent_team": "POR",
+                  "opponent_label": "Trail Blazers",
+                  "opponent_asset_id": "75501016955080792353081111484561643095034000072492940902552794154709386423719"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "UTA",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Jazz and Trail Blazers, originally scheduled for Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event):\nIf the Jazz win, the market will resolve to \"Jazz\".\nIf the Trail Blazers win, the market will resolve to \"Trail Blazers\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "CHA/TOR",
+                "original_scheduled_date": "2026-12-07",
+                "winner_team": "CHA",
+                "original_start_wording": "Dec 7, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "CHA",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 7
+              },
+              "evidence": {
+                "nba_game": "If Charlotte wins the Charlotte vs Toronto Pro Basketball game originally scheduled for Dec 7, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the Charlotte vs Toronto game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Charlotte wins the Charlotte vs Toronto Pro Basketball game originally scheduled for Dec 7, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7166221",
+            "kalshi_id": "KXNBAGAME-26DEC06SACDEN-SAC",
+            "reasons": [
+              "direction",
+              "nba_game_date",
+              "nba_no_result_policy",
+              "nba_teams",
+              "nba_winner",
+              "observation_date"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "POR/UTA",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "UTA",
+                "original_start_wording": "Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "UTA",
+                  "selected_label": "Jazz",
+                  "selected_asset_id": "92906281135155118056214599210267829607363769291726512822420579707638242361432",
+                  "opponent_team": "POR",
+                  "opponent_label": "Trail Blazers",
+                  "opponent_asset_id": "75501016955080792353081111484561643095034000072492940902552794154709386423719"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "UTA",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Jazz and Trail Blazers, originally scheduled for Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event):\nIf the Jazz win, the market will resolve to \"Jazz\".\nIf the Trail Blazers win, the market will resolve to \"Trail Blazers\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "DEN/SAC",
+                "original_scheduled_date": "2026-12-06",
+                "winner_team": "SAC",
+                "original_start_wording": "Dec 6, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "SAC",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 6
+              },
+              "evidence": {
+                "nba_game": "If Sacramento wins the Sacramento vs Denver Pro Basketball game originally scheduled for Dec 6, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the Sacramento vs Denver game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Sacramento wins the Sacramento vs Denver Pro Basketball game originally scheduled for Dec 6, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "7166221",
+            "kalshi_id": "KXNBAGAME-26DEC06SACDEN-DEN",
+            "reasons": [
+              "direction",
+              "nba_game_date",
+              "nba_no_result_policy",
+              "nba_teams",
+              "nba_winner",
+              "observation_date"
+            ],
+            "polymarket_facts": {
+              "nba_game": {
+                "teams": "POR/UTA",
+                "original_scheduled_date": "2026-12-03",
+                "winner_team": "UTA",
+                "original_start_wording": "Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event)",
+                "overtime": "included",
+                "no_result_policy": "split_50_50",
+                "polymarket_outcome_mapping": {
+                  "selected_team": "UTA",
+                  "selected_label": "Jazz",
+                  "selected_asset_id": "92906281135155118056214599210267829607363769291726512822420579707638242361432",
+                  "opponent_team": "POR",
+                  "opponent_label": "Trail Blazers",
+                  "opponent_asset_id": "75501016955080792353081111484561643095034000072492940902552794154709386423719"
+                }
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "UTA",
+              "observation_mode": "full_game",
+              "resolution_source_family": "nba.com",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 3
+              },
+              "evidence": {
+                "nba_game": "In the upcoming NBA game between Jazz and Trail Blazers, originally scheduled for Thursday, December 3, 2026 at 10:00 PM ET (as of creation of the first market related to the event):\nIf the Jazz win, the market will resolve to \"Jazz\".\nIf the Trail Blazers win, the market will resolve to \"Trail Blazers\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.\nThe result will be determined based on the final score including any overtime periods.",
+                "resolution_source": "https://www.nba.com/"
+              },
+              "unknown_details": [
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "nba_game": {
+                "teams": "DEN/SAC",
+                "original_scheduled_date": "2026-12-06",
+                "winner_team": "DEN",
+                "original_start_wording": "Dec 6, 2026",
+                "no_result_policy": "exchange_fair_price"
+              },
+              "subject": "nba_game",
+              "contract_type": "game_winner",
+              "direction": "DEN",
+              "observation_mode": "full_game",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 6
+              },
+              "evidence": {
+                "nba_game": "If Denver wins the Sacramento vs Denver Pro Basketball game originally scheduled for Dec 6, 2026, then the market resolves to Yes.",
+                "nba_secondary_rules": "If the Sacramento vs Denver game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+                "observation_date": "If Denver wins the Sacramento vs Denver Pro Basketball game originally scheduled for Dec 6, 2026, then the market resolves to Yes."
+              },
+              "unknown_details": [
+                "NBA overtime policy",
+                "NBA postponement cutoff and abandonment rules",
+                "NBA game identity and final-result review",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            }
+          }
+        ],
+        "text_candidates": 0,
+        "rejected_pairs": 180,
+        "rejection_reasons": {
+          "direction": 164,
+          "nba_game_date": 154,
+          "nba_no_result_policy": 180,
+          "nba_teams": 170,
+          "nba_winner": 164,
+          "observation_date": 154
+        }
+      },
+      "surviving_pairs": 0,
+      "retained_candidates": 0,
+      "warnings": [
+        "Page bounds reached with more results possible; continuation is reported, not fetched automatically."
+      ],
+      "errors": []
+    }
+  ],
+  "new_review_queue": [],
+  "incomplete": true
+}

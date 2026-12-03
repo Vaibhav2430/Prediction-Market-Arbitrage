@@ -19,3 +19,13 @@ func TestSearchPreservesVerifiedEventAndQuestionIDs(t *testing.T) {
 		t.Fatalf("%+v %v", page, e)
 	}
 }
+
+func TestTeamMoneylineTypeAndAssetAlignmentPreserved(t *testing.T) {
+	m, include, e := parseMarket([]byte(record(map[string]any{"sportsMarketType": "moneyline", "outcomes": `["Jazz","Trail Blazers"]`, "clobTokenIds": `["11","22"]`})))
+	if e != nil || !include || m.SportsMarketType != "moneyline" || m.Outcomes[0].TokenID != "11" || m.Outcomes[1].Name != "Trail Blazers" {
+		t.Fatal(m, include, e)
+	}
+	if _, _, ok := m.YesNoOutcomes(); ok {
+		t.Fatal("team outcomes became YES/NO")
+	}
+}

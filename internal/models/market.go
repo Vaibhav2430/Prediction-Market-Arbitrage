@@ -17,6 +17,7 @@ type Outcome struct {
 }
 
 type Market struct {
+	SportsMarketType string
 	ID               string
 	Question         string
 	Slug             string

@@ -14,6 +14,7 @@ import (
 // Facts are conservative extractions, not a semantic proof. Empty fields are
 // unknown. Evidence identifies original text used by each recognized pattern.
 type Facts struct {
+	NBA               *NBAGame          `json:"nba_game,omitempty"`
 	Fed               *FedDecision      `json:"fed_decision,omitempty"`
 	ObservationPeriod string            `json:"observation_period,omitempty"`
 	Station           string            `json:"observation_station,omitempty"`
@@ -271,6 +272,28 @@ func Extract(c Contract) Facts {
 		f.Observation.Clock, f.Observation.Zone = clock, zone
 		f.Evidence["observation_clock"] = c.RulesPrimary
 	}
+	if c.NBA != nil {
+		f.NBA = c.NBA
+		f.Subject = "nba_game"
+		f.Kind = "game_winner"
+		f.Direction = c.NBA.Winner
+		f.Lower = ""
+		f.Upper = ""
+		f.Mode = "full_game"
+		d, _ := time.Parse("2006-01-02", c.NBA.Date)
+		f.Observation = Observation{Year: d.Year(), Month: int(d.Month()), Day: d.Day()}
+		delete(f.Evidence, "observation_clock")
+		f.Evidence["nba_game"] = c.RulesPrimary
+		if c.RulesSecondary != "" {
+			f.Evidence["nba_secondary_rules"] = c.RulesSecondary
+		}
+		for _, v := range []struct{ name, value string }{{"NBA overtime policy", c.NBA.Overtime}, {"NBA no-result policy", c.NBA.NoResult}} {
+			if v.value == "" {
+				f.Unknown = append(f.Unknown, v.name)
+			}
+		}
+		f.Unknown = append(f.Unknown, "NBA postponement cutoff and abandonment rules", "NBA game identity and final-result review")
+	}
 	extractWeatherObservation(c, &f)
 	extractFed(c, &f)
 	if f.Fed != nil {
@@ -384,6 +407,13 @@ func Conflicts(a, b Facts) []string {
 		}
 	}
 	different("subject", a.Subject, b.Subject)
+	if a.NBA != nil && b.NBA != nil {
+		different("nba_teams", a.NBA.Teams, b.NBA.Teams)
+		different("nba_game_date", a.NBA.Date, b.NBA.Date)
+		different("nba_winner", a.NBA.Winner, b.NBA.Winner)
+		different("nba_overtime", a.NBA.Overtime, b.NBA.Overtime)
+		different("nba_no_result_policy", a.NBA.NoResult, b.NBA.NoResult)
+	}
 	if a.Fed != nil && b.Fed != nil {
 		different("fed_meeting", a.Fed.Meeting, b.Fed.Meeting)
 		different("fed_action", a.Fed.Action, b.Fed.Action)

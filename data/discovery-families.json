@@ -6,6 +6,6 @@
     {"id":"weather-chicago","family":"daily_temperature","polymarket_query":"highest temperature Chicago","kalshi_series":["KXHIGHCHI"]},
     {"id":"bitcoin","family":"crypto_price","polymarket_query":"Bitcoin","kalshi_series":["KXBTCD"]},
     {"id":"unemployment","family":"economic_release","polymarket_query":"unemployment","kalshi_series":["KXU3"]},
-    {"id":"nba-games","family":"sports_game","polymarket_query":"NBA","kalshi_series":["KXNBAGAME"]}
+    {"id":"nba-games","family":"sports_game","polymarket_query":"NBA vs","kalshi_series":["KXNBAGAME"]}
   ]
 }

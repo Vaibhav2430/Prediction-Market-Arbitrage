@@ -11,6 +11,8 @@ import (
 	"net/url"
 	"regexp"
 	"strings"
+
+	"github.com/Vaibhav2430/Prediction-Market-Arbitrage/internal/matching"
 )
 
 const maxBytes = 4 << 20
@@ -23,6 +25,9 @@ func Dimensions(family string) []string {
 	result := append([]string{}, dimensions...)
 	if family == "presidential_nomination" {
 		result = append(result, "death_before_acceptance", "death_after_acceptance")
+	}
+	if family == "sports_game" {
+		result = append(result, "game_identity", "overtime", "abandonment", "no_result_payout")
 	}
 	if family == "daily_temperature" {
 		result = append(result, "observation_station", "temperature_measurement", "rounding", "missing_data")
@@ -52,14 +57,15 @@ type Review struct {
 	Checks              []Check `json:"checks"`
 }
 type Pair struct {
-	ID           string   `json:"id"`
-	Family       string   `json:"family"`
-	PolymarketID string   `json:"polymarket_id"`
-	KalshiTicker string   `json:"kalshi_ticker"`
-	Relation     string   `json:"assumed_yes_relation"`
-	EventIDs     []string `json:"polymarket_event_ids,omitempty"`
-	QuestionID   string   `json:"polymarket_question_id,omitempty"`
-	Review       *Review  `json:"manual_review,omitempty"`
+	NBAMapping   *matching.NBAOutcomeMapping `json:"nba_outcome_mapping,omitempty"`
+	ID           string                      `json:"id"`
+	Family       string                      `json:"family"`
+	PolymarketID string                      `json:"polymarket_id"`
+	KalshiTicker string                      `json:"kalshi_ticker"`
+	Relation     string                      `json:"assumed_yes_relation"`
+	EventIDs     []string                    `json:"polymarket_event_ids,omitempty"`
+	QuestionID   string                      `json:"polymarket_question_id,omitempty"`
+	Review       *Review                     `json:"manual_review,omitempty"`
 }
 type Config struct {
 	Version   int            `json:"version"`
@@ -101,6 +107,12 @@ func Read(r io.Reader) (Config, error) {
 			return c, fmt.Errorf("invalid/duplicate pair %q", p.ID)
 		}
 		seen[p.ID] = true
+		if p.Family == "sports_game" && (p.Relation != "same" || p.NBAMapping == nil || !matching.ValidNBAMapping(*p.NBAMapping)) {
+			return c, fmt.Errorf("sports pair requires explicit NBA team labels and distinct assets")
+		}
+		if p.Family != "sports_game" && p.NBAMapping != nil {
+			return c, fmt.Errorf("NBA mapping requires sports_game family")
+		}
 		events := map[string]bool{}
 		for _, id := range p.EventIDs {
 			if !numeric.MatchString(id) || events[id] {

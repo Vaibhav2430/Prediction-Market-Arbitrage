@@ -136,6 +136,11 @@ func printReport(out io.Writer, r discovery.Report, scanOnly bool) error {
 		if _, e := fmt.Fprintf(out, "  Omitted: %d non-YES/NO markets; %d unsupported family markets; %d missing or outside the reported-deadline window\n", s.NonYesNo, s.Unsupported, s.OutsideWindow); e != nil {
 			return e
 		}
+		if s.Profile.Family == "sports_game" {
+			if _, e := fmt.Fprintf(out, "  NBA: %d cross-pairs share parsed teams and original date; game identity and payout mapping still require review.\n", s.Filters.NBAIdentityPairs); e != nil {
+				return e
+			}
+		}
 		for _, w := range s.Warnings {
 			if _, e := fmt.Fprintln(out, "  Coverage:", w); e != nil {
 				return e
@@ -147,12 +152,20 @@ func printReport(out io.Writer, r discovery.Report, scanOnly bool) error {
 			}
 		}
 	}
-	if _, e := fmt.Fprintf(out, "\nNew review queue: %d (all needs_review; YES mapping is an assumption)\n", len(r.Queue)); e != nil {
+	if _, e := fmt.Fprintf(out, "\nNew review queue: %d (all needs_review; outcome mapping is an assumption)\n", len(r.Queue)); e != nil {
 		return e
 	}
 	for i, c := range r.Queue {
 		if _, e := fmt.Fprintf(out, "%d. %s | %s | %d unparsed details\n   %s\n   %s\n", i+1, c.Pair.PolymarketID, c.Pair.KalshiTicker, c.UnknownDetails, c.Comparison.Polymarket.Title, c.Comparison.Kalshi.Title); e != nil {
 			return e
+		}
+	}
+	for _, c := range r.Queue {
+		if c.Pair.NBAMapping != nil {
+			m := c.Pair.NBAMapping
+			if _, e := fmt.Fprintf(out, "   NBA mapping hypothesis: Polymarket %s [%s] -> Kalshi YES; %s [%s] -> Kalshi NO. No-result payouts require review.\n", m.SelectedLabel, m.SelectedAsset, m.OpponentLabel, m.OpponentAsset); e != nil {
+				return e
+			}
 		}
 	}
 	if len(r.Queue) == 0 {
