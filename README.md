@@ -678,3 +678,19 @@ five in-window markets per venue, 25 cross-pairs, one already tracked,
 and zero new candidates. There were no request errors; Polymarket search had
 more pages, so coverage is bounded. The report is a diagnostic snapshot, not
 an approval or a verified arbitrage result.
+
+### Weather rejection audit
+
+`reports/weather-rejection-audit.json` records a December 2, 2026 focused review,
+with refreshed bounded scan evidence in `reports/weather-discovery-audit-scan.json`.
+The December 3 NYC 56–57°F pair shares a displayed date/bracket but uses LaGuardia
+routine METAR observations versus Central Park Weather Company values, and has
+different missing-data fallback mechanisms. Chicago sampled contracts use
+O’Hare versus Midway and did not share exact two-degree brackets. None was approved.
+
+Weather date extraction now recognizes an explicit day-first apostrophe year in
+the first rule paragraph (for example `3 Dec '26`) and reconciles it with the title.
+Contradictory dates stay unresolved. Later fallback dates, URL dates and clocks
+are not observation dates or instants. Daily local-time windows, DST, publication
+cutoffs, rounding and corrections remain manual review dimensions. These parser
+corrections preserve the station/source conflicts in all 528 sampled cross-pairs.

@@ -271,6 +271,7 @@ func Extract(c Contract) Facts {
 		f.Observation.Clock, f.Observation.Zone = clock, zone
 		f.Evidence["observation_clock"] = c.RulesPrimary
 	}
+	extractWeatherObservation(c, &f)
 	extractFed(c, &f)
 	if f.Fed != nil {
 		f.Unknown = append(f.Unknown, "Fed title versus binding-term predicate reconciliation")

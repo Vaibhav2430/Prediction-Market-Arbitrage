@@ -1,0 +1,47 @@
+{
+  "audited_at": "2026-12-02T21:33:05.585345+00:00",
+  "mode": "read_only_weather_rejection_audit",
+  "scope": "One public-search page per city, one open market page for KXHIGHNY/KXHIGHCHI, and one Climate and Weather series listing; bounded, not full-catalog coverage.",
+  "scan_report": "weather-discovery-audit-scan.json",
+  "parser_findings": [
+    "Day-first apostrophe year in first weather rule paragraph was not parsed. Fixed without inferring dates from deadlines or tickers.",
+    "Generic clock parser picked up the following-day resolution deadline as an observation instant. Daily weather observations now retain a calendar date, with the local-day window and cutoff explicitly unresolved."
+  ],
+  "focused_pair": {
+    "polymarket_id": "7498360",
+    "kalshi_ticker": "KXHIGHNY-26DEC03-B56.5",
+    "displayed_date": "2026-12-03",
+    "displayed_bracket_fahrenheit": [
+      56,
+      57
+    ],
+    "status": "recognized_conflicts_not_equivalent",
+    "conflicts": [
+      "Observation station: LaGuardia (KLGA) versus Central Park (CLINYC/KNYC).",
+      "Primary data source and measurement: routine METAR maximum versus Weather Company final daily maximum.",
+      "Missing-data fallback: Polymarket lowest bracket after its stated deadline versus Kalshi last fair price after its stated waiting period. These are different fallback mechanisms; future realized payouts are not predicted."
+    ],
+    "unresolved": [
+      "Detailed rounding and conversion alignment",
+      "Local-day window, correction periods and cutoff semantics",
+      "Linked terms and general rules not recollected: primary station/source conflicts already disqualify this pair."
+    ],
+    "sources": [
+      "https://gamma-api.polymarket.com/markets/7498360",
+      "https://api.elections.kalshi.com/trade-api/v2/markets/KXHIGHNY-26DEC03-B56.5"
+    ],
+    "polymarket_title": "Will the highest temperature in New York City be between 56-57\u00b0F on December 3?",
+    "polymarket_rules": "This market will resolve to the temperature range that contains the highest temperature reported at LaGuardia Airport (KLGA) on 3 Dec '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for LaGuardia Airport (KLGA) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read the METAR Report, see: https://polymarket-upload.s3.us-east-2.amazonaws.com/market_products/Weather/How+to+Read+the+METAR+Report.pdf\n\nThe hourly temperature remark is the group beginning with the letter T followed by exactly eight digits. After the T, one digit for sign (0 positive, 1 negative) and three for tenths of a degree Celsius give the temperature; the following four are the dew point and are not used. T01390133 is 13.9\u00b0C; T10171022 is \u22121.7\u00b0C.\n\nIf a routine observation does not carry the hourly temperature remark, the temperature group in the body of that observation governs for that observation, in whole degrees Celsius as reported. It appears as temperature and dew point separated by a slash, with M marking a negative value: 18/12 is 18\u00b0C; M11/M17 is \u221211\u00b0C. An observation that reports no temperature in either place is disregarded.\n\nEach market in this event states its range in whole degrees Fahrenheit. The qualifying value is converted using \u00b0F = \u00b0C \u00d7 9/5 + 32 and rounded to the nearest whole degree, with a value ending in exactly half rounded up to the next higher whole degree, and that whole Fahrenheit value determines which range contains it. For example, 18.3\u00b0C is 64.94\u00b0F and counts as 65\u00b0F; 17.8\u00b0C is 64.04\u00b0F and counts as 64\u00b0F; 19\u00b0C is 66.2\u00b0F and counts as 66\u00b0F; \u221222.5\u00b0C is exactly \u22128.5\u00b0F and counts as \u22128\u00b0F.\n\nAn observation counts if its time stamp, converted to the station's local time (including any daylight-saving shift in effect), falls on the observation date.\n\nThis market will resolve at the issuance of the first METAR observation for the station on the day following the observation date or by 11:59 PM ET on the day following the observation date, whichever comes first. Resolution is determined from the observations the resolution source shows for the observation date.\n\nIn the event that the Aviation Weather Center has published no routine observation reporting a temperature for the observation date by 11:59 PM ET on the day following the observation date, the Weather Underground Daily Observations table will be used as the resolution source. In the event that neither source has published data sufficient to determine a temperature for the observation date by 11:59 PM ET on the day following the observation date, this market will resolve to the lowest bracket.\n\nThe report the resolution source shows for a given observation time is the one that counts, whether or not it is marked as a correction (COR). Changes to observations within this market's timeframe will be considered until the first datapoint for the following date has been published, after which any alterations will not be considered. Where the first routine observation for the following date is published before that deadline, resolution is determined from a read taken after it. Where it is not, resolution is determined from a read taken at that deadline.\n\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution. If no corrected value is published within that period, Polymarket will issue a Clarification to determine whether the originally published value may be eligible for resolution, or whether other action is required to preserve the orderly functioning of the Market.\n\nThe resolution source for this market will be the routine observations for LaGuardia Airport (KLGA) published here:\nhttps://aviationweather.gov/api/data/metar?ids=KLGA&format=raw&date=2026-12-04T08:00:00Z&hours=30",
+    "kalshi_title": "Will the maximum temperature be 56-57\u00b0 on Dec 3, 2026?",
+    "kalshi_rules_primary": "If the maximum temperature recorded at New York City (CLINYC) for Dec 3, 2026, is between 56-57\u00b0 fahrenheit according to The Weather Company, then the market resolves to Yes.",
+    "kalshi_rules_secondary": "Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market is the maximum/minimum temperature as reported by the Weather Company.\n\nReading weather data\nPreliminary Weather Company data may be subject to rounding and conversion differences from the final reported value.\nUse caution when interpreting preliminary Weather Company readings.\n\nIf it is determined in the sole discretion of the Exchange that there is a material error in the initial non-preliminary publication, Expiration may be held until the publication of a non-materially-erroneous data revision or until the Expiration Date, whichever comes first. If no data is available at the end of this period, all markets will resolve to the last fair price determined by Kalshi. Please note, a status of \"Final\" on weather.com/kalshi is provided for convenience only, and does not guarantee data to be error-free and thus exempt from the above."
+  },
+  "chicago_findings": [
+    "O\u2019Hare (KORD) on Polymarket versus Midway (CLIMDW/KMDW) on Kalshi, with the same primary source difference.",
+    "No exact two-degree bracket match in the two sampled December 2/3 daily events; adjacent/overlapping brackets do not establish identical outcomes."
+  ],
+  "conclusion": "All 528 cross-pairs in the refreshed two-profile scan retain station/source conflicts. Date and clock corrections do not create a new equivalent pair.",
+  "approved": false,
+  "registry_modified": false,
+  "trading_performed": false
+}

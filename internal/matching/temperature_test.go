@@ -80,3 +80,28 @@ func TestExactPercentAndRangeCannotMasqueradeAsThreshold(t *testing.T) {
 		t.Fatal("reversed interval inferred")
 	}
 }
+
+func TestWeatherDateAndResolutionDeadlineAreSeparate(t *testing.T) {
+	p := Contract{Title: "Will the highest temperature in NYC be between 56-57°F on December 3?", RulesPrimary: "Highest temperature at LaGuardia Airport (KLGA) on 3 Dec '26.\n\nResolve by 11:59 PM ET on the following date. URL date=2026-12-04."}
+	f := Extract(p)
+	if f.Observation.Year != 2026 || f.Observation.Day != 3 || f.Observation.Month != 12 || f.Observation.Clock != "" || f.Observation.Zone != "" {
+		t.Fatalf("%+v", f.Observation)
+	}
+	k := Contract{Title: "Will the maximum temperature be 56-57° on Dec 3, 2026?", RulesPrimary: "Maximum at CLINYC on Dec 3, 2026 according to The Weather Company."}
+	reasons := strings.Join(Conflicts(f, Extract(k)), ",")
+	if strings.Contains(reasons, "observation_date") || !strings.Contains(reasons, "observation_station") {
+		t.Fatal(reasons)
+	}
+	p.RulesPrimary = "Maximum at KLGA on 4 Dec ’26."
+	if f = Extract(p); f.Observation.Day != 0 || !strings.Contains(strings.Join(f.Unknown, ","), "conflicting weather observation dates") {
+		t.Fatal(f)
+	}
+	p.RulesPrimary = "Maximum at KLGA.\n\nResolve by December 4, 2026."
+	if f = Extract(p); f.Observation.Year != 0 || f.Observation.Clock != "" {
+		t.Fatal("inferred from settlement deadline", f)
+	}
+	p.RulesPrimary = "Maximum at KLGA on 31 Feb '26."
+	if f = Extract(p); f.Observation.Year != 0 {
+		t.Fatal("invalid date accepted", f)
+	}
+}
