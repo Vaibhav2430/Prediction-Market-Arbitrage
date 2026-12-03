@@ -32,6 +32,8 @@ func run(ctx context.Context, args []string, out, errOut io.Writer) error {
 	f := flag.NewFlagSet("settlement", flag.ContinueOnError)
 	f.SetOutput(errOut)
 	path := f.String("registry", "data/reviewed-pairs.json", "reviewed pair registry")
+	nba := f.Bool("nba", false, "assess the saved NBA research model (no registry approval)")
+	nbaPath := f.String("nba-model", "data/nba-settlement-model.json", "NBA research rules and scenario model")
 	id := f.String("pair-id", "newsom-democratic-nominee-2028", "pair to assess")
 	offline := f.Bool("offline", false, "use saved rules only; no current-rule verification")
 	format := f.String("format", "text", "text or json")
@@ -44,6 +46,9 @@ func run(ctx context.Context, args []string, out, errOut io.Writer) error {
 	}
 	if f.NArg() != 0 || *id == "" || *timeout <= 0 || (*format != "text" && *format != "json") {
 		return fmt.Errorf("invalid arguments; see -help")
+	}
+	if *nba {
+		return runNBA(ctx, *nbaPath, *offline, *format, *timeout, out)
 	}
 	file, err := registry.Load(*path)
 	if err != nil {

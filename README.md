@@ -753,3 +753,47 @@ payout-policy difference. Polymarket's 50–50 clause and Kalshi's exchange fair
 clause are retained in the same-game examples. Zero new review candidates were
 produced, with no request errors and further Polymarket pages available. This
 removes an outcome-format discovery gap; it does not verify equivalent payouts.
+
+### NBA settlement scenario research
+
+```sh
+# Verify the saved example's public API rules and outcome assets, then assess:
+go run ./cmd/settlement -nba
+# Reproduce the saved example without network access:
+go run ./cmd/settlement -nba -offline
+# Full bound rules, source excerpts and explicit per-leg payouts:
+go run ./cmd/settlement -nba -format json
+```
+
+`data/nba-settlement-model.json` is a version-2 `nba_game` research model for
+the December 3, 2026 Jazz–Trail Blazers pair. It is separate from the approval
+registry and does not roll forward to new dates. `-nba-model` selects another
+explicit research file. The original nomination command/profile is unchanged.
+Live mode requires current active market records; failed refreshes withhold the
+table. Changed rule/asset fingerprints return `rules_changed` and clear the saved
+scenario payouts. Use `-offline` to inspect historical saved wording after the
+example closes; offline mode does not verify current rules.
+
+Ten documented scenarios cover both regulation winners, both overtime winners,
+postponement within both windows, delay beyond Kalshi's window, no start beyond
+both windows, cancellation, abandonment and a disputed result. The table is a
+source-backed interpretation of explicit hypothetical facts, not automatic rule
+semantics or an exhaustive review. Only API rule wording is bound in this initial
+example; linked terms, Additional Details and governing-league dispute/OT rules
+have not been exhaustively reviewed. Kalshi overtime remains unresolved here.
+
+Each known payout explicitly states both selected/opponent amounts. Nominal
+arithmetic uses exact rational numbers; neither unknown nor void outcomes get
+numeric payouts or inferred complements. A Polymarket 50–50 fallback therefore
+shows $0.50/$0.50 while Kalshi fair-price settlement remains unknown. Each package
+then pays $0.50 plus its Kalshi leg: a leg below $0.50 would make that package pay
+below $1, but no realized fair price or positive payout floor is asserted.
+These are payouts before purchase costs, fees or execution, not profits.
+
+`reports/nba-settlement-scenarios.json` records the initial live API rule check:
+three aligned modeled cases, seven unresolved, zero fully quantified conflicts
+and an unknown overall modeled payout floor. The zero quantified-conflict count
+does not erase the discovery-stage policy difference; an unspecified fair price
+prevents a complete numerical comparison. Even a fully specified compatible NBA
+research table cannot return the approval-enabling `compatible_in_model` status.
+No registry status, order books, pricing or trades are changed.

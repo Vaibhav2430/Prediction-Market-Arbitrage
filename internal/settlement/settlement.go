@@ -27,9 +27,10 @@ type Evidence struct {
 	DocumentSHA256 string `json:"document_sha256,omitempty"`
 }
 type Assertion struct {
-	Outcome  string   `json:"outcome"` // yes, no, unknown, void
-	Evidence []string `json:"evidence"`
-	Reason   string   `json:"reason"`
+	Payouts  *PayoutPair `json:"payouts,omitempty"`
+	Outcome  string      `json:"outcome"` // yes, no, unknown, void
+	Evidence []string    `json:"evidence"`
+	Reason   string      `json:"reason"`
 }
 type Case struct {
 	ID          string    `json:"id"`
@@ -54,38 +55,41 @@ type Binding struct {
 	TermsURL, TermsSHA256              string
 }
 type CaseResult struct {
-	ID                 string   `json:"id"`
-	Category           string   `json:"category"`
-	Description        string   `json:"description"`
-	PolymarketOutcome  string   `json:"polymarket_yes_outcome"`
-	KalshiOutcome      string   `json:"kalshi_yes_outcome"`
-	Status             string   `json:"status"`
-	FirstPackage       string   `json:"first_package"`
-	SecondPackage      string   `json:"second_package"`
-	FirstPayout        string   `json:"first_nominal_payout,omitempty"`
-	SecondPayout       string   `json:"second_nominal_payout,omitempty"`
-	PolymarketEvidence []string `json:"polymarket_evidence"`
-	KalshiEvidence     []string `json:"kalshi_evidence"`
-	Reasons            []string `json:"reasons"`
+	PolymarketPayouts  *PayoutPair `json:"polymarket_payouts,omitempty"`
+	KalshiPayouts      *PayoutPair `json:"kalshi_payouts,omitempty"`
+	ID                 string      `json:"id"`
+	Category           string      `json:"category"`
+	Description        string      `json:"description"`
+	PolymarketOutcome  string      `json:"polymarket_yes_outcome"`
+	KalshiOutcome      string      `json:"kalshi_yes_outcome"`
+	Status             string      `json:"status"`
+	FirstPackage       string      `json:"first_package"`
+	SecondPackage      string      `json:"second_package"`
+	FirstPayout        string      `json:"first_nominal_payout,omitempty"`
+	SecondPayout       string      `json:"second_nominal_payout,omitempty"`
+	PolymarketEvidence []string    `json:"polymarket_evidence"`
+	KalshiEvidence     []string    `json:"kalshi_evidence"`
+	Reasons            []string    `json:"reasons"`
 }
 type Report struct {
-	Profile                 string       `json:"profile"`
-	Scope                   string       `json:"scope"`
-	EvidenceSources         []Evidence   `json:"evidence_sources"`
-	PairID                  string       `json:"pair_id"`
-	Status                  string       `json:"status"`
-	RulesFingerprint        string       `json:"rules_fingerprint"`
-	CurrentRulesFingerprint string       `json:"current_rules_fingerprint,omitempty"`
-	Mode                    string       `json:"mode"`
-	MissingCategories       []string     `json:"missing_categories"`
-	Aligned                 int          `json:"aligned_cases"`
-	Conflicts               int          `json:"conflicting_cases"`
-	Unresolved              int          `json:"unresolved_cases"`
-	PayoutFloorKnown        bool         `json:"modeled_payout_floor_known"`
-	FirstMinimum            string       `json:"first_modeled_minimum,omitempty"`
-	SecondMinimum           string       `json:"second_modeled_minimum,omitempty"`
-	Cases                   []CaseResult `json:"cases"`
-	Notes                   []string     `json:"notes"`
+	NBAMapping              *matching.NBAOutcomeMapping `json:"nba_outcome_mapping,omitempty"`
+	Profile                 string                      `json:"profile"`
+	Scope                   string                      `json:"scope"`
+	EvidenceSources         []Evidence                  `json:"evidence_sources"`
+	PairID                  string                      `json:"pair_id"`
+	Status                  string                      `json:"status"`
+	RulesFingerprint        string                      `json:"rules_fingerprint"`
+	CurrentRulesFingerprint string                      `json:"current_rules_fingerprint,omitempty"`
+	Mode                    string                      `json:"mode"`
+	MissingCategories       []string                    `json:"missing_categories"`
+	Aligned                 int                         `json:"aligned_cases"`
+	Conflicts               int                         `json:"conflicting_cases"`
+	Unresolved              int                         `json:"unresolved_cases"`
+	PayoutFloorKnown        bool                        `json:"modeled_payout_floor_known"`
+	FirstMinimum            string                      `json:"first_modeled_minimum,omitempty"`
+	SecondMinimum           string                      `json:"second_modeled_minimum,omitempty"`
+	Cases                   []CaseResult                `json:"cases"`
+	Notes                   []string                    `json:"notes"`
 }
 
 func Fingerprint(m Model) string {
@@ -114,6 +118,9 @@ func field(c matching.Contract, name string) string {
 	return ""
 }
 func Assess(m Model, b Binding) (Report, error) {
+	if m.Profile == "nba_game" {
+		return assessNBA(m, b)
+	}
 	report := Report{Profile: m.Profile, Scope: m.Scope, EvidenceSources: m.Sources, PairID: b.PairID, RulesFingerprint: b.RulesFingerprint, Status: "needs_review", Mode: "saved_rules_only", MissingCategories: []string{}, Cases: []CaseResult{}, Notes: []string{
 		"Payout assertions and scenario descriptions are manual interpretations; this validates their structure and arithmetic, not their truth or exhaustiveness.",
 		"PDF evidence is bound to document identity and hash; quoted PDF text is a manual transcription, not machine-verified semantic evidence.",
@@ -180,6 +187,9 @@ func Assess(m Model, b Binding) (Report, error) {
 			assertion Assertion
 		}{{"polymarket", c.Polymarket}, {"kalshi", c.Kalshi}} {
 			a := side.assertion
+			if a.Payouts != nil {
+				return report, fmt.Errorf("explicit payout pairs require NBA version 2 profile")
+			}
 			if a.Outcome != "yes" && a.Outcome != "no" && a.Outcome != "unknown" && a.Outcome != "void" {
 				return report, fmt.Errorf("invalid outcome in %s", c.ID)
 			}

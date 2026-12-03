@@ -1,0 +1,346 @@
+{
+  "nba_outcome_mapping": {
+    "selected_team": "UTA",
+    "selected_label": "Jazz",
+    "selected_asset_id": "92906281135155118056214599210267829607363769291726512822420579707638242361432",
+    "opponent_team": "POR",
+    "opponent_label": "Trail Blazers",
+    "opponent_asset_id": "75501016955080792353081111484561643095034000072492940902552794154709386423719"
+  },
+  "profile": "nba_game",
+  "scope": "Source-backed hypothetical NBA payout table for selected Jazz and opponent Trail Blazers outcomes. Not an exhaustive settlement model or trading approval.",
+  "evidence_sources": [
+    {
+      "id": "p-win",
+      "venue": "polymarket",
+      "field": "rules_primary",
+      "excerpt": "If the Jazz win, the market will resolve to \"Jazz\".",
+      "explanation": "Affirmative selected team payout in an ordinary final result.",
+      "url": "https://gamma-api.polymarket.com/markets/7166221"
+    },
+    {
+      "id": "p-lose",
+      "venue": "polymarket",
+      "field": "rules_primary",
+      "excerpt": "If the Trail Blazers win, the market will resolve to \"Trail Blazers\".",
+      "explanation": "Affirmative opponent payout in an ordinary final result.",
+      "url": "https://gamma-api.polymarket.com/markets/7166221"
+    },
+    {
+      "id": "p-ot",
+      "venue": "polymarket",
+      "field": "rules_primary",
+      "excerpt": "The result will be determined based on the final score including any overtime periods.",
+      "explanation": "Explicit overtime coverage.",
+      "url": "https://gamma-api.polymarket.com/markets/7166221"
+    },
+    {
+      "id": "p-no-result",
+      "venue": "polymarket",
+      "field": "rules_primary",
+      "excerpt": "If this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, December 5, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.",
+      "explanation": "Includes definitively-determined outcome precedence, no-start deadline, abandonment and 50–50 fallback.",
+      "url": "https://gamma-api.polymarket.com/markets/7166221"
+    },
+    {
+      "id": "k-win",
+      "venue": "kalshi",
+      "field": "rules_primary",
+      "excerpt": "If Utah wins the Utah vs Portland Pro Basketball game originally scheduled for Dec 3, 2026, then the market resolves to Yes.",
+      "explanation": "Selected team wins predicate; ordinary NO interpretation is a modeled hypothesis outside exceptional settlement.",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/markets/KXNBAGAME-26DEC03UTAPOR-UTA"
+    },
+    {
+      "id": "k-delay",
+      "venue": "kalshi",
+      "field": "rules_secondary",
+      "excerpt": "If the Utah vs Portland game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.",
+      "explanation": "Explicit 48-hour start window and fair-price no-start/cancellation fallback; no numeric fair price is supplied.",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/markets/KXNBAGAME-26DEC03UTAPOR-UTA"
+    }
+  ],
+  "pair_id": "nba-2026-12-03-uta-por-research",
+  "status": "needs_review",
+  "rules_fingerprint": "6c12db06797c5e908d36e292c769494c8b0a5e5016ed32d0a261b56d2fcf63ac",
+  "current_rules_fingerprint": "6c12db06797c5e908d36e292c769494c8b0a5e5016ed32d0a261b56d2fcf63ac",
+  "mode": "live_api_rules_check",
+  "missing_categories": [],
+  "aligned_cases": 3,
+  "conflicting_cases": 0,
+  "unresolved_cases": 7,
+  "modeled_payout_floor_known": false,
+  "cases": [
+    {
+      "polymarket_payouts": {
+        "selected": "1.0000",
+        "other": "0.0000"
+      },
+      "kalshi_payouts": {
+        "selected": "1.0000",
+        "other": "0.0000"
+      },
+      "id": "jazz-win",
+      "category": "selected_wins",
+      "description": "Game starts as scheduled, completes in regulation and Jazz are the undisputed official winner; no exceptional rule is triggered.",
+      "polymarket_yes_outcome": "yes",
+      "kalshi_yes_outcome": "yes",
+      "status": "aligned_in_model",
+      "first_package": "Polymarket Jazz + Kalshi NO",
+      "second_package": "Polymarket Trail Blazers + Kalshi YES",
+      "first_nominal_payout": "1.0000",
+      "second_nominal_payout": "1.0000",
+      "polymarket_evidence": [
+        "p-win"
+      ],
+      "kalshi_evidence": [
+        "k-win"
+      ],
+      "reasons": [
+        "Selected team is the explicit ordinary winner.",
+        "Jazz/Utah satisfies the ordinary game-winner predicate."
+      ]
+    },
+    {
+      "polymarket_payouts": {
+        "selected": "0.0000",
+        "other": "1.0000"
+      },
+      "kalshi_payouts": {
+        "selected": "0.0000",
+        "other": "1.0000"
+      },
+      "id": "blazers-win",
+      "category": "opponent_wins",
+      "description": "Game starts as scheduled, completes in regulation and Trail Blazers are the undisputed official winner; no exceptional rule is triggered.",
+      "polymarket_yes_outcome": "no",
+      "kalshi_yes_outcome": "no",
+      "status": "aligned_in_model",
+      "first_package": "Polymarket Jazz + Kalshi NO",
+      "second_package": "Polymarket Trail Blazers + Kalshi YES",
+      "first_nominal_payout": "1.0000",
+      "second_nominal_payout": "1.0000",
+      "polymarket_evidence": [
+        "p-lose"
+      ],
+      "kalshi_evidence": [
+        "k-win"
+      ],
+      "reasons": [
+        "Opponent is the explicit ordinary winner.",
+        "For an ordinary completed game, opponent winning makes the selected-winner criterion false; this interpretation does not cover void or discretionary outcomes."
+      ]
+    },
+    {
+      "polymarket_payouts": {
+        "selected": "1.0000",
+        "other": "0.0000"
+      },
+      "id": "jazz-overtime",
+      "category": "selected_wins_overtime",
+      "description": "Jazz are the undisputed official winner after overtime.",
+      "polymarket_yes_outcome": "yes",
+      "kalshi_yes_outcome": "unknown",
+      "status": "unresolved",
+      "first_package": "Polymarket Jazz + Kalshi NO",
+      "second_package": "Polymarket Trail Blazers + Kalshi YES",
+      "polymarket_evidence": [
+        "p-win",
+        "p-ot"
+      ],
+      "kalshi_evidence": [
+        "k-win"
+      ],
+      "reasons": [
+        "Polymarket expressly includes overtime in the final score.",
+        "The API game-winner predicate does not expressly define overtime; linked terms and governing rules still need review."
+      ]
+    },
+    {
+      "polymarket_payouts": {
+        "selected": "0.0000",
+        "other": "1.0000"
+      },
+      "id": "blazers-overtime",
+      "category": "opponent_wins_overtime",
+      "description": "Trail Blazers are the undisputed official winner after overtime.",
+      "polymarket_yes_outcome": "no",
+      "kalshi_yes_outcome": "unknown",
+      "status": "unresolved",
+      "first_package": "Polymarket Jazz + Kalshi NO",
+      "second_package": "Polymarket Trail Blazers + Kalshi YES",
+      "polymarket_evidence": [
+        "p-lose",
+        "p-ot"
+      ],
+      "kalshi_evidence": [
+        "k-win"
+      ],
+      "reasons": [
+        "Polymarket expressly includes overtime in the final score.",
+        "Explicit overtime scope has not been verified for Kalshi."
+      ]
+    },
+    {
+      "polymarket_payouts": {
+        "selected": "1.0000",
+        "other": "0.0000"
+      },
+      "kalshi_payouts": {
+        "selected": "1.0000",
+        "other": "0.0000"
+      },
+      "id": "delay-within-both-windows",
+      "category": "postponement",
+      "description": "Game is postponed, starts within Kalshi's 48-hour window and before Polymarket's stated cutoff, then has an undisputed Jazz final result before that cutoff; no other exception applies.",
+      "polymarket_yes_outcome": "yes",
+      "kalshi_yes_outcome": "yes",
+      "status": "aligned_in_model",
+      "first_package": "Polymarket Jazz + Kalshi NO",
+      "second_package": "Polymarket Trail Blazers + Kalshi YES",
+      "first_nominal_payout": "1.0000",
+      "second_nominal_payout": "1.0000",
+      "polymarket_evidence": [
+        "p-win",
+        "p-no-result"
+      ],
+      "kalshi_evidence": [
+        "k-win",
+        "k-delay"
+      ],
+      "reasons": [
+        "Hypothesized facts satisfy the ordinary winner and avoid the quoted no-result conditions.",
+        "Quoted postponement provision retains the game within 48 hours and uses the official final result."
+      ]
+    },
+    {
+      "polymarket_payouts": {
+        "selected": "1.0000",
+        "other": "0.0000"
+      },
+      "id": "delay-past-kalshi-window",
+      "category": "postponement",
+      "description": "Game starts more than 48 hours after original start but before Polymarket's stated cutoff, with a definitive Jazz result before that cutoff; assume no earlier definitive result.",
+      "polymarket_yes_outcome": "yes",
+      "kalshi_yes_outcome": "unknown",
+      "status": "unresolved",
+      "first_package": "Polymarket Jazz + Kalshi NO",
+      "second_package": "Polymarket Trail Blazers + Kalshi YES",
+      "polymarket_evidence": [
+        "p-win",
+        "p-no-result"
+      ],
+      "kalshi_evidence": [
+        "k-delay"
+      ],
+      "reasons": [
+        "Under the stated hypothetical timing, Polymarket's no-start and abandonment fallback is not triggered.",
+        "Kalshi specifies fair-price settlement here but supplies no numeric value; neither YES nor NO is assigned $0.50 or a guessed complement."
+      ]
+    },
+    {
+      "polymarket_payouts": {
+        "selected": "0.5000",
+        "other": "0.5000"
+      },
+      "id": "delay-past-both-windows",
+      "category": "postponement",
+      "description": "No game starts by either platform's stated start cutoff, and no outcome has already been definitively determined.",
+      "polymarket_yes_outcome": "split",
+      "kalshi_yes_outcome": "unknown",
+      "status": "unresolved",
+      "first_package": "Polymarket Jazz + Kalshi NO",
+      "second_package": "Polymarket Trail Blazers + Kalshi YES",
+      "polymarket_evidence": [
+        "p-no-result"
+      ],
+      "kalshi_evidence": [
+        "k-delay"
+      ],
+      "reasons": [
+        "Scenario expressly excludes an already definitively determined outcome and meets the quoted fallback conditions; each team outcome pays $0.50.",
+        "Kalshi specifies fair-price settlement here but supplies no numeric value; neither YES nor NO is assigned $0.50 or a guessed complement.",
+        "Each package is $0.50 plus its Kalshi leg payout. A package pays below $1 if that leg pays below $0.50; the actual Kalshi payouts remain unresolved."
+      ]
+    },
+    {
+      "polymarket_payouts": {
+        "selected": "0.5000",
+        "other": "0.5000"
+      },
+      "id": "cancelled-no-result",
+      "category": "cancellation",
+      "description": "Game is cancelled without an official result or a previously definitively determined market outcome.",
+      "polymarket_yes_outcome": "split",
+      "kalshi_yes_outcome": "unknown",
+      "status": "unresolved",
+      "first_package": "Polymarket Jazz + Kalshi NO",
+      "second_package": "Polymarket Trail Blazers + Kalshi YES",
+      "polymarket_evidence": [
+        "p-no-result"
+      ],
+      "kalshi_evidence": [
+        "k-delay"
+      ],
+      "reasons": [
+        "Scenario expressly excludes an already definitively determined outcome and meets the quoted fallback conditions; each team outcome pays $0.50.",
+        "Kalshi specifies fair-price settlement here but supplies no numeric value; neither YES nor NO is assigned $0.50 or a guessed complement.",
+        "Each package is $0.50 plus its Kalshi leg payout. A package pays below $1 if that leg pays below $0.50; the actual Kalshi payouts remain unresolved."
+      ]
+    },
+    {
+      "polymarket_payouts": {
+        "selected": "0.5000",
+        "other": "0.5000"
+      },
+      "id": "abandoned-no-result",
+      "category": "abandonment",
+      "description": "Game starts but is abandoned with no official result by Polymarket's cutoff; no market outcome had been definitively determined before abandonment.",
+      "polymarket_yes_outcome": "split",
+      "kalshi_yes_outcome": "unknown",
+      "status": "unresolved",
+      "first_package": "Polymarket Jazz + Kalshi NO",
+      "second_package": "Polymarket Trail Blazers + Kalshi YES",
+      "polymarket_evidence": [
+        "p-no-result"
+      ],
+      "kalshi_evidence": [
+        "k-win",
+        "k-delay"
+      ],
+      "reasons": [
+        "Scenario expressly excludes an already definitively determined outcome and meets the quoted fallback conditions; each team outcome pays $0.50.",
+        "API secondary rules specify cancellation and late/no start, but do not fully establish payout for an already-started abandoned game; fair-price treatment is not assumed.",
+        "Each package is $0.50 plus its Kalshi leg payout. A package pays below $1 if that leg pays below $0.50; the actual Kalshi payouts remain unresolved."
+      ]
+    },
+    {
+      "id": "disputed-final-result",
+      "category": "disputed_outcome",
+      "description": "An initially published result is disputed or corrected, with final governing decisions unresolved.",
+      "polymarket_yes_outcome": "unknown",
+      "kalshi_yes_outcome": "unknown",
+      "status": "unresolved",
+      "first_package": "Polymarket Jazz + Kalshi NO",
+      "second_package": "Polymarket Trail Blazers + Kalshi YES",
+      "polymarket_evidence": [
+        "p-win",
+        "p-no-result"
+      ],
+      "kalshi_evidence": [
+        "k-win",
+        "k-delay"
+      ],
+      "reasons": [
+        "Whether an outcome was definitively determined and survives correction requires further source review.",
+        "Dispute/revision rules and official-result finality remain unverified."
+      ]
+    }
+  ],
+  "notes": [
+    "NBA research model only: assertions are source-backed interpretations, not proof of game identity, legal meaning or exhaustive scenario coverage. No automatic approval.",
+    "Selected/other refer to the explicitly mapped team outcomes. Nominal package payouts are before purchase cost, fees, collateral conversion and execution risk; they are not profit.",
+    "Unspecified fair-price and void outcomes remain unresolved. No numeric payout or overall payout floor is inferred from a missing amount.",
+    "This saved research example uses the December 3, 2026 Jazz–Trail Blazers game; it is not a rolling or automatically approved pair.",
+    "Only public API rule wording is bound here. Linked terms, market-page Additional Details, governing-league rules and correction/dispute semantics have not been exhaustively reviewed; related cases remain unresolved."
+  ]
+}
