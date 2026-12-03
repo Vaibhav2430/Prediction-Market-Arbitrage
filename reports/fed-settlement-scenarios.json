@@ -1,0 +1,421 @@
+{
+  "mode": "manual_settlement_research_only",
+  "pair_id": "december-fed-no-change",
+  "reviewed_at": "2026-12-03T21:58:52.665378Z",
+  "evidence_fingerprint": "82b478700c8edfdcc752c824452cfd7eabf6db6ac1b51c91493cafe2e5dbae66",
+  "current_snapshot": {
+    "polymarket": {
+      "venue": "polymarket",
+      "id": "3215007",
+      "title": "Will there be no change in Fed interest rates after the December 2026 meeting?",
+      "event": "",
+      "yes_label": "Yes",
+      "no_label": "No",
+      "deadline": "2026-12-09T23:59:00Z",
+      "deadline_kind": "Gamma endDate",
+      "rules_primary": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+      "resolution_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    },
+    "polymarket_condition_id": "0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0",
+    "polymarket_outcomes": [
+      {
+        "name": "Yes",
+        "asset_id": "42865728742506860386768556888821101266630139112044622335353850919229585308601"
+      },
+      {
+        "name": "No",
+        "asset_id": "8077351031134730167836761678618167504307708651130165095377248922919635337796"
+      }
+    ],
+    "kalshi": {
+      "venue": "kalshi",
+      "id": "KXFEDDECISION-26DEC-H0",
+      "title": "Will the Federal Reserve Hike rates by 0bps at their December 2026 meeting?",
+      "event": "KXFEDDECISION-26DEC",
+      "yes_label": "Fed maintains rate",
+      "no_label": "Fed maintains rate",
+      "deadline": "2026-12-09T18:59:00Z",
+      "deadline_kind": "trading close_time",
+      "expected_expiration": "2026-12-09T19:05:00Z",
+      "latest_expiration": "2027-03-10T19:01:00Z",
+      "rules_primary": "If the Federal Reserve does a Hike of 0bps on December 09, 2026, then the market resolves to Yes.",
+      "rules_secondary": "The outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike   25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No."
+    },
+    "kalshi_sources": {
+      "event_ticker": "KXFEDDECISION-26DEC",
+      "series_ticker": "KXFEDDECISION",
+      "terms_url": "https://assets.kalshi.com/contract_terms/FEDDECISION.pdf",
+      "event_sources": [
+        {
+          "name": "Federal Reserve",
+          "url": "https://www.federalreserve.gov"
+        }
+      ],
+      "series_sources": [
+        {
+          "name": "Federal Reserve",
+          "url": "https://www.federalreserve.gov"
+        }
+      ]
+    },
+    "terms_sha256": "3a8851179be6e53dbdaa7228179375996a1267412b26af923b7349c35297e198"
+  },
+  "sources": [
+    {
+      "id": "ordinary",
+      "kind": "snapshot",
+      "polymarket_field": "rules_primary",
+      "kalshi_field": "rules_primary"
+    },
+    {
+      "id": "instrument",
+      "kind": "snapshot_and_terms",
+      "polymarket_field": "rules_primary",
+      "kalshi_terms_excerpt": "<action>: <action> refers to an action chosen by the Federal Open Market Committee. This includes a raise in the target federal funds rate range (a “hike” of a certain amount, for example), a fall in the range (a “cut”), or no change to the range."
+    },
+    {
+      "id": "p-fallback",
+      "kind": "snapshot",
+      "venue": "polymarket",
+      "field": "rules_primary",
+      "excerpt": "If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket."
+    },
+    {
+      "id": "k-expiration",
+      "kind": "terms",
+      "page": 2,
+      "excerpt": "Expiration Date: The Expiration Date of the Contract shall be the sooner of the date of the first 2:05 PM ET following the release of a decision for <meeting> or three months after <date>."
+    },
+    {
+      "id": "k-contingencies",
+      "kind": "terms",
+      "page": 2,
+      "excerpt": "Contingencies: Before Settlement, Kalshi may, at its sole discretion, initiate the Market Outcome Review Process pursuant to Rule 6.3(d) of the Rulebook. If an Expiration Value cannot be determined on the Expiration Date, Kalshi has the right to determine payouts pursuant to Rule 6.3(b) in the Rulebook."
+    },
+    {
+      "id": "k-revisions",
+      "kind": "terms",
+      "page": 1,
+      "excerpt": "Revisions to the Underlying made after Expiration will not be accounted for in determining the Expiration Value."
+    },
+    {
+      "id": "k-cancellation",
+      "kind": "terms",
+      "page": 1,
+      "excerpt": "If the Federal Reserve cancels the target meeting, then a strike listed for “No change” will resolve to Yes and all other markets will resolve to No."
+    }
+  ],
+  "reviewed_terms_text": "PAGE 1 FEDDECISION Scope: These rules shall apply to this contract. Underlying: The Underlying for this Contract is Federal Open Market Committee (“FOMC”) decisions to change (or not change) the target federal funds rate range. Revisions to the Underlying made after Expiration will not be accounted for in determining the Expiration Value. Instructions: FOMC decisions can be found here. These instructions on how to access the Underlying are provided for convenience only and are not part of the binding Terms and Conditions of the Contract. They may be clarified at any time. Source Agency: The Source Agency is the Federal Reserve System. Type: The type of Contract is an Event Contract. Issuance: The Contract is based on the outcome of a recurrent data release, which is issued on a six-week basis. Thus, Contract iterations will be issued on a recurring basis, and future Contract iterations will generally correspond to the next FOMC meeting. <action>: <action> refers to an action chosen by the Federal Open Market Committee. This includes a raise in the target federal funds rate range (a “hike” of a certain amount, for example), a fall in the range (a “cut”), or no change to the range. <meeting>: <meeting> refers to a Federal Open Market Committee meeting specified by Kalshi. Kalshi may list iterations of the Contract corresponding to different FOMC meetings. It may also take the form of meetings without needing to specify the date, e.g., “The next scheduled meeting of the FOMC”. Payout Criterion: The Payout Criterion for the Contract encompasses the Expiration Values that <action> has been taken at <meeting>. If the Federal Reserve cancels the target meeting, then a strike listed for “No change” will resolve to Yes and all other markets will resolve to No. Minimum Tick: The Minimum Tick size for the referred Contract shall be $0.01. Position Accountability Level: The Position Accountability Level for the $1 referred Contract shall be $25,000 per Member. Last Trading Date: The Last Trading Date of the Contract will be <date>. The Last Trading Time will be 1:55 PM ET. PAGE 2 Settlement Date: The Settlement Date of the Contract shall be no later than the day after the Expiration Date, unless the Market Outcome is under review pursuant to Rule 7.1. Expiration Date: The Expiration Date of the Contract shall be the sooner of the date of the first 2:05 PM ET following the release of a decision for <meeting> or three months after <date>. Expiration time: The Expiration time of the Contract shall be 2:05 PM ET. Settlement Value: The Settlement Value for this Contract is $1.00. Expiration Value: The Expiration Value is the value of the Underlying as documented by the Source Agency on the Expiration Date at the Expiration time. Contingencies: Before Settlement, Kalshi may, at its sole discretion, initiate the Market Outcome Review Process pursuant to Rule 6.3(d) of the Rulebook. If an Expiration Value cannot be determined on the Expiration Date, Kalshi has the right to determine payouts pursuant to Rule 6.3(b) in the Rulebook.",
+  "pages_visually_reviewed": [
+    1,
+    2
+  ],
+  "ordinary_yes_relation": "same",
+  "status": "incompatible_under_documented_default_scenario",
+  "scenario_counts": {
+    "aligned_in_scenario": 4,
+    "conflict_in_scenario": 1,
+    "unresolved": 3
+  },
+  "scenarios": [
+    {
+      "id": "ordinary-hold",
+      "category": "ordinary_result",
+      "hypothetical_not_observed": true,
+      "conditions": "Scheduled December meeting occurs and promptly releases an undisputed statement maintaining both bounds of the range; no interim/asymmetric move or exception.",
+      "polymarket": {
+        "outcome": "yes",
+        "payouts": {
+          "yes": "1.0000",
+          "no": "0.0000"
+        }
+      },
+      "kalshi": {
+        "outcome": "yes",
+        "payouts": {
+          "yes": "1.0000",
+          "no": "0.0000"
+        }
+      },
+      "packages": [
+        {
+          "polymarket_leg": "YES",
+          "kalshi_leg": "NO",
+          "nominal_payout_per_one_unit_each": "1.0000"
+        },
+        {
+          "polymarket_leg": "NO",
+          "kalshi_leg": "YES",
+          "nominal_payout_per_one_unit_each": "1.0000"
+        }
+      ],
+      "status": "aligned_in_scenario",
+      "evidence_ids": [
+        "ordinary",
+        "instrument"
+      ],
+      "assumptions": "Apply captured default rules as written; no overriding Additional Details, clarification, discretionary rule modification or unresolved oracle review. This is a manual interpretation, not proof of a guaranteed payout."
+    },
+    {
+      "id": "ordinary-cut-25",
+      "category": "ordinary_result",
+      "hypothetical_not_observed": true,
+      "conditions": "Scheduled meeting occurs and promptly announces an undisputed 25-bp cut to both bounds of the range; no other policy change.",
+      "polymarket": {
+        "outcome": "no",
+        "payouts": {
+          "yes": "0.0000",
+          "no": "1.0000"
+        }
+      },
+      "kalshi": {
+        "outcome": "no",
+        "payouts": {
+          "yes": "0.0000",
+          "no": "1.0000"
+        }
+      },
+      "packages": [
+        {
+          "polymarket_leg": "YES",
+          "kalshi_leg": "NO",
+          "nominal_payout_per_one_unit_each": "1.0000"
+        },
+        {
+          "polymarket_leg": "NO",
+          "kalshi_leg": "YES",
+          "nominal_payout_per_one_unit_each": "1.0000"
+        }
+      ],
+      "status": "aligned_in_scenario",
+      "evidence_ids": [
+        "ordinary",
+        "instrument"
+      ],
+      "assumptions": "Apply captured default rules as written; no overriding Additional Details, clarification, discretionary rule modification or unresolved oracle review. This is a manual interpretation, not proof of a guaranteed payout."
+    },
+    {
+      "id": "ordinary-hike-25",
+      "category": "ordinary_result",
+      "hypothetical_not_observed": true,
+      "conditions": "Scheduled meeting occurs and promptly announces an undisputed 25-bp hike to both bounds of the range; no other policy change.",
+      "polymarket": {
+        "outcome": "no",
+        "payouts": {
+          "yes": "0.0000",
+          "no": "1.0000"
+        }
+      },
+      "kalshi": {
+        "outcome": "no",
+        "payouts": {
+          "yes": "0.0000",
+          "no": "1.0000"
+        }
+      },
+      "packages": [
+        {
+          "polymarket_leg": "YES",
+          "kalshi_leg": "NO",
+          "nominal_payout_per_one_unit_each": "1.0000"
+        },
+        {
+          "polymarket_leg": "NO",
+          "kalshi_leg": "YES",
+          "nominal_payout_per_one_unit_each": "1.0000"
+        }
+      ],
+      "status": "aligned_in_scenario",
+      "evidence_ids": [
+        "ordinary",
+        "instrument"
+      ],
+      "assumptions": "Apply captured default rules as written; no overriding Additional Details, clarification, discretionary rule modification or unresolved oracle review. This is a manual interpretation, not proof of a guaranteed payout."
+    },
+    {
+      "id": "statement-after-polymarket-fallback",
+      "category": "delayed_statement",
+      "hypothetical_not_observed": true,
+      "conditions": "Original December meeting occurs on its scheduled date and is not canceled. No relevant December statement is released by the end of the next scheduled meeting (currently Jan 27, 2027). It is first released on Feb 1, before Kalshi latest expiration, and unambiguously reports a 25-bp December cut. No earlier relevant release or cancellation declaration.",
+      "polymarket": {
+        "outcome": "yes",
+        "payouts": {
+          "yes": "1.0000",
+          "no": "0.0000"
+        }
+      },
+      "kalshi": {
+        "outcome": "no",
+        "payouts": {
+          "yes": "0.0000",
+          "no": "1.0000"
+        }
+      },
+      "packages": [
+        {
+          "polymarket_leg": "YES",
+          "kalshi_leg": "NO",
+          "nominal_payout_per_one_unit_each": "2.0000"
+        },
+        {
+          "polymarket_leg": "NO",
+          "kalshi_leg": "YES",
+          "nominal_payout_per_one_unit_each": "0.0000"
+        }
+      ],
+      "status": "conflict_in_scenario",
+      "evidence_ids": [
+        "p-fallback",
+        "k-expiration",
+        "ordinary"
+      ],
+      "assumptions": "Apply captured default rules as written; no overriding Additional Details, clarification, discretionary rule modification or unresolved oracle review. This is a manual interpretation, not proof of a guaranteed payout."
+    },
+    {
+      "id": "canceled-and-no-statement",
+      "category": "cancellation",
+      "hypothetical_not_observed": true,
+      "conditions": "Target meeting is explicitly canceled and no relevant statement is released through Polymarket next-meeting fallback. No replacement/reconvened meeting or rule override.",
+      "polymarket": {
+        "outcome": "yes",
+        "payouts": {
+          "yes": "1.0000",
+          "no": "0.0000"
+        }
+      },
+      "kalshi": {
+        "outcome": "yes",
+        "payouts": {
+          "yes": "1.0000",
+          "no": "0.0000"
+        }
+      },
+      "packages": [
+        {
+          "polymarket_leg": "YES",
+          "kalshi_leg": "NO",
+          "nominal_payout_per_one_unit_each": "1.0000"
+        },
+        {
+          "polymarket_leg": "NO",
+          "kalshi_leg": "YES",
+          "nominal_payout_per_one_unit_each": "1.0000"
+        }
+      ],
+      "status": "aligned_in_scenario",
+      "evidence_ids": [
+        "p-fallback",
+        "k-cancellation"
+      ],
+      "assumptions": "Apply captured default rules as written; no overriding Additional Details, clarification, discretionary rule modification or unresolved oracle review. This is a manual interpretation, not proof of a guaranteed payout."
+    },
+    {
+      "id": "no-decision-through-kalshi-expiration",
+      "category": "missing_data",
+      "hypothetical_not_observed": true,
+      "conditions": "Target meeting is not canceled, but no qualifying decision is available even at Kalshi latest expiration. Polymarket fallback is triggered.",
+      "polymarket": {
+        "outcome": "yes",
+        "payouts": {
+          "yes": "1.0000",
+          "no": "0.0000"
+        }
+      },
+      "kalshi": {
+        "outcome": "unknown",
+        "payouts": null
+      },
+      "packages": [
+        {
+          "polymarket_leg": "YES",
+          "kalshi_leg": "NO",
+          "nominal_payout_per_one_unit_each": null
+        },
+        {
+          "polymarket_leg": "NO",
+          "kalshi_leg": "YES",
+          "nominal_payout_per_one_unit_each": null
+        }
+      ],
+      "status": "unresolved",
+      "evidence_ids": [
+        "p-fallback",
+        "k-contingencies"
+      ],
+      "assumptions": "Apply captured default rules as written; no overriding Additional Details, clarification, discretionary rule modification or unresolved oracle review. This is a manual interpretation, not proof of a guaranteed payout."
+    },
+    {
+      "id": "asymmetric-range-adjustment",
+      "category": "measurement",
+      "hypothetical_not_observed": true,
+      "conditions": "Upper bound is unchanged but lower bound moves; treatment of range action and no-change classification is not fully reconciled.",
+      "polymarket": {
+        "outcome": "unknown",
+        "payouts": null
+      },
+      "kalshi": {
+        "outcome": "unknown",
+        "payouts": null
+      },
+      "packages": [
+        {
+          "polymarket_leg": "YES",
+          "kalshi_leg": "NO",
+          "nominal_payout_per_one_unit_each": null
+        },
+        {
+          "polymarket_leg": "NO",
+          "kalshi_leg": "YES",
+          "nominal_payout_per_one_unit_each": null
+        }
+      ],
+      "status": "unresolved",
+      "evidence_ids": [
+        "instrument"
+      ],
+      "assumptions": "Apply captured default rules as written; no overriding Additional Details, clarification, discretionary rule modification or unresolved oracle review. This is a manual interpretation, not proof of a guaranteed payout."
+    },
+    {
+      "id": "revised-or-disputed-statement",
+      "category": "revision_dispute",
+      "hypothetical_not_observed": true,
+      "conditions": "An initially released decision is corrected or challenged before final settlement; timing and final governing decisions are unspecified.",
+      "polymarket": {
+        "outcome": "unknown",
+        "payouts": null
+      },
+      "kalshi": {
+        "outcome": "unknown",
+        "payouts": null
+      },
+      "packages": [
+        {
+          "polymarket_leg": "YES",
+          "kalshi_leg": "NO",
+          "nominal_payout_per_one_unit_each": null
+        },
+        {
+          "polymarket_leg": "NO",
+          "kalshi_leg": "YES",
+          "nominal_payout_per_one_unit_each": null
+        }
+      ],
+      "status": "unresolved",
+      "evidence_ids": [
+        "k-revisions",
+        "k-contingencies"
+      ],
+      "assumptions": "Apply captured default rules as written; no overriding Additional Details, clarification, discretionary rule modification or unresolved oracle review. This is a manual interpretation, not proof of a guaranteed payout."
+    }
+  ],
+  "overall_payout_floor_known": false,
+  "approved": false,
+  "trading_performed": false,
+  "limitations": [
+    "Hypothetical scenarios, not observed market settlements or exhaustive coverage.",
+    "Market-page Additional Details and question-level clarifications are not exhaustively verified.",
+    "Legacy Rule 6.3 and Rule 7.1 references are recorded, not silently reconciled.",
+    "Prices, purchase cost, fees, collateral parity and execution are not modeled.",
+    "This report is not an executable settlement profile and does not modify the approval registry."
+  ]
+}

@@ -808,3 +808,35 @@ does not erase the discovery-stage policy difference; an unspecified fair price
 prevents a complete numerical comparison. Even a fully specified compatible NBA
 research table cannot return the approval-enabling `compatible_in_model` status.
 No registry status, order books, pricing or trades are changed.
+
+
+### Fed and unemployment settlement review
+
+The December 3, 2026 refresh of the two tracked pairs is documented in
+`reports/fed-unemployment-review.json`. Both remain blocked from price comparison
+and approval. The current public API rules and linked terms match the earlier
+snapshots; a change to the general Polymarket resolution reference made their
+saved reviews stale. Only these two manual reviews were refreshed after reviewing
+that change; other pairs retain their existing evidence bindings.
+
+```sh
+go run ./cmd/shortlist -pair-id december-fed-no-change
+go run ./cmd/shortlist -pair-id november-unemployment-threshold
+```
+
+`reports/fed-settlement-scenarios.json` and
+`reports/unemployment-settlement-scenarios.json` contain explicit, hypothetical
+per-leg and package payouts with saved rules, source excerpts and document hashes.
+These are manual research reports, not new executable settlement profiles.
+Kalshi PDFs are archived in `reports/sources/`. Official schedule links and the
+limits of the market-page/clarification review are recorded in the comparison.
+
+For the Fed pair, a December cut statement first released after Polymarket's
+next-meeting fallback but before Kalshi expiration can give Polymarket YES and
+Kalshi NO. The two same-relation packages then pay $2/$0 rather than $1/$1 under
+the captured default rules. The scenario assumes the original meeting occurred,
+so it does not incorrectly invoke Kalshi's canceled-meeting fallback.
+For unemployment, the last available month and a later November print can fall
+on different sides of 3.8%, breaking the ordinary inverted mapping. Revision
+and discretionary-review cases remain unresolved; no overall floor is asserted.
+No approval registry, pricing, order books or trading behavior is changed.

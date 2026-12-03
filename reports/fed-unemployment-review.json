@@ -1,0 +1,328 @@
+{
+  "reviewed_at": "2026-12-03T21:58:52.665378Z",
+  "scope": "Only the two already tracked Fed no-change and November unemployment threshold pairs; not a new catalog search.",
+  "decision": "Neither pair is eligible to advance to price comparison or registry approval. Both have conditional default-rule payout counterexamples.",
+  "pairs": [
+    {
+      "pair_id": "december-fed-no-change",
+      "evidence_fingerprint": "82b478700c8edfdcc752c824452cfd7eabf6db6ac1b51c91493cafe2e5dbae66",
+      "status": "incompatible_under_documented_default_scenario",
+      "scenario_report": "reports/fed-settlement-scenarios.json",
+      "checks": [
+        {
+          "dimension": "event_definition",
+          "verdict": "aligned",
+          "reason": "Both captured contracts name the December 2026 FOMC meeting. This finding is limited to scheduled meeting identity, not policy instrument or exceptions.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "This market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting."
+            },
+            {
+              "venue": "kalshi",
+              "field": "rules_primary",
+              "excerpt": "If the Federal Reserve does a Hike of 0bps on December 09, 2026, then the market resolves to Yes."
+            }
+          ]
+        },
+        {
+          "dimension": "outcome_mapping",
+          "verdict": "unresolved",
+          "reason": "Ordinary unchanged-range results support the supplied same-YES hypothesis. Polymarket explicitly measures the upper bound and rounds nonstandard changes; linked Kalshi terms refer to the target range without establishing identical treatment of every asymmetric/nonstandard adjustment.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "The FED interest rates are defined in this market by the upper bound of the target federal funds range."
+            },
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "<action>: <action> refers to an action chosen by the Federal Open Market Committee. This includes a raise in the target federal funds rate range (a “hike” of a certain amount, for example), a fall in the range (a “cut”), or no change to the range.",
+              "document_sha256": "3a8851179be6e53dbdaa7228179375996a1267412b26af923b7349c35297e198"
+            }
+          ]
+        },
+        {
+          "dimension": "resolution_source",
+          "verdict": "aligned",
+          "reason": "Both use the Federal Reserve for the ordinary decision. Matching source identity does not establish matching timing or revision policies.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "The resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm."
+            },
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "Source Agency: The Source Agency is the Federal Reserve System.",
+              "document_sha256": "3a8851179be6e53dbdaa7228179375996a1267412b26af923b7349c35297e198"
+            }
+          ]
+        },
+        {
+          "dimension": "event_cutoff",
+          "verdict": "conflict",
+          "reason": "Polymarket has a next-scheduled-meeting missing-statement fallback. Kalshi default expiration can wait for the decision release up to three months. API trading close times are not treated as identical event cutoffs.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket."
+            },
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "Expiration Date: The Expiration Date of the Contract shall be the sooner of the date of the first 2:05 PM ET following the release of a decision for <meeting> or three months after <date>.",
+              "document_sha256": "3a8851179be6e53dbdaa7228179375996a1267412b26af923b7349c35297e198"
+            }
+          ]
+        },
+        {
+          "dimension": "cancellation",
+          "verdict": "unresolved",
+          "reason": "Kalshi explicitly resolves a canceled target meeting to No change. Polymarket has a missing-statement fallback rather than an express identical cancellation rule. A later replacement/reconvened meeting is not assumed to be the same contract event.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket."
+            },
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "If the Federal Reserve cancels the target meeting, then a strike listed for “No change” will resolve to Yes and all other markets will resolve to No.",
+              "document_sha256": "3a8851179be6e53dbdaa7228179375996a1267412b26af923b7349c35297e198"
+            }
+          ]
+        },
+        {
+          "dimension": "postponement",
+          "verdict": "conflict",
+          "reason": "A decision statement may arrive after Polymarket has defaulted to No change yet before Kalshi default expiration. This creates a conditional payout mismatch even when the original meeting was held and cancellation rules are not triggered.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket."
+            },
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "Expiration Date: The Expiration Date of the Contract shall be the sooner of the date of the first 2:05 PM ET following the release of a decision for <meeting> or three months after <date>.",
+              "document_sha256": "3a8851179be6e53dbdaa7228179375996a1267412b26af923b7349c35297e198"
+            }
+          ]
+        },
+        {
+          "dimension": "revisions",
+          "verdict": "unresolved",
+          "reason": "Kalshi excludes revisions after Expiration. Polymarket does not explicitly define the same correction cutoff in this captured rule text; equal handling is not inferred.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "This market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued."
+            },
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "Revisions to the Underlying made after Expiration will not be accounted for in determining the Expiration Value.",
+              "document_sha256": "3a8851179be6e53dbdaa7228179375996a1267412b26af923b7349c35297e198"
+            }
+          ]
+        },
+        {
+          "dimension": "disputed_outcome",
+          "verdict": "unresolved",
+          "reason": "Discretionary reviews and Polymarket oracle decisions have not been matched for each hypothetical dispute. Linked Kalshi terms contain legacy Rule 6.3 references and a Rule 7.1 settlement exception; this review does not silently reconcile those references.",
+          "evidence": [
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "Contingencies: Before Settlement, Kalshi may, at its sole discretion, initiate the Market Outcome Review Process pursuant to Rule 6.3(d) of the Rulebook. If an Expiration Value cannot be determined on the Expiration Date, Kalshi has the right to determine payouts pursuant to Rule 6.3(b) in the Rulebook.",
+              "document_sha256": "3a8851179be6e53dbdaa7228179375996a1267412b26af923b7349c35297e198"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pair_id": "november-unemployment-threshold",
+      "evidence_fingerprint": "2380410b9e6ce308663ec550385ceef1329ed87ffa9beb61bae04d9d7c5e7410",
+      "status": "incompatible_under_documented_default_scenario",
+      "scenario_report": "reports/unemployment-settlement-scenarios.json",
+      "checks": [
+        {
+          "dimension": "event_definition",
+          "verdict": "aligned",
+          "reason": "Both ordinary-release predicates concern November 2026 seasonally adjusted BLS U-3.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "This market will resolve according to the seasonally adjusted unemployment rate (total unemployed, as a percent of the civilian labor force, official unemployment rate denoted as U-3) reported by the Bureau of Labor Statistics in the Employment Situation Report for November 2026."
+            },
+            {
+              "venue": "kalshi",
+              "field": "rules_primary",
+              "excerpt": "If the seasonally adjusted unemployment rate (U-3) reported by the Bureau of Labor Statistics in the Employment Situation Report is above 3.8% in November 2026, then the market resolves to Yes."
+            }
+          ]
+        },
+        {
+          "dimension": "outcome_mapping",
+          "verdict": "aligned",
+          "reason": "For the same unrevised one-decimal November print, <=3.8% and strict >3.8% are inverted, including the 3.8% boundary. This does not establish inversion under fallback or correction scenarios.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "title",
+              "excerpt": "Will the November 2026 unemployment rate be ≤3.8%?"
+            },
+            {
+              "venue": "kalshi",
+              "field": "rules_primary",
+              "excerpt": "If the seasonally adjusted unemployment rate (U-3) reported by the Bureau of Labor Statistics in the Employment Situation Report is above 3.8% in November 2026, then the market resolves to Yes."
+            }
+          ]
+        },
+        {
+          "dimension": "resolution_source",
+          "verdict": "aligned",
+          "reason": "Both use BLS Employment Situation U-3 in the ordinary release; source identity is distinct from timing and revision policy.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "The resolution source for this market is the Monthly Employment Situation Report, published by the BLS every month at https://www.bls.gov/bls/news-release/empsit.htm, specifically the U-3 measure in Table A-15 for the month in question."
+            },
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "Underlying: The Underlying for this Contract is the seasonally adjusted unemployment rate (“U-3”) reported by the Bureau of Labor Statistics (“BLS”) Monthly Employment Situation Report.",
+              "document_sha256": "bb568889c706fb070b0a977352260b545ca8ff9e7c1936a76a1edd77aba3ce2e"
+            }
+          ]
+        },
+        {
+          "dimension": "event_cutoff",
+          "verdict": "conflict",
+          "reason": "Polymarket uses the last available month at the next scheduled monthly release; Kalshi fallback is at Expiration and can wait up to three months, with earlier expiration on release or cancellation announcement.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month."
+            },
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "Expiration Date: The latest Expiration Date of the Contract shall be three months after the scheduled data release for <month>. If the data is released, or the Source Agency announces that they will not release the Underlying data, expiration will be moved to an earlier date and time in accordance with Rule 7.2.",
+              "document_sha256": "bb568889c706fb070b0a977352260b545ca8ff9e7c1936a76a1edd77aba3ce2e"
+            },
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "If no data is available at the Expiration Date at the Expiration time, then the market will resolve based on the last available month’s data.",
+              "document_sha256": "bb568889c706fb070b0a977352260b545ca8ff9e7c1936a76a1edd77aba3ce2e"
+            }
+          ]
+        },
+        {
+          "dimension": "cancellation",
+          "verdict": "unresolved",
+          "reason": "Kalshi accelerates expiration when BLS announces it will not release the data, then uses the last available month if no data is available. Polymarket specifies a later scheduled-release cutoff. Identical fallback observations at those different times are not established.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month."
+            },
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "Expiration Date: The latest Expiration Date of the Contract shall be three months after the scheduled data release for <month>. If the data is released, or the Source Agency announces that they will not release the Underlying data, expiration will be moved to an earlier date and time in accordance with Rule 7.2.",
+              "document_sha256": "bb568889c706fb070b0a977352260b545ca8ff9e7c1936a76a1edd77aba3ce2e"
+            }
+          ]
+        },
+        {
+          "dimension": "postponement",
+          "verdict": "conflict",
+          "reason": "A delayed November print can arrive after the Polymarket fallback and before Kalshi expiration. Previous-month and later November observations can straddle 3.8%, breaking the ordinary inverted relation.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month."
+            },
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "Expiration Date: The latest Expiration Date of the Contract shall be three months after the scheduled data release for <month>. If the data is released, or the Source Agency announces that they will not release the Underlying data, expiration will be moved to an earlier date and time in accordance with Rule 7.2.",
+              "document_sha256": "bb568889c706fb070b0a977352260b545ca8ff9e7c1936a76a1edd77aba3ce2e"
+            }
+          ]
+        },
+        {
+          "dimension": "revisions",
+          "verdict": "unresolved",
+          "reason": "Revision cutoffs differ on their face: first release versus Expiration. Kalshi terms do not conclusively specify the treatment of every pre-Expiration correction, so a concrete corrected-print payout is withheld.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "Any revisions to the data after the first release will not count toward this market's resolution."
+            },
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "Revisions to the Underlying made after Expiration will not be accounted for in determining the Expiration Value.",
+              "document_sha256": "bb568889c706fb070b0a977352260b545ca8ff9e7c1936a76a1edd77aba3ce2e"
+            }
+          ]
+        },
+        {
+          "dimension": "disputed_outcome",
+          "verdict": "unresolved",
+          "reason": "No verified common dispute or discretionary payout procedure. General process references do not override the market-specific fallback conditions.",
+          "evidence": [
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "Contingencies: Before Settlement, Kalshi may, at its sole discretion, initiate the Market Outcome Review Process pursuant to Rule 6.3(d) of the Rulebook. If an Expiration Value cannot be determined on the Expiration Date, Kalshi has the right to determine payouts pursuant to Rule 6.3(b) in the Rulebook.",
+              "document_sha256": "bb568889c706fb070b0a977352260b545ca8ff9e7c1936a76a1edd77aba3ce2e"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "official_schedule_context": [
+    {
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "observed": "December 8-9, 2026 and next scheduled meeting January 26-27, 2027. Future dates remain tentative.",
+      "role": "Timing context only; no actual rate decision assumed."
+    },
+    {
+      "url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "observed": "November 2026 data scheduled December 4, 2026, 08:30 ET; December 2026 data January 8, 2027, 08:30 ET.",
+      "role": "Timing context only; no actual unemployment print assumed."
+    }
+  ],
+  "stale_review_cause": {
+    "snapshot_rules_changed": false,
+    "terms_documents_changed": false,
+    "reference_document_changed": "polymarket-resolution",
+    "previous_sha256": "81be64368630d9fef90dc566f6311b91a87b4149abffe586c469626692f73f11",
+    "current_sha256": "d3f87f627f6ac6c05a19a75f51669294e84fe33b485456680a24083fac5699ab",
+    "reviewed_change": "General resolution documentation added a last-fair-market-price section applying when specific market rules prescribe it. Neither captured pair prescribes that fallback; their specific missing-statement/data rules remain the basis of these conditional scenarios.",
+    "action": "Reviewed the changed reference and rebound only these two manual reviews to the current collected evidence."
+  },
+  "next_action": "Stop spending review effort on these unchanged pairs unless their contract-specific rules change. Any further discovery should prioritize explicitly matching fallback timing and revision cutoffs before fetching prices.",
+  "registry_changed": false,
+  "trading_performed": false
+}

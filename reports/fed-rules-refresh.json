@@ -1,0 +1,407 @@
+{
+  "mode": "read_only_rules_shortlist",
+  "scope": "Eight explicitly selected pairs: three December 2026 central-bank decisions, two November 2026 BLS releases, the pending 2028 Newsom nomination control, and two December 1, 2026 daily-temperature brackets (NYC and Chicago). Not a representative sample or full-catalog search. Selected 1 pair(s); family=\"\", pair-id=\"december-fed-no-change\".",
+  "generated_at": "2026-12-03T22:02:28.25606Z",
+  "note": "Explicit bounded candidate list, not a full-catalog search. Rank measures documented review progress, not probability, equivalence or profit. All pairs require manual review; no prices, registry approval or trading.",
+  "reference_documents": [
+    {
+      "id": "polymarket-resolution",
+      "url": "https://docs.polymarket.com/concepts/resolution.md",
+      "note": "General process; does not determine every contract exception.",
+      "sha256": "d3f87f627f6ac6c05a19a75f51669294e84fe33b485456680a24083fac5699ab",
+      "bytes": 7196,
+      "text": "\u003e ## Documentation Index\n\u003e Fetch the complete documentation index at: https://docs.polymarket.com/llms.txt\n\u003e Use this file to discover all available pages before exploring further.\n\n# Resolution\n\n\u003e How markets are resolved and winning positions redeemed\n\nWhen the outcome of an event becomes known, the market is **resolved**. Resolution determines which outcome won, allowing holders of winning tokens to redeem them for \\$1 each. Losing tokens become worthless.\n\nPolymarket uses two **Resolution Sources**, UMA for prediction markets and Chainlink TWAP for up-down markets.\n\n## UMA-Resolved Markets\n\nPrediction markets use the **UMA Optimistic Oracle** for decentralized, permissionless resolution.\n\n![](https://mintcdn.com/polymarket-292d1b1b/FOMte3ewbG-LVy3k/images/core-concepts/resolution-lifecycle.png?fit=max\\\u0026auto=format\\\u0026n=FOMte3ewbG-LVy3k\\\u0026q=85\\\u0026s=6726569af3efd6f4fda54528c8eb0d0a)\n\n### Resolution Rules\n\nEvery market has pre-defined resolution rules that specify:\n\n* **Resolution source** — Where the outcome will be determined from (e.g., official announcements, specific websites)\n* **End date** — When the market is eligible for resolution\n* **Edge cases** — How ambiguous situations should be handled\n\n\u003e [!WARNING]\n\u003e\n\u003e Always read the resolution rules before trading. The market title describes\n\u003e the question, but the **rules** define how it resolves.\n\n**1. Proposal**\n\nAnyone can propose a resolution by:\n\n1. Selecting the winning outcome\n2. Posting a bond (typically \\$750 pUSD)\n3. Submitting the proposal to the UMA Oracle\n\nIf the proposal is correct and undisputed, the proposer receives their bond back plus a reward.\n\n\u003e [!WARNING]\n\u003e\n\u003e If you propose incorrectly or too early, you lose your entire bond. Only\n\u003e propose if you're confident in the outcome and understand the process.\n\n**2. Challenge Period**\n\nAfter a proposal, there's a **2-hour challenge period** where anyone can dispute the outcome.\n\n* **If no dispute**: The proposal is accepted and the market resolves\n* **If disputed**: A new proposal round begins. If the second proposal is also disputed, the resolution escalates to UMA's DVM (Data Verification Mechanism) for a token holder vote.\n\nThere are three possible resolution flows:\n\n1. **No dispute** — Propose then Resolve (fastest, \\~2 hours)\n2. **One dispute** — Propose, Challenge, second Propose, Resolve (second proposal accepted)\n3. **Two disputes** — Propose, Challenge, second Propose, second Challenge, Resolve via DVM vote\n\n**3. Dispute - If Challenged**\n\nTo dispute a proposal:\n\n1. Post a counter-bond (same amount as proposer, typically \\$750)\n2. The dispute triggers a new proposal round, or if already in the second round, a debate period\n\nDuring the **24-48 hour debate period**, evidence can be submitted in UMA's Discord channels (`#evidence-rationale` and `#voting-discussion`).\n\n**4. UMA Vote**\n\nAfter the debate period, UMA token holders vote on the correct outcome. The voting process takes approximately 48 hours.\n\n| Outcome | Result | Bond Distribution |\n| - | - | - |\n| **Proposer wins** | Original proposal accepted | Proposer gets bond back + half of disputer's bond |\n| **Disputer wins** | Proposal rejected, new proposal needed | Disputer gets bond back + half of proposer's bond |\n| **Too Early** | Event hasn't concluded yet | Disputer gets bond back + half of proposer's bond |\n| **Unknown/50-50** | Neither outcome applicable (rare) | Market resolves 50/50 — each token redeems for \\$0.50; disputer gets bond back + half of proposer's bond |\n\n### Last Fair Market Price\n\nSome markets' rules say that if the event cannot produce a result, such as a walkover, a cancellation or a postponement past the window in the rules, the market resolves at its **last fair market price** (LFMP) instead of Yes or No. Each token then redeems for that price, between \\$0.00 and \\$1.00. See [Last Fair Market Price](https://docs.polymarket.com/concepts/last-fair-market-price.md).\n\n### Clarifications\n\nIn rare cases, unforeseen circumstances require clarification of the rules after trading begins. Polymarket may issue an **\"Additional context\"** update that proposers and voters should consider during resolution.\n\nClarifications:\n\n* Cannot change the fundamental intent of the question\n* Are published onchain via the bulletin board contract\n* Should be considered by UMA voters when resolving disputes\n\nTo read a market's clarifications programmatically, see [Market\nClarifications](https://docs.polymarket.com/market-data/market-details.md#market-clarifications).\n\n\u003e [!TIP]\n\u003e\n\u003e If you believe a clarification is needed, request it in the [Polymarket\n\u003e Discord](https://discord.com/invite/polymarket) `#market-review` channel.\n\n### Resolution Timeline\n\n| Phase | Duration |\n| - | - |\n| Challenge period | 2 hours |\n| Debate period (if disputed) | 24-48 hours |\n| UMA voting (if disputed) | \\~48 hours |\n\n**Undisputed resolution**: \\~2 hours after proposal\n\n**Disputed resolution**: 4-6 days total\n\nSee [Resolution Contracts](https://docs.polymarket.com/resources/contracts.md#resolution-contracts) for UMA contract addresses.\n\n## Chainlink TWAP–Resolved Up-Down Markets\n\nEach market specifies an asset pair, a start time, and a duration. For example, a market may ask whether BTC/USD moves Up or Down during a specific one-hour window. The TWAP at the start sets the **price to beat**. When the duration ends, the TWAP at that time sets the **final price**. Both values come from the same **Chainlink TWAP stream**. A **time-weighted average price (TWAP)** represents an asset's average price over a defined lookback window.\n\n![](https://mintcdn.com/polymarket-292d1b1b/_aswwXEhQSghbFEe/images/core-concepts/chainlink-twap-resolution.png?fit=max\\\u0026auto=format\\\u0026n=_aswwXEhQSghbFEe\\\u0026q=85\\\u0026s=1a7a30851b1155e88dbf05322a395a41)\n\n### How Resolution Works\n\nThe market resolves **Up** when the final price is **equal to or greater** than the price to beat, and **Down** when it is **lower**. Because the inputs and comparison are fixed, the same observations always produce the same result without UMA's proposal-and-dispute process.\n\n## After Resolution\n\nOnce a market resolves:\n\n* **Trading stops** — You can no longer buy or sell tokens for this market\n* **Winning tokens** become redeemable for \\$1.00 each\n* **Losing tokens** become worthless (\\$0.00)\n* **Markets that resolve at a price** (50-50 or [last fair market price](https://docs.polymarket.com/concepts/last-fair-market-price.md)): each token redeems for that price\n\n## Resources\n\n* [UMA Oracle Portal](https://oracle.uma.xyz/) — View and interact with proposals\n* [UMA Documentation](https://docs.uma.xyz/) — Learn more about the Optimistic Oracle\n* [Chainlink TWAP Prices](https://docs.polymarket.com/market-data/chainlink-twap.md) — Learn how to access Chainlink-computed TWAP prices\n* [Chainlink TWAP Documentation](https://chain.link/article/twap-and-vwap-pricing-mechanisms) — Learn how time-weighted average pricing works\n* [Polymarket Discord](https://discord.com/invite/polymarket) — Discuss resolutions and request clarifications\n\n\nThis documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform."
+    },
+    {
+      "id": "kalshi-rulebook",
+      "url": "https://kalshi-public-docs.s3.amazonaws.com/regulatory/rulebook/Kalshi%20DCM%20Rulebook%20v.1.32.docx.pdf",
+      "note": "Explicit reference version 1.32, observed on official listing November 25, 2026. Recheck the current listing manually; successful retrieval does not prove latest version.",
+      "sha256": "707a90e23a59821cf53af76e80cab4d5a02408ab6db26599a16e36b13e603259",
+      "bytes": 1890515
+    }
+  ],
+  "results": [
+    {
+      "rank": 1,
+      "pair": {
+        "id": "december-fed-no-change",
+        "family": "central_bank_decision",
+        "polymarket_id": "3215007",
+        "kalshi_ticker": "KXFEDDECISION-26DEC-H0",
+        "assumed_yes_relation": "same",
+        "polymarket_event_ids": [
+          "770450"
+        ],
+        "manual_review": {
+          "evidence_fingerprint": "82b478700c8edfdcc752c824452cfd7eabf6db6ac1b51c91493cafe2e5dbae66",
+          "checks": [
+            {
+              "dimension": "event_definition",
+              "verdict": "aligned",
+              "reason": "Both captured contracts name the December 2026 FOMC meeting. This finding is limited to scheduled meeting identity, not policy instrument or exceptions.",
+              "evidence": [
+                {
+                  "venue": "polymarket",
+                  "field": "rules_primary",
+                  "excerpt": "This market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting."
+                },
+                {
+                  "venue": "kalshi",
+                  "field": "rules_primary",
+                  "excerpt": "If the Federal Reserve does a Hike of 0bps on December 09, 2026, then the market resolves to Yes."
+                }
+              ]
+            },
+            {
+              "dimension": "outcome_mapping",
+              "verdict": "unresolved",
+              "reason": "Ordinary unchanged-range results support the supplied same-YES hypothesis. Polymarket explicitly measures the upper bound and rounds nonstandard changes; linked Kalshi terms refer to the target range without establishing identical treatment of every asymmetric/nonstandard adjustment.",
+              "evidence": [
+                {
+                  "venue": "polymarket",
+                  "field": "rules_primary",
+                  "excerpt": "The FED interest rates are defined in this market by the upper bound of the target federal funds range."
+                },
+                {
+                  "venue": "kalshi",
+                  "field": "terms",
+                  "excerpt": "\u003caction\u003e: \u003caction\u003e refers to an action chosen by the Federal Open Market Committee. This includes a raise in the target federal funds rate range (a “hike” of a certain amount, for example), a fall in the range (a “cut”), or no change to the range.",
+                  "document_sha256": "3a8851179be6e53dbdaa7228179375996a1267412b26af923b7349c35297e198"
+                }
+              ]
+            },
+            {
+              "dimension": "resolution_source",
+              "verdict": "aligned",
+              "reason": "Both use the Federal Reserve for the ordinary decision. Matching source identity does not establish matching timing or revision policies.",
+              "evidence": [
+                {
+                  "venue": "polymarket",
+                  "field": "rules_primary",
+                  "excerpt": "The resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm."
+                },
+                {
+                  "venue": "kalshi",
+                  "field": "terms",
+                  "excerpt": "Source Agency: The Source Agency is the Federal Reserve System.",
+                  "document_sha256": "3a8851179be6e53dbdaa7228179375996a1267412b26af923b7349c35297e198"
+                }
+              ]
+            },
+            {
+              "dimension": "event_cutoff",
+              "verdict": "conflict",
+              "reason": "Polymarket has a next-scheduled-meeting missing-statement fallback. Kalshi default expiration can wait for the decision release up to three months. API trading close times are not treated as identical event cutoffs.",
+              "evidence": [
+                {
+                  "venue": "polymarket",
+                  "field": "rules_primary",
+                  "excerpt": "If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket."
+                },
+                {
+                  "venue": "kalshi",
+                  "field": "terms",
+                  "excerpt": "Expiration Date: The Expiration Date of the Contract shall be the sooner of the date of the first 2:05 PM ET following the release of a decision for \u003cmeeting\u003e or three months after \u003cdate\u003e.",
+                  "document_sha256": "3a8851179be6e53dbdaa7228179375996a1267412b26af923b7349c35297e198"
+                }
+              ]
+            },
+            {
+              "dimension": "cancellation",
+              "verdict": "unresolved",
+              "reason": "Kalshi explicitly resolves a canceled target meeting to No change. Polymarket has a missing-statement fallback rather than an express identical cancellation rule. A later replacement/reconvened meeting is not assumed to be the same contract event.",
+              "evidence": [
+                {
+                  "venue": "polymarket",
+                  "field": "rules_primary",
+                  "excerpt": "If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket."
+                },
+                {
+                  "venue": "kalshi",
+                  "field": "terms",
+                  "excerpt": "If the Federal Reserve cancels the target meeting, then a strike listed for “No change” will resolve to Yes and all other markets will resolve to No.",
+                  "document_sha256": "3a8851179be6e53dbdaa7228179375996a1267412b26af923b7349c35297e198"
+                }
+              ]
+            },
+            {
+              "dimension": "postponement",
+              "verdict": "conflict",
+              "reason": "A decision statement may arrive after Polymarket has defaulted to No change yet before Kalshi default expiration. This creates a conditional payout mismatch even when the original meeting was held and cancellation rules are not triggered.",
+              "evidence": [
+                {
+                  "venue": "polymarket",
+                  "field": "rules_primary",
+                  "excerpt": "If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket."
+                },
+                {
+                  "venue": "kalshi",
+                  "field": "terms",
+                  "excerpt": "Expiration Date: The Expiration Date of the Contract shall be the sooner of the date of the first 2:05 PM ET following the release of a decision for \u003cmeeting\u003e or three months after \u003cdate\u003e.",
+                  "document_sha256": "3a8851179be6e53dbdaa7228179375996a1267412b26af923b7349c35297e198"
+                }
+              ]
+            },
+            {
+              "dimension": "revisions",
+              "verdict": "unresolved",
+              "reason": "Kalshi excludes revisions after Expiration. Polymarket does not explicitly define the same correction cutoff in this captured rule text; equal handling is not inferred.",
+              "evidence": [
+                {
+                  "venue": "polymarket",
+                  "field": "rules_primary",
+                  "excerpt": "This market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued."
+                },
+                {
+                  "venue": "kalshi",
+                  "field": "terms",
+                  "excerpt": "Revisions to the Underlying made after Expiration will not be accounted for in determining the Expiration Value.",
+                  "document_sha256": "3a8851179be6e53dbdaa7228179375996a1267412b26af923b7349c35297e198"
+                }
+              ]
+            },
+            {
+              "dimension": "disputed_outcome",
+              "verdict": "unresolved",
+              "reason": "Discretionary reviews and Polymarket oracle decisions have not been matched for each hypothetical dispute. Linked Kalshi terms contain legacy Rule 6.3 references and a Rule 7.1 settlement exception; this review does not silently reconcile those references.",
+              "evidence": [
+                {
+                  "venue": "kalshi",
+                  "field": "terms",
+                  "excerpt": "Contingencies: Before Settlement, Kalshi may, at its sole discretion, initiate the Market Outcome Review Process pursuant to Rule 6.3(d) of the Rulebook. If an Expiration Value cannot be determined on the Expiration Date, Kalshi has the right to determine payouts pursuant to Rule 6.3(b) in the Rulebook.",
+                  "document_sha256": "3a8851179be6e53dbdaa7228179375996a1267412b26af923b7349c35297e198"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "status": "recognized_conflict",
+      "evidence_fingerprint": "82b478700c8edfdcc752c824452cfd7eabf6db6ac1b51c91493cafe2e5dbae66",
+      "current_snapshot": {
+        "polymarket": {
+          "venue": "polymarket",
+          "id": "3215007",
+          "title": "Will there be no change in Fed interest rates after the December 2026 meeting?",
+          "event": "",
+          "yes_label": "Yes",
+          "no_label": "No",
+          "deadline": "2026-12-09T23:59:00Z",
+          "deadline_kind": "Gamma endDate",
+          "rules_primary": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+          "resolution_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+        },
+        "polymarket_condition_id": "0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0",
+        "polymarket_outcomes": [
+          {
+            "name": "Yes",
+            "asset_id": "42865728742506860386768556888821101266630139112044622335353850919229585308601"
+          },
+          {
+            "name": "No",
+            "asset_id": "8077351031134730167836761678618167504307708651130165095377248922919635337796"
+          }
+        ],
+        "kalshi": {
+          "venue": "kalshi",
+          "id": "KXFEDDECISION-26DEC-H0",
+          "title": "Will the Federal Reserve Hike rates by 0bps at their December 2026 meeting?",
+          "event": "KXFEDDECISION-26DEC",
+          "yes_label": "Fed maintains rate",
+          "no_label": "Fed maintains rate",
+          "deadline": "2026-12-09T18:59:00Z",
+          "deadline_kind": "trading close_time",
+          "expected_expiration": "2026-12-09T19:05:00Z",
+          "latest_expiration": "2027-03-10T19:01:00Z",
+          "rules_primary": "If the Federal Reserve does a Hike of 0bps on December 09, 2026, then the market resolves to Yes.",
+          "rules_secondary": "The outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike   25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No."
+        },
+        "kalshi_sources": {
+          "event_ticker": "KXFEDDECISION-26DEC",
+          "series_ticker": "KXFEDDECISION",
+          "terms_url": "https://assets.kalshi.com/contract_terms/FEDDECISION.pdf",
+          "event_sources": [
+            {
+              "name": "Federal Reserve",
+              "url": "https://www.federalreserve.gov"
+            }
+          ],
+          "series_sources": [
+            {
+              "name": "Federal Reserve",
+              "url": "https://www.federalreserve.gov"
+            }
+          ]
+        },
+        "terms_sha256": "3a8851179be6e53dbdaa7228179375996a1267412b26af923b7349c35297e198"
+      },
+      "clarifications": [
+        {
+          "filter": "market_id",
+          "id": "3215007",
+          "offset": 0,
+          "records": [],
+          "has_more_possible": false
+        },
+        {
+          "filter": "event_id",
+          "id": "770450",
+          "offset": 0,
+          "records": [],
+          "has_more_possible": false
+        }
+      ],
+      "checks": [
+        {
+          "dimension": "event_definition",
+          "verdict": "aligned",
+          "reason": "Both captured contracts name the December 2026 FOMC meeting. This finding is limited to scheduled meeting identity, not policy instrument or exceptions.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "This market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting."
+            },
+            {
+              "venue": "kalshi",
+              "field": "rules_primary",
+              "excerpt": "If the Federal Reserve does a Hike of 0bps on December 09, 2026, then the market resolves to Yes."
+            }
+          ]
+        },
+        {
+          "dimension": "outcome_mapping",
+          "verdict": "unresolved",
+          "reason": "Ordinary unchanged-range results support the supplied same-YES hypothesis. Polymarket explicitly measures the upper bound and rounds nonstandard changes; linked Kalshi terms refer to the target range without establishing identical treatment of every asymmetric/nonstandard adjustment.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "The FED interest rates are defined in this market by the upper bound of the target federal funds range."
+            },
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "\u003caction\u003e: \u003caction\u003e refers to an action chosen by the Federal Open Market Committee. This includes a raise in the target federal funds rate range (a “hike” of a certain amount, for example), a fall in the range (a “cut”), or no change to the range.",
+              "document_sha256": "3a8851179be6e53dbdaa7228179375996a1267412b26af923b7349c35297e198"
+            }
+          ]
+        },
+        {
+          "dimension": "resolution_source",
+          "verdict": "aligned",
+          "reason": "Both use the Federal Reserve for the ordinary decision. Matching source identity does not establish matching timing or revision policies.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "The resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm."
+            },
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "Source Agency: The Source Agency is the Federal Reserve System.",
+              "document_sha256": "3a8851179be6e53dbdaa7228179375996a1267412b26af923b7349c35297e198"
+            }
+          ]
+        },
+        {
+          "dimension": "event_cutoff",
+          "verdict": "conflict",
+          "reason": "Polymarket has a next-scheduled-meeting missing-statement fallback. Kalshi default expiration can wait for the decision release up to three months. API trading close times are not treated as identical event cutoffs.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket."
+            },
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "Expiration Date: The Expiration Date of the Contract shall be the sooner of the date of the first 2:05 PM ET following the release of a decision for \u003cmeeting\u003e or three months after \u003cdate\u003e.",
+              "document_sha256": "3a8851179be6e53dbdaa7228179375996a1267412b26af923b7349c35297e198"
+            }
+          ]
+        },
+        {
+          "dimension": "cancellation",
+          "verdict": "unresolved",
+          "reason": "Kalshi explicitly resolves a canceled target meeting to No change. Polymarket has a missing-statement fallback rather than an express identical cancellation rule. A later replacement/reconvened meeting is not assumed to be the same contract event.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket."
+            },
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "If the Federal Reserve cancels the target meeting, then a strike listed for “No change” will resolve to Yes and all other markets will resolve to No.",
+              "document_sha256": "3a8851179be6e53dbdaa7228179375996a1267412b26af923b7349c35297e198"
+            }
+          ]
+        },
+        {
+          "dimension": "postponement",
+          "verdict": "conflict",
+          "reason": "A decision statement may arrive after Polymarket has defaulted to No change yet before Kalshi default expiration. This creates a conditional payout mismatch even when the original meeting was held and cancellation rules are not triggered.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket."
+            },
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "Expiration Date: The Expiration Date of the Contract shall be the sooner of the date of the first 2:05 PM ET following the release of a decision for \u003cmeeting\u003e or three months after \u003cdate\u003e.",
+              "document_sha256": "3a8851179be6e53dbdaa7228179375996a1267412b26af923b7349c35297e198"
+            }
+          ]
+        },
+        {
+          "dimension": "revisions",
+          "verdict": "unresolved",
+          "reason": "Kalshi excludes revisions after Expiration. Polymarket does not explicitly define the same correction cutoff in this captured rule text; equal handling is not inferred.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "This market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued."
+            },
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "Revisions to the Underlying made after Expiration will not be accounted for in determining the Expiration Value.",
+              "document_sha256": "3a8851179be6e53dbdaa7228179375996a1267412b26af923b7349c35297e198"
+            }
+          ]
+        },
+        {
+          "dimension": "disputed_outcome",
+          "verdict": "unresolved",
+          "reason": "Discretionary reviews and Polymarket oracle decisions have not been matched for each hypothetical dispute. Linked Kalshi terms contain legacy Rule 6.3 references and a Rule 7.1 settlement exception; this review does not silently reconcile those references.",
+          "evidence": [
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "Contingencies: Before Settlement, Kalshi may, at its sole discretion, initiate the Market Outcome Review Process pursuant to Rule 6.3(d) of the Rulebook. If an Expiration Value cannot be determined on the Expiration Date, Kalshi has the right to determine payouts pursuant to Rule 6.3(b) in the Rulebook.",
+              "document_sha256": "3a8851179be6e53dbdaa7228179375996a1267412b26af923b7349c35297e198"
+            }
+          ]
+        }
+      ],
+      "aligned_review_dimensions": 2,
+      "conflicting_review_dimensions": 2,
+      "unresolved_review_dimensions": 4,
+      "collection_errors": [],
+      "warnings": [
+        "YES relation is a supplied hypothesis; evidence excerpts are manual interpretations, not semantic proof.",
+        "Reference URLs are explicit selections; successful retrieval does not verify the latest rulebook version or completeness of public notices.",
+        "PDFs are identified by URL and hash; their excerpts require manual transcription review. Full binding terms are linked in the snapshot.",
+        "Kalshi Additional Details are not completely represented by API rules_secondary; inspect the market page separately.",
+        "Question-level clarifications were not requested; supply the verified question ID when available."
+      ]
+    }
+  ]
+}
