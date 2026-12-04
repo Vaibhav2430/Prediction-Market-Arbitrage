@@ -139,7 +139,7 @@ func TestCatalogFailureRetainsEarlierResults(t *testing.T) {
 
 }
 func TestRankingUsesExactSignedValuesAndSummarizesAll(t *testing.T) {
-	r := report{Results: []completeset.Result{{MarketID: "a", Status: "non_positive_estimate", ConservativeDifference: "-10.000001"}, {MarketID: "b", Status: "non_positive_estimate", ConservativeDifference: "-0.100000"}, {MarketID: "c", Status: "positive_candidate_needs_review", ConservativeDifference: "0.000001"}, {MarketID: "d", Status: "fees_unknown"}, {MarketID: "e", Status: "below_minimum"}}}
+	r := report{Results: []completeset.Result{{MarketID: "a", Status: "non_positive_estimate", EstimatedDifference: "-10.000001"}, {MarketID: "b", Status: "non_positive_estimate", EstimatedDifference: "-0.100000"}, {MarketID: "c", Status: "positive_candidate_needs_review", EstimatedDifference: "0.000001"}, {MarketID: "d", Status: "fees_unknown"}, {MarketID: "e", Status: "below_minimum"}}}
 	rankAndSummarize(&r)
 	if r.Results[0].MarketID != "c" || r.Results[1].MarketID != "b" || r.Results[2].MarketID != "a" || r.Summary != (summary{Priced: 3, Skipped: 1, Unavailable: 1, Positive: 1}) {
 		t.Fatal(r)
@@ -191,5 +191,13 @@ func TestNewBoundsRejectedBeforeNetwork(t *testing.T) {
 		if e := run(context.Background(), args, new(bytes.Buffer), new(bytes.Buffer)); e == nil {
 			t.Fatal(args)
 		}
+	}
+}
+
+func TestLegacyStressDoesNotDriveRankingOrPricedCount(t *testing.T) {
+	r := report{Results: []completeset.Result{{MarketID: "legacy", Quantity: 100, ConservativeDifference: "1000"}, {MarketID: "negative", Quantity: 100, EstimatedDifference: "-1", ConservativeDifference: "1000"}, {MarketID: "positive", Quantity: 100, Status: "positive_candidate_needs_review", EstimatedDifference: "0.1", ConservativeDifference: "-1000"}}}
+	rankAndSummarize(&r)
+	if r.Results[0].MarketID != "positive" || r.Results[1].MarketID != "negative" || r.Summary.Priced != 2 || r.Summary.Positive != 1 {
+		t.Fatal(r)
 	}
 }

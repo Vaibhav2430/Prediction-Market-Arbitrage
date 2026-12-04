@@ -14,6 +14,8 @@ import (
 )
 
 type Result struct {
+	PricingBasis           string             `json:"pricing_basis"`
+	EstimatedDifference    string             `json:"documented_fee_benchmark_minus_cost,omitempty"`
 	DifferencePerGrossPair string             `json:"estimated_difference_per_gross_pair,omitempty"`
 	Sizing                 *Sizing            `json:"automatic_sizing,omitempty"`
 	RefreshAttempts        int                `json:"refresh_attempts"`
@@ -106,22 +108,71 @@ func fee(q int64, p models.Price, r *big.Rat) *big.Rat {
 	x := big.NewRat(q*int64(p)*(10000-int64(p)), 100000000)
 	return ceil(x.Mul(x, r), 100000)
 }
-func validCondition(id, version string) bool {
+
+// canonicalCondition mirrors the SDK's bytes31 V2 Router representation.
+// Gamma/CLOB may publish the V2 ID with a final binary outcome byte. Only
+// BinaryModule/NegRiskModule conditions and their verified position pair pass.
+func canonicalCondition(id, version string) (string, bool) {
 	if !strings.HasPrefix(id, "0x") {
-		return false
+		return "", false
 	}
 	b, e := hex.DecodeString(id[2:])
 	if e != nil {
+		return "", false
+	}
+	if version == "v1" && len(b) == 32 {
+		return strings.ToLower(id), true
+	}
+	if version == "v2" {
+		if len(b) == 32 && (b[31] == 0 || b[31] == 1) {
+			b = b[:31]
+		}
+		if len(b) == 31 && (b[0] == 1 || b[0] == 2) {
+			return "0x" + hex.EncodeToString(b), true
+		}
+	}
+	return "", false
+}
+func validCondition(id, version string) bool { _, ok := canonicalCondition(id, version); return ok }
+func sameCondition(a, b, version string) bool {
+	x, ok := canonicalCondition(a, version)
+	y, yok := canonicalCondition(b, version)
+	return ok && yok && x == y
+}
+func validV2Pair(condition, yes, no string) bool {
+	canonical, ok := canonicalCondition(condition, "v2")
+	if !ok {
 		return false
 	}
-	return (version == "v1" && len(b) == 32) || (version == "v2" && len(b) == 31)
+	for _, id := range []string{yes, no} {
+		if len(id) == 0 || len(id) > 78 {
+			return false
+		}
+		for _, ch := range id {
+			if ch < '0' || ch > '9' {
+				return false
+			}
+		}
+	}
+	c, ok := new(big.Int).SetString(canonical[2:], 16)
+	if !ok {
+		return false
+	}
+	c.Lsh(c, 8)
+	a, aok := new(big.Int).SetString(yes, 10)
+	b, bok := new(big.Int).SetString(no, 10)
+	if !aok || !bok {
+		return false
+	}
+	other := new(big.Int).Add(c, big.NewInt(1))
+	return (a.Cmp(c) == 0 && b.Cmp(other) == 0) || (b.Cmp(c) == 0 && a.Cmp(other) == 0)
 }
 
-// Assess assumes the requested gross quantity fills at each best ask. It models
-// both collateral-fee and token-deducted buy-fee treatments and reports the lower
-// margin. Neither treatment proves actual post-fill inventory or rounding.
+// Assess assumes the gross quantity fills at each best ask. Current official
+// sources support collateral fees; legacy token-fee calculations are stress
+// comparisons only. Neither verifies actual balances or merge eligibility.
 func Assess(m models.Market, y, n models.TokenBook, q int64, now time.Time, maxAge, maxSkew time.Duration) (Result, error) {
-	r := Result{NegativeRisk: m.NegativeRisk, MinimumNotional: m.OrderMinNotional, FeeTakerOnly: m.FeeTakerOnly, MarketID: m.ID, Question: m.Question, ConditionID: m.ConditionID, Version: m.ProtocolVersion, Rules: m.Description, Status: "unavailable", Quantity: q, YesBook: y, NoBook: n, EvaluatedAt: now, FeesEnabled: m.FeesEnabled, FeeRate: m.FeeRate, FeeExponent: m.FeeExponent, RuleFlags: []string{}}
+	r := Result{PricingBasis: "documented_collateral_fee_model_v2", NegativeRisk: m.NegativeRisk, MinimumNotional: m.OrderMinNotional, FeeTakerOnly: m.FeeTakerOnly, MarketID: m.ID, Question: m.Question, ConditionID: m.ConditionID, Version: m.ProtocolVersion, Rules: m.Description, Status: "unavailable", Quantity: q, YesBook: y, NoBook: n, EvaluatedAt: now, FeesEnabled: m.FeesEnabled, FeeRate: m.FeeRate, FeeExponent: m.FeeExponent, RuleFlags: []string{}}
 	if q < 1 || q > 1000000 || now.IsZero() || maxAge <= 0 || maxSkew <= 0 {
 		return r, fmt.Errorf("invalid quantity or freshness bounds")
 	}
@@ -141,7 +192,7 @@ func Assess(m models.Market, y, n models.TokenBook, q int64, now time.Time, maxA
 		return r, nil
 	}
 
-	if y.AssetID != yes.TokenID || n.AssetID != no.TokenID || y.ConditionID != m.ConditionID || n.ConditionID != m.ConditionID {
+	if y.AssetID != yes.TokenID || n.AssetID != no.TokenID || !sameCondition(y.ConditionID, m.ConditionID, m.ProtocolVersion) || !sameCondition(n.ConditionID, m.ConditionID, m.ProtocolVersion) {
 		r.Status = "identity_mismatch"
 		r.Reason = "Books do not match both assets of the same condition"
 		return r, nil
@@ -243,10 +294,11 @@ func Assess(m models.Market, y, n models.TokenBook, q int64, now time.Time, maxA
 	r.ConditionalBenchmark, r.NetBalancedShares = benchmark.FloatString(6), net.FloatString(6)
 	r.CashFeeDifference, r.ShareFeeDifference, r.ConservativeDifference = cashDifference.FloatString(6), shareDifference.FloatString(6), lower.FloatString(6)
 	r.Status = "non_positive_estimate"
-	if lower.Sign() > 0 {
+	r.EstimatedDifference = cashDifference.FloatString(6)
+	if cashDifference.Sign() > 0 {
 		r.Status = "positive_candidate_needs_review"
 	}
-	r.Reason = "Conditional complete-set benchmark only. Net balances, merge path and exceptional settlement are unverified; separate asks are not an atomic package. Fees rounded upward per leg; actual fill-level rounding can differ."
+	r.Reason = "Primary estimate uses collateral fees supported by current official exchange source and SDK. Legacy token-fee values are a stress comparison, not the current pricing basis. Conditional complete-set benchmark only. Net balances, merge path and exceptional settlement are unverified; separate asks are not an atomic package. Fees rounded upward per leg; actual fill-level rounding can differ."
 	return r, nil
 }
 
@@ -255,6 +307,9 @@ func ValidateMarket(m models.Market) (string, string) {
 	yes, no, binary := m.YesNoOutcomes()
 	if !binary || yes.TokenID == "" || no.TokenID == "" || yes.TokenID == no.TokenID || !validCondition(m.ConditionID, m.ProtocolVersion) {
 		return "unsupported_identity", "Requires recognized protocol, valid condition ID and distinct literal YES/NO assets"
+	}
+	if m.ProtocolVersion == "v2" && !validV2Pair(m.ConditionID, yes.TokenID, no.TokenID) {
+		return "unsupported_identity", "V2 positions do not form the two outcomes of the declared condition"
 	}
 	if m.AcceptingOrders == nil || !*m.AcceptingOrders || m.OrderBookEnabled == nil || !*m.OrderBookEnabled || m.Archived == nil || *m.Archived {
 		return "market_not_ready", "Order acceptance, enabled book or non-archived state is missing/false"

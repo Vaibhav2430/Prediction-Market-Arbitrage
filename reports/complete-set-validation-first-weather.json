@@ -1,0 +1,1746 @@
+{
+  "scope": "Convenience samples by topic, at most two search events and three active literal YES/NO markets per category label; not a verified taxonomy or representative sample. Each selected ID is revalidated by the scanner.",
+  "selection_query": "highest temperature NYC",
+  "category_label": "weather",
+  "runs": [
+    {
+      "selected_market": {
+        "id": "7527647",
+        "question": "Will the highest temperature in New York City be 47\u00b0F or below on December 4?",
+        "event_id": "1493914",
+        "event_title": "Highest temperature in NYC on December 4?",
+        "protocol_version_at_selection": "v2"
+      },
+      "exit_code": 0,
+      "error": null,
+      "report": {
+        "pricing_model": "documented_collateral_fee_model_v2",
+        "automatic_sizing": true,
+        "maximum_auto_quantity": 10000,
+        "refresh_enabled": true,
+        "refresh_limit": 1,
+        "refresh_attempts": 0,
+        "refreshed_markets_priced": 0,
+        "pages_fetched": 0,
+        "raw_records_seen": 1,
+        "duplicate_markets_omitted": 0,
+        "gamma_requests": 1,
+        "order_book_requests": 2,
+        "request_limit": 5,
+        "market_limit": 100,
+        "maximum_pages": 1,
+        "catalog_stop_reason": "single_market",
+        "request_budget_exhausted": false,
+        "summary": {
+          "priced": 0,
+          "skipped": 0,
+          "unavailable": 1,
+          "positive_candidates_need_review": 0
+        },
+        "display_top": 10,
+        "mode": "read_only_same_condition_complete_set_cost_scan",
+        "completed_at": "2026-12-04T01:29:30.44917Z",
+        "page_limit": 5,
+        "page_offset": 0,
+        "note": "Conditional cost research only, not executable or verified arbitrage. One YES and one NO of the same condition form a nominal 1-collateral benchmark only if net balances and the applicable merge/redemption path support it. No orders, credentials, balances or position operations.",
+        "warnings": [
+          "Refreshes are bounded and preserve the exchange-age gate; refreshing local receipt does not establish freshness. Auto sizing chooses gross size, not verified net inventory. Ranked differences use documented collateral fees and are normalized per gross pair when sizes vary. Legacy token-fee values are stress comparisons only.",
+          "Gross quantity and available size refer to top-of-book shares; deeper liquidity is not consumed. Both CLOB size and Gamma minimum notional checks are enforced conservatively.",
+          "Fees use explicit Gamma metadata, exponent 1 only, rounded upward per leg. Cash-fee and token-deduction treatments are estimates; actual fill-level rounding and net inventory must be verified.",
+          "Rule flags only flag wording; absence is not proof that exceptions or clarifications do not exist. Complete-set merge eligibility and post-resolution payout rules are unverified.",
+          "Quotes can move and either leg may fail to fill. Collateral parity, conversion, funding, transaction and redemption costs are excluded. No guaranteed profit."
+        ],
+        "results": [
+          {
+            "pricing_basis": "documented_collateral_fee_model_v2",
+            "refresh_attempts": 0,
+            "negative_risk": true,
+            "gamma_minimum_notional": 5,
+            "fee_taker_only": true,
+            "market_id": "7527647",
+            "question": "Will the highest temperature in New York City be 47\u00b0F or below on December 4?",
+            "condition_id": "0x028fa94568f206cde2990efc420434c8e9000b00000000000000000000000000",
+            "protocol_version": "v2",
+            "rules": "This market will resolve to the temperature range that contains the highest temperature reported at LaGuardia Airport (KLGA) on 4 Dec '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for LaGuardia Airport (KLGA) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read the METAR Report, see: https://polymarket-upload.s3.us-east-2.amazonaws.com/market_products/Weather/How+to+Read+the+METAR+Report.pdf\n\nThe hourly temperature remark is the group beginning with the letter T followed by exactly eight digits. After the T, one digit for sign (0 positive, 1 negative) and three for tenths of a degree Celsius give the temperature; the following four are the dew point and are not used. T01390133 is 13.9\u00b0C; T10171022 is \u22121.7\u00b0C.\n\nIf a routine observation does not carry the hourly temperature remark, the temperature group in the body of that observation governs for that observation, in whole degrees Celsius as reported. It appears as temperature and dew point separated by a slash, with M marking a negative value: 18/12 is 18\u00b0C; M11/M17 is \u221211\u00b0C. An observation that reports no temperature in either place is disregarded.\n\nEach market in this event states its range in whole degrees Fahrenheit. The qualifying value is converted using \u00b0F = \u00b0C \u00d7 9/5 + 32 and rounded to the nearest whole degree, with a value ending in exactly half rounded up to the next higher whole degree, and that whole Fahrenheit value determines which range contains it. For example, 18.3\u00b0C is 64.94\u00b0F and counts as 65\u00b0F; 17.8\u00b0C is 64.04\u00b0F and counts as 64\u00b0F; 19\u00b0C is 66.2\u00b0F and counts as 66\u00b0F; \u221222.5\u00b0C is exactly \u22128.5\u00b0F and counts as \u22128\u00b0F.\n\nAn observation counts if its time stamp, converted to the station's local time (including any daylight-saving shift in effect), falls on the observation date.\n\nThis market will resolve at the issuance of the first METAR observation for the station on the day following the observation date or by 11:59 PM ET on the day following the observation date, whichever comes first. Resolution is determined from the observations the resolution source shows for the observation date.\n\nIn the event that the Aviation Weather Center has published no routine observation reporting a temperature for the observation date by 11:59 PM ET on the day following the observation date, the Weather Underground Daily Observations table will be used as the resolution source. In the event that neither source has published data sufficient to determine a temperature for the observation date by 11:59 PM ET on the day following the observation date, this market will resolve to the lowest bracket.\n\nThe report the resolution source shows for a given observation time is the one that counts, whether or not it is marked as a correction (COR). Changes to observations within this market's timeframe will be considered until the first datapoint for the following date has been published, after which any alterations will not be considered. Where the first routine observation for the following date is published before that deadline, resolution is determined from a read taken after it. Where it is not, resolution is determined from a read taken at that deadline.\n\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution. If no corrected value is published within that period, Polymarket will issue a Clarification to determine whether the originally published value may be eligible for resolution, or whether other action is required to preserve the orderly functioning of the Market.\n\nThe resolution source for this market will be the routine observations for LaGuardia Airport (KLGA) published here:\nhttps://aviationweather.gov/api/data/metar?ids=KLGA&format=raw&date=2026-12-05T08:00:00Z&hours=30",
+            "status": "missing_ask",
+            "reason": "Both actual best asks are required; no price complements inferred",
+            "gross_shares_per_side": 100,
+            "whole_pairs_at_top": 0,
+            "yes_ask": {
+              "Price": 10,
+              "Size": 503540000
+            },
+            "yes_book": {
+              "AssetID": "1158453093850811667789447830174189969714461627991092377601536583451862368256",
+              "ConditionID": "0x028fa94568f206cde2990efc420434c8e9000b00000000000000000000000000",
+              "Bids": [],
+              "Asks": [
+                {
+                  "Price": 10,
+                  "Size": 503540000
+                },
+                {
+                  "Price": 60,
+                  "Size": 30000000
+                },
+                {
+                  "Price": 100,
+                  "Size": 42000000
+                },
+                {
+                  "Price": 150,
+                  "Size": 25000000
+                },
+                {
+                  "Price": 220,
+                  "Size": 5000000
+                },
+                {
+                  "Price": 230,
+                  "Size": 5020000
+                },
+                {
+                  "Price": 300,
+                  "Size": 22000000
+                },
+                {
+                  "Price": 760,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 770,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 870,
+                  "Size": 32000000
+                },
+                {
+                  "Price": 900,
+                  "Size": 35000000
+                },
+                {
+                  "Price": 940,
+                  "Size": 45000000
+                },
+                {
+                  "Price": 950,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 960,
+                  "Size": 21000000
+                },
+                {
+                  "Price": 1840,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 1850,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 1860,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 1890,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 1900,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 2000,
+                  "Size": 55000000
+                },
+                {
+                  "Price": 2100,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 3380,
+                  "Size": 30000000
+                },
+                {
+                  "Price": 4610,
+                  "Size": 400000000
+                },
+                {
+                  "Price": 4620,
+                  "Size": 30000000
+                },
+                {
+                  "Price": 4990,
+                  "Size": 13970000
+                },
+                {
+                  "Price": 5000,
+                  "Size": 14000000
+                },
+                {
+                  "Price": 5400,
+                  "Size": 10860000
+                },
+                {
+                  "Price": 5490,
+                  "Size": 30000000
+                },
+                {
+                  "Price": 5500,
+                  "Size": 31100000
+                },
+                {
+                  "Price": 5700,
+                  "Size": 16270000
+                },
+                {
+                  "Price": 6500,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 6700,
+                  "Size": 21210000
+                },
+                {
+                  "Price": 7000,
+                  "Size": 23330000
+                },
+                {
+                  "Price": 7400,
+                  "Size": 46150000
+                },
+                {
+                  "Price": 7500,
+                  "Size": 5000000
+                },
+                {
+                  "Price": 7700,
+                  "Size": 30430000
+                },
+                {
+                  "Price": 8190,
+                  "Size": 38670000
+                },
+                {
+                  "Price": 8200,
+                  "Size": 38880000
+                },
+                {
+                  "Price": 8400,
+                  "Size": 48750000
+                },
+                {
+                  "Price": 8500,
+                  "Size": 46660000
+                },
+                {
+                  "Price": 8600,
+                  "Size": 49990000
+                },
+                {
+                  "Price": 8900,
+                  "Size": 45450000
+                },
+                {
+                  "Price": 9000,
+                  "Size": 70000000
+                },
+                {
+                  "Price": 9090,
+                  "Size": 76920000
+                },
+                {
+                  "Price": 9100,
+                  "Size": 10000000
+                },
+                {
+                  "Price": 9300,
+                  "Size": 99990000
+                },
+                {
+                  "Price": 9380,
+                  "Size": 112900000
+                },
+                {
+                  "Price": 9500,
+                  "Size": 140000000
+                },
+                {
+                  "Price": 9570,
+                  "Size": 162790000
+                },
+                {
+                  "Price": 9600,
+                  "Size": 175000000
+                },
+                {
+                  "Price": 9800,
+                  "Size": 300000000
+                },
+                {
+                  "Price": 9900,
+                  "Size": 700000000
+                },
+                {
+                  "Price": 9930,
+                  "Size": 1000000000
+                },
+                {
+                  "Price": 9940,
+                  "Size": 1166660000
+                },
+                {
+                  "Price": 9980,
+                  "Size": 3500000000
+                },
+                {
+                  "Price": 9990,
+                  "Size": 21030000000
+                }
+              ],
+              "Timestamp": "2026-12-04T01:29:05.79Z",
+              "ReceivedAt": "2026-12-04T01:29:30.446139Z",
+              "Hash": "906a151919d4bb9fba9e4dfb4ed0982b976b3c4b",
+              "TickSize": 10,
+              "MinOrderSize": 5000000,
+              "NegativeRisk": true
+            },
+            "no_book": {
+              "AssetID": "1158453093850811667789447830174189969714461627991092377601536583451862368257",
+              "ConditionID": "0x028fa94568f206cde2990efc420434c8e9000b00000000000000000000000000",
+              "Bids": [
+                {
+                  "Price": 9990,
+                  "Size": 503540000
+                },
+                {
+                  "Price": 9940,
+                  "Size": 30000000
+                },
+                {
+                  "Price": 9900,
+                  "Size": 42000000
+                },
+                {
+                  "Price": 9850,
+                  "Size": 25000000
+                },
+                {
+                  "Price": 9780,
+                  "Size": 5000000
+                },
+                {
+                  "Price": 9770,
+                  "Size": 5020000
+                },
+                {
+                  "Price": 9700,
+                  "Size": 22000000
+                },
+                {
+                  "Price": 9240,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 9230,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 9130,
+                  "Size": 32000000
+                },
+                {
+                  "Price": 9100,
+                  "Size": 35000000
+                },
+                {
+                  "Price": 9060,
+                  "Size": 45000000
+                },
+                {
+                  "Price": 9050,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 9040,
+                  "Size": 21000000
+                },
+                {
+                  "Price": 8160,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 8150,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 8140,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 8110,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 8100,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 8000,
+                  "Size": 55000000
+                },
+                {
+                  "Price": 7900,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 6620,
+                  "Size": 30000000
+                },
+                {
+                  "Price": 5390,
+                  "Size": 400000000
+                },
+                {
+                  "Price": 5380,
+                  "Size": 30000000
+                },
+                {
+                  "Price": 5010,
+                  "Size": 13970000
+                },
+                {
+                  "Price": 5000,
+                  "Size": 14000000
+                },
+                {
+                  "Price": 4600,
+                  "Size": 10860000
+                },
+                {
+                  "Price": 4510,
+                  "Size": 30000000
+                },
+                {
+                  "Price": 4500,
+                  "Size": 31100000
+                },
+                {
+                  "Price": 4300,
+                  "Size": 16270000
+                },
+                {
+                  "Price": 3500,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 3300,
+                  "Size": 21210000
+                },
+                {
+                  "Price": 3000,
+                  "Size": 23330000
+                },
+                {
+                  "Price": 2600,
+                  "Size": 46150000
+                },
+                {
+                  "Price": 2500,
+                  "Size": 5000000
+                },
+                {
+                  "Price": 2300,
+                  "Size": 30430000
+                },
+                {
+                  "Price": 1810,
+                  "Size": 38670000
+                },
+                {
+                  "Price": 1800,
+                  "Size": 38880000
+                },
+                {
+                  "Price": 1600,
+                  "Size": 48750000
+                },
+                {
+                  "Price": 1500,
+                  "Size": 46660000
+                },
+                {
+                  "Price": 1400,
+                  "Size": 49990000
+                },
+                {
+                  "Price": 1100,
+                  "Size": 45450000
+                },
+                {
+                  "Price": 1000,
+                  "Size": 70000000
+                },
+                {
+                  "Price": 910,
+                  "Size": 76920000
+                },
+                {
+                  "Price": 900,
+                  "Size": 10000000
+                },
+                {
+                  "Price": 700,
+                  "Size": 99990000
+                },
+                {
+                  "Price": 620,
+                  "Size": 112900000
+                },
+                {
+                  "Price": 500,
+                  "Size": 140000000
+                },
+                {
+                  "Price": 430,
+                  "Size": 162790000
+                },
+                {
+                  "Price": 400,
+                  "Size": 175000000
+                },
+                {
+                  "Price": 200,
+                  "Size": 300000000
+                },
+                {
+                  "Price": 100,
+                  "Size": 700000000
+                },
+                {
+                  "Price": 70,
+                  "Size": 1000000000
+                },
+                {
+                  "Price": 60,
+                  "Size": 1166660000
+                },
+                {
+                  "Price": 20,
+                  "Size": 3500000000
+                },
+                {
+                  "Price": 10,
+                  "Size": 21030000000
+                }
+              ],
+              "Asks": [],
+              "Timestamp": "2026-12-04T01:29:05.79Z",
+              "ReceivedAt": "2026-12-04T01:29:30.448624Z",
+              "Hash": "c29bf1b46a84404a98c923855b73dcb810c16e60",
+              "TickSize": 10,
+              "MinOrderSize": 5000000,
+              "NegativeRisk": true
+            },
+            "evaluated_at": "2026-12-04T01:29:30.44917Z",
+            "fees_enabled": true,
+            "fee_rate": 0.01,
+            "fee_exponent": 1,
+            "exception_wording_flags": [],
+            "verified_arbitrage": false
+          }
+        ],
+        "status_counts": {
+          "missing_ask": 1
+        },
+        "invalid_records_skipped": 0,
+        "incomplete": false
+      }
+    },
+    {
+      "selected_market": {
+        "id": "7527648",
+        "question": "Will the highest temperature in New York City be between 48-49\u00b0F on December 4?",
+        "event_id": "1493914",
+        "event_title": "Highest temperature in NYC on December 4?",
+        "protocol_version_at_selection": "v2"
+      },
+      "exit_code": 0,
+      "error": null,
+      "report": {
+        "pricing_model": "documented_collateral_fee_model_v2",
+        "automatic_sizing": true,
+        "maximum_auto_quantity": 10000,
+        "refresh_enabled": true,
+        "refresh_limit": 1,
+        "refresh_attempts": 0,
+        "refreshed_markets_priced": 0,
+        "pages_fetched": 0,
+        "raw_records_seen": 1,
+        "duplicate_markets_omitted": 0,
+        "gamma_requests": 1,
+        "order_book_requests": 2,
+        "request_limit": 5,
+        "market_limit": 100,
+        "maximum_pages": 1,
+        "catalog_stop_reason": "single_market",
+        "request_budget_exhausted": false,
+        "summary": {
+          "priced": 0,
+          "skipped": 0,
+          "unavailable": 1,
+          "positive_candidates_need_review": 0
+        },
+        "display_top": 10,
+        "mode": "read_only_same_condition_complete_set_cost_scan",
+        "completed_at": "2026-12-04T01:29:30.684485Z",
+        "page_limit": 5,
+        "page_offset": 0,
+        "note": "Conditional cost research only, not executable or verified arbitrage. One YES and one NO of the same condition form a nominal 1-collateral benchmark only if net balances and the applicable merge/redemption path support it. No orders, credentials, balances or position operations.",
+        "warnings": [
+          "Refreshes are bounded and preserve the exchange-age gate; refreshing local receipt does not establish freshness. Auto sizing chooses gross size, not verified net inventory. Ranked differences use documented collateral fees and are normalized per gross pair when sizes vary. Legacy token-fee values are stress comparisons only.",
+          "Gross quantity and available size refer to top-of-book shares; deeper liquidity is not consumed. Both CLOB size and Gamma minimum notional checks are enforced conservatively.",
+          "Fees use explicit Gamma metadata, exponent 1 only, rounded upward per leg. Cash-fee and token-deduction treatments are estimates; actual fill-level rounding and net inventory must be verified.",
+          "Rule flags only flag wording; absence is not proof that exceptions or clarifications do not exist. Complete-set merge eligibility and post-resolution payout rules are unverified.",
+          "Quotes can move and either leg may fail to fill. Collateral parity, conversion, funding, transaction and redemption costs are excluded. No guaranteed profit."
+        ],
+        "results": [
+          {
+            "pricing_basis": "documented_collateral_fee_model_v2",
+            "refresh_attempts": 0,
+            "negative_risk": true,
+            "gamma_minimum_notional": 5,
+            "fee_taker_only": true,
+            "market_id": "7527648",
+            "question": "Will the highest temperature in New York City be between 48-49\u00b0F on December 4?",
+            "condition_id": "0x028fa94568f206cde2990efc420434c8e9000b00000000000000000000000100",
+            "protocol_version": "v2",
+            "rules": "This market will resolve to the temperature range that contains the highest temperature reported at LaGuardia Airport (KLGA) on 4 Dec '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for LaGuardia Airport (KLGA) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read the METAR Report, see: https://polymarket-upload.s3.us-east-2.amazonaws.com/market_products/Weather/How+to+Read+the+METAR+Report.pdf\n\nThe hourly temperature remark is the group beginning with the letter T followed by exactly eight digits. After the T, one digit for sign (0 positive, 1 negative) and three for tenths of a degree Celsius give the temperature; the following four are the dew point and are not used. T01390133 is 13.9\u00b0C; T10171022 is \u22121.7\u00b0C.\n\nIf a routine observation does not carry the hourly temperature remark, the temperature group in the body of that observation governs for that observation, in whole degrees Celsius as reported. It appears as temperature and dew point separated by a slash, with M marking a negative value: 18/12 is 18\u00b0C; M11/M17 is \u221211\u00b0C. An observation that reports no temperature in either place is disregarded.\n\nEach market in this event states its range in whole degrees Fahrenheit. The qualifying value is converted using \u00b0F = \u00b0C \u00d7 9/5 + 32 and rounded to the nearest whole degree, with a value ending in exactly half rounded up to the next higher whole degree, and that whole Fahrenheit value determines which range contains it. For example, 18.3\u00b0C is 64.94\u00b0F and counts as 65\u00b0F; 17.8\u00b0C is 64.04\u00b0F and counts as 64\u00b0F; 19\u00b0C is 66.2\u00b0F and counts as 66\u00b0F; \u221222.5\u00b0C is exactly \u22128.5\u00b0F and counts as \u22128\u00b0F.\n\nAn observation counts if its time stamp, converted to the station's local time (including any daylight-saving shift in effect), falls on the observation date.\n\nThis market will resolve at the issuance of the first METAR observation for the station on the day following the observation date or by 11:59 PM ET on the day following the observation date, whichever comes first. Resolution is determined from the observations the resolution source shows for the observation date.\n\nIn the event that the Aviation Weather Center has published no routine observation reporting a temperature for the observation date by 11:59 PM ET on the day following the observation date, the Weather Underground Daily Observations table will be used as the resolution source. In the event that neither source has published data sufficient to determine a temperature for the observation date by 11:59 PM ET on the day following the observation date, this market will resolve to the lowest bracket.\n\nThe report the resolution source shows for a given observation time is the one that counts, whether or not it is marked as a correction (COR). Changes to observations within this market's timeframe will be considered until the first datapoint for the following date has been published, after which any alterations will not be considered. Where the first routine observation for the following date is published before that deadline, resolution is determined from a read taken after it. Where it is not, resolution is determined from a read taken at that deadline.\n\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution. If no corrected value is published within that period, Polymarket will issue a Clarification to determine whether the originally published value may be eligible for resolution, or whether other action is required to preserve the orderly functioning of the Market.\n\nThe resolution source for this market will be the routine observations for LaGuardia Airport (KLGA) published here:\nhttps://aviationweather.gov/api/data/metar?ids=KLGA&format=raw&date=2026-12-05T08:00:00Z&hours=30",
+            "status": "missing_ask",
+            "reason": "Both actual best asks are required; no price complements inferred",
+            "gross_shares_per_side": 100,
+            "whole_pairs_at_top": 0,
+            "yes_ask": {
+              "Price": 10,
+              "Size": 483540000
+            },
+            "yes_book": {
+              "AssetID": "1158453093850811667789447830174189969714461627991092377601536583451862368512",
+              "ConditionID": "0x028fa94568f206cde2990efc420434c8e9000b00000000000000000000000100",
+              "Bids": [],
+              "Asks": [
+                {
+                  "Price": 10,
+                  "Size": 483540000
+                },
+                {
+                  "Price": 80,
+                  "Size": 10000000
+                },
+                {
+                  "Price": 100,
+                  "Size": 391000000
+                },
+                {
+                  "Price": 150,
+                  "Size": 30000000
+                },
+                {
+                  "Price": 220,
+                  "Size": 5000000
+                },
+                {
+                  "Price": 230,
+                  "Size": 5020000
+                },
+                {
+                  "Price": 300,
+                  "Size": 15000000
+                },
+                {
+                  "Price": 760,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 770,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 870,
+                  "Size": 32000000
+                },
+                {
+                  "Price": 950,
+                  "Size": 45000000
+                },
+                {
+                  "Price": 960,
+                  "Size": 21000000
+                },
+                {
+                  "Price": 1090,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 1100,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 1940,
+                  "Size": 150000000
+                },
+                {
+                  "Price": 1950,
+                  "Size": 23000000
+                },
+                {
+                  "Price": 1960,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 2000,
+                  "Size": 45000000
+                },
+                {
+                  "Price": 2100,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 3380,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 4600,
+                  "Size": 400000000
+                },
+                {
+                  "Price": 4610,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 4990,
+                  "Size": 13970000
+                },
+                {
+                  "Price": 5000,
+                  "Size": 14000000
+                },
+                {
+                  "Price": 5400,
+                  "Size": 10860000
+                },
+                {
+                  "Price": 5490,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 5500,
+                  "Size": 31100000
+                },
+                {
+                  "Price": 5700,
+                  "Size": 16270000
+                },
+                {
+                  "Price": 6500,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 6700,
+                  "Size": 21210000
+                },
+                {
+                  "Price": 7000,
+                  "Size": 28330000
+                },
+                {
+                  "Price": 7400,
+                  "Size": 46150000
+                },
+                {
+                  "Price": 7500,
+                  "Size": 5000000
+                },
+                {
+                  "Price": 7700,
+                  "Size": 30430000
+                },
+                {
+                  "Price": 8190,
+                  "Size": 38670000
+                },
+                {
+                  "Price": 8200,
+                  "Size": 38880000
+                },
+                {
+                  "Price": 8400,
+                  "Size": 48750000
+                },
+                {
+                  "Price": 8500,
+                  "Size": 46660000
+                },
+                {
+                  "Price": 8600,
+                  "Size": 49990000
+                },
+                {
+                  "Price": 8900,
+                  "Size": 45450000
+                },
+                {
+                  "Price": 9000,
+                  "Size": 80000000
+                },
+                {
+                  "Price": 9090,
+                  "Size": 76920000
+                },
+                {
+                  "Price": 9100,
+                  "Size": 10000000
+                },
+                {
+                  "Price": 9300,
+                  "Size": 99990000
+                },
+                {
+                  "Price": 9380,
+                  "Size": 112900000
+                },
+                {
+                  "Price": 9500,
+                  "Size": 146000000
+                },
+                {
+                  "Price": 9570,
+                  "Size": 162790000
+                },
+                {
+                  "Price": 9600,
+                  "Size": 175000000
+                },
+                {
+                  "Price": 9670,
+                  "Size": 1000000000
+                },
+                {
+                  "Price": 9740,
+                  "Size": 2500000000
+                },
+                {
+                  "Price": 9800,
+                  "Size": 3300000000
+                },
+                {
+                  "Price": 9900,
+                  "Size": 750000000
+                },
+                {
+                  "Price": 9930,
+                  "Size": 1000000000
+                },
+                {
+                  "Price": 9940,
+                  "Size": 1166660000
+                },
+                {
+                  "Price": 9970,
+                  "Size": 2333330000
+                },
+                {
+                  "Price": 9980,
+                  "Size": 500000000
+                },
+                {
+                  "Price": 9990,
+                  "Size": 21030000000
+                }
+              ],
+              "Timestamp": "2026-12-04T01:29:02.049Z",
+              "ReceivedAt": "2026-12-04T01:29:30.683962Z",
+              "Hash": "bd84e2c513f7e27ae5105dbb274d74097887db89",
+              "TickSize": 10,
+              "MinOrderSize": 5000000,
+              "NegativeRisk": true
+            },
+            "no_book": {
+              "AssetID": "1158453093850811667789447830174189969714461627991092377601536583451862368513",
+              "ConditionID": "0x028fa94568f206cde2990efc420434c8e9000b00000000000000000000000100",
+              "Bids": [
+                {
+                  "Price": 9990,
+                  "Size": 483540000
+                },
+                {
+                  "Price": 9920,
+                  "Size": 10000000
+                },
+                {
+                  "Price": 9900,
+                  "Size": 391000000
+                },
+                {
+                  "Price": 9850,
+                  "Size": 30000000
+                },
+                {
+                  "Price": 9780,
+                  "Size": 5000000
+                },
+                {
+                  "Price": 9770,
+                  "Size": 5020000
+                },
+                {
+                  "Price": 9700,
+                  "Size": 15000000
+                },
+                {
+                  "Price": 9240,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 9230,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 9130,
+                  "Size": 32000000
+                },
+                {
+                  "Price": 9050,
+                  "Size": 45000000
+                },
+                {
+                  "Price": 9040,
+                  "Size": 21000000
+                },
+                {
+                  "Price": 8910,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 8900,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 8060,
+                  "Size": 150000000
+                },
+                {
+                  "Price": 8050,
+                  "Size": 23000000
+                },
+                {
+                  "Price": 8040,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 8000,
+                  "Size": 45000000
+                },
+                {
+                  "Price": 7900,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 6620,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 5400,
+                  "Size": 400000000
+                },
+                {
+                  "Price": 5390,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 5010,
+                  "Size": 13970000
+                },
+                {
+                  "Price": 5000,
+                  "Size": 14000000
+                },
+                {
+                  "Price": 4600,
+                  "Size": 10860000
+                },
+                {
+                  "Price": 4510,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 4500,
+                  "Size": 31100000
+                },
+                {
+                  "Price": 4300,
+                  "Size": 16270000
+                },
+                {
+                  "Price": 3500,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 3300,
+                  "Size": 21210000
+                },
+                {
+                  "Price": 3000,
+                  "Size": 28330000
+                },
+                {
+                  "Price": 2600,
+                  "Size": 46150000
+                },
+                {
+                  "Price": 2500,
+                  "Size": 5000000
+                },
+                {
+                  "Price": 2300,
+                  "Size": 30430000
+                },
+                {
+                  "Price": 1810,
+                  "Size": 38670000
+                },
+                {
+                  "Price": 1800,
+                  "Size": 38880000
+                },
+                {
+                  "Price": 1600,
+                  "Size": 48750000
+                },
+                {
+                  "Price": 1500,
+                  "Size": 46660000
+                },
+                {
+                  "Price": 1400,
+                  "Size": 49990000
+                },
+                {
+                  "Price": 1100,
+                  "Size": 45450000
+                },
+                {
+                  "Price": 1000,
+                  "Size": 80000000
+                },
+                {
+                  "Price": 910,
+                  "Size": 76920000
+                },
+                {
+                  "Price": 900,
+                  "Size": 10000000
+                },
+                {
+                  "Price": 700,
+                  "Size": 99990000
+                },
+                {
+                  "Price": 620,
+                  "Size": 112900000
+                },
+                {
+                  "Price": 500,
+                  "Size": 146000000
+                },
+                {
+                  "Price": 430,
+                  "Size": 162790000
+                },
+                {
+                  "Price": 400,
+                  "Size": 175000000
+                },
+                {
+                  "Price": 330,
+                  "Size": 1000000000
+                },
+                {
+                  "Price": 260,
+                  "Size": 2500000000
+                },
+                {
+                  "Price": 200,
+                  "Size": 3300000000
+                },
+                {
+                  "Price": 100,
+                  "Size": 750000000
+                },
+                {
+                  "Price": 70,
+                  "Size": 1000000000
+                },
+                {
+                  "Price": 60,
+                  "Size": 1166660000
+                },
+                {
+                  "Price": 30,
+                  "Size": 2333330000
+                },
+                {
+                  "Price": 20,
+                  "Size": 500000000
+                },
+                {
+                  "Price": 10,
+                  "Size": 21030000000
+                }
+              ],
+              "Asks": [],
+              "Timestamp": "2026-12-04T01:29:02.049Z",
+              "ReceivedAt": "2026-12-04T01:29:30.682193Z",
+              "Hash": "d46ba6b4e76c0078f6e28eab797ab1d49dc1ca00",
+              "TickSize": 10,
+              "MinOrderSize": 5000000,
+              "NegativeRisk": true
+            },
+            "evaluated_at": "2026-12-04T01:29:30.684485Z",
+            "fees_enabled": true,
+            "fee_rate": 0.01,
+            "fee_exponent": 1,
+            "exception_wording_flags": [],
+            "verified_arbitrage": false
+          }
+        ],
+        "status_counts": {
+          "missing_ask": 1
+        },
+        "invalid_records_skipped": 0,
+        "incomplete": false
+      }
+    },
+    {
+      "selected_market": {
+        "id": "7527649",
+        "question": "Will the highest temperature in New York City be between 50-51\u00b0F on December 4?",
+        "event_id": "1493914",
+        "event_title": "Highest temperature in NYC on December 4?",
+        "protocol_version_at_selection": "v2"
+      },
+      "exit_code": 0,
+      "error": null,
+      "report": {
+        "pricing_model": "documented_collateral_fee_model_v2",
+        "automatic_sizing": true,
+        "maximum_auto_quantity": 10000,
+        "refresh_enabled": true,
+        "refresh_limit": 1,
+        "refresh_attempts": 0,
+        "refreshed_markets_priced": 0,
+        "pages_fetched": 0,
+        "raw_records_seen": 1,
+        "duplicate_markets_omitted": 0,
+        "gamma_requests": 1,
+        "order_book_requests": 2,
+        "request_limit": 5,
+        "market_limit": 100,
+        "maximum_pages": 1,
+        "catalog_stop_reason": "single_market",
+        "request_budget_exhausted": false,
+        "summary": {
+          "priced": 0,
+          "skipped": 1,
+          "unavailable": 0,
+          "positive_candidates_need_review": 0
+        },
+        "display_top": 10,
+        "mode": "read_only_same_condition_complete_set_cost_scan",
+        "completed_at": "2026-12-04T01:29:30.931448Z",
+        "page_limit": 5,
+        "page_offset": 0,
+        "note": "Conditional cost research only, not executable or verified arbitrage. One YES and one NO of the same condition form a nominal 1-collateral benchmark only if net balances and the applicable merge/redemption path support it. No orders, credentials, balances or position operations.",
+        "warnings": [
+          "Refreshes are bounded and preserve the exchange-age gate; refreshing local receipt does not establish freshness. Auto sizing chooses gross size, not verified net inventory. Ranked differences use documented collateral fees and are normalized per gross pair when sizes vary. Legacy token-fee values are stress comparisons only.",
+          "Gross quantity and available size refer to top-of-book shares; deeper liquidity is not consumed. Both CLOB size and Gamma minimum notional checks are enforced conservatively.",
+          "Fees use explicit Gamma metadata, exponent 1 only, rounded upward per leg. Cash-fee and token-deduction treatments are estimates; actual fill-level rounding and net inventory must be verified.",
+          "Rule flags only flag wording; absence is not proof that exceptions or clarifications do not exist. Complete-set merge eligibility and post-resolution payout rules are unverified.",
+          "Quotes can move and either leg may fail to fill. Collateral parity, conversion, funding, transaction and redemption costs are excluded. No guaranteed profit."
+        ],
+        "results": [
+          {
+            "pricing_basis": "documented_collateral_fee_model_v2",
+            "automatic_sizing": {
+              "status": "no_feasible_size",
+              "minimum_whole_shares_per_side": 500,
+              "whole_pairs_at_top": 139,
+              "configured_share_cap": 10000,
+              "selected_gross_shares_per_side": 0,
+              "reason": "Need 500 whole shares per side; top capacity 139; configured cap 10000"
+            },
+            "refresh_attempts": 0,
+            "negative_risk": true,
+            "gamma_minimum_notional": 5,
+            "fee_taker_only": true,
+            "market_id": "7527649",
+            "question": "Will the highest temperature in New York City be between 50-51\u00b0F on December 4?",
+            "condition_id": "0x028fa94568f206cde2990efc420434c8e9000b00000000000000000000000200",
+            "protocol_version": "v2",
+            "rules": "This market will resolve to the temperature range that contains the highest temperature reported at LaGuardia Airport (KLGA) on 4 Dec '26.\n\nThe qualifying value is the highest temperature reported in the hourly temperature remark of any routine (METAR) observation for LaGuardia Airport (KLGA) on that date, in tenths of a degree Celsius as reported. A report whose line begins with SPECI is a special observation and does not count. Every other report is routine, including one issued off the nominal hour and one that carries no METAR or SPECI label.\n\nFor How to Read the METAR Report, see: https://polymarket-upload.s3.us-east-2.amazonaws.com/market_products/Weather/How+to+Read+the+METAR+Report.pdf\n\nThe hourly temperature remark is the group beginning with the letter T followed by exactly eight digits. After the T, one digit for sign (0 positive, 1 negative) and three for tenths of a degree Celsius give the temperature; the following four are the dew point and are not used. T01390133 is 13.9\u00b0C; T10171022 is \u22121.7\u00b0C.\n\nIf a routine observation does not carry the hourly temperature remark, the temperature group in the body of that observation governs for that observation, in whole degrees Celsius as reported. It appears as temperature and dew point separated by a slash, with M marking a negative value: 18/12 is 18\u00b0C; M11/M17 is \u221211\u00b0C. An observation that reports no temperature in either place is disregarded.\n\nEach market in this event states its range in whole degrees Fahrenheit. The qualifying value is converted using \u00b0F = \u00b0C \u00d7 9/5 + 32 and rounded to the nearest whole degree, with a value ending in exactly half rounded up to the next higher whole degree, and that whole Fahrenheit value determines which range contains it. For example, 18.3\u00b0C is 64.94\u00b0F and counts as 65\u00b0F; 17.8\u00b0C is 64.04\u00b0F and counts as 64\u00b0F; 19\u00b0C is 66.2\u00b0F and counts as 66\u00b0F; \u221222.5\u00b0C is exactly \u22128.5\u00b0F and counts as \u22128\u00b0F.\n\nAn observation counts if its time stamp, converted to the station's local time (including any daylight-saving shift in effect), falls on the observation date.\n\nThis market will resolve at the issuance of the first METAR observation for the station on the day following the observation date or by 11:59 PM ET on the day following the observation date, whichever comes first. Resolution is determined from the observations the resolution source shows for the observation date.\n\nIn the event that the Aviation Weather Center has published no routine observation reporting a temperature for the observation date by 11:59 PM ET on the day following the observation date, the Weather Underground Daily Observations table will be used as the resolution source. In the event that neither source has published data sufficient to determine a temperature for the observation date by 11:59 PM ET on the day following the observation date, this market will resolve to the lowest bracket.\n\nThe report the resolution source shows for a given observation time is the one that counts, whether or not it is marked as a correction (COR). Changes to observations within this market's timeframe will be considered until the first datapoint for the following date has been published, after which any alterations will not be considered. Where the first routine observation for the following date is published before that deadline, resolution is determined from a read taken after it. Where it is not, resolution is determined from a read taken at that deadline.\n\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution. If no corrected value is published within that period, Polymarket will issue a Clarification to determine whether the originally published value may be eligible for resolution, or whether other action is required to preserve the orderly functioning of the Market.\n\nThe resolution source for this market will be the routine observations for LaGuardia Airport (KLGA) published here:\nhttps://aviationweather.gov/api/data/metar?ids=KLGA&format=raw&date=2026-12-05T08:00:00Z&hours=30",
+            "status": "insufficient_top_liquidity",
+            "reason": "Requested gross size exceeds top-of-book capacity; deeper levels are not consumed",
+            "gross_shares_per_side": 10000,
+            "whole_pairs_at_top": 139,
+            "yes_ask": {
+              "Price": 100,
+              "Size": 139890000
+            },
+            "no_ask": {
+              "Price": 9980,
+              "Size": 5474240000
+            },
+            "yes_book": {
+              "AssetID": "1158453093850811667789447830174189969714461627991092377601536583451862368768",
+              "ConditionID": "0x028fa94568f206cde2990efc420434c8e9000b00000000000000000000000200",
+              "Bids": [
+                {
+                  "Price": 20,
+                  "Size": 5474240000
+                },
+                {
+                  "Price": 10,
+                  "Size": 30010030000
+                }
+              ],
+              "Asks": [
+                {
+                  "Price": 100,
+                  "Size": 139890000
+                },
+                {
+                  "Price": 190,
+                  "Size": 70500000
+                },
+                {
+                  "Price": 200,
+                  "Size": 420000000
+                },
+                {
+                  "Price": 250,
+                  "Size": 5000000
+                },
+                {
+                  "Price": 260,
+                  "Size": 5000000
+                },
+                {
+                  "Price": 780,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 790,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 890,
+                  "Size": 32000000
+                },
+                {
+                  "Price": 960,
+                  "Size": 12800000
+                },
+                {
+                  "Price": 970,
+                  "Size": 45000000
+                },
+                {
+                  "Price": 980,
+                  "Size": 21000000
+                },
+                {
+                  "Price": 990,
+                  "Size": 30000000
+                },
+                {
+                  "Price": 1000,
+                  "Size": 10000000
+                },
+                {
+                  "Price": 1190,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 1200,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 1910,
+                  "Size": 70000000
+                },
+                {
+                  "Price": 1920,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 1940,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 2000,
+                  "Size": 35000000
+                },
+                {
+                  "Price": 2100,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 3490,
+                  "Size": 30000000
+                },
+                {
+                  "Price": 4620,
+                  "Size": 257000000
+                },
+                {
+                  "Price": 4630,
+                  "Size": 400000000
+                },
+                {
+                  "Price": 4640,
+                  "Size": 30000000
+                },
+                {
+                  "Price": 4660,
+                  "Size": 13100000
+                },
+                {
+                  "Price": 5000,
+                  "Size": 14000000
+                },
+                {
+                  "Price": 5400,
+                  "Size": 10860000
+                },
+                {
+                  "Price": 5490,
+                  "Size": 30000000
+                },
+                {
+                  "Price": 5500,
+                  "Size": 31100000
+                },
+                {
+                  "Price": 5700,
+                  "Size": 16270000
+                },
+                {
+                  "Price": 6500,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 6700,
+                  "Size": 21210000
+                },
+                {
+                  "Price": 7000,
+                  "Size": 28330000
+                },
+                {
+                  "Price": 7400,
+                  "Size": 46150000
+                },
+                {
+                  "Price": 7500,
+                  "Size": 5000000
+                },
+                {
+                  "Price": 7700,
+                  "Size": 30430000
+                },
+                {
+                  "Price": 8190,
+                  "Size": 38670000
+                },
+                {
+                  "Price": 8200,
+                  "Size": 38880000
+                },
+                {
+                  "Price": 8400,
+                  "Size": 48750000
+                },
+                {
+                  "Price": 8500,
+                  "Size": 46660000
+                },
+                {
+                  "Price": 8600,
+                  "Size": 49990000
+                },
+                {
+                  "Price": 8900,
+                  "Size": 45450000
+                },
+                {
+                  "Price": 9000,
+                  "Size": 70000000
+                },
+                {
+                  "Price": 9090,
+                  "Size": 76920000
+                },
+                {
+                  "Price": 9100,
+                  "Size": 10000000
+                },
+                {
+                  "Price": 9300,
+                  "Size": 99990000
+                },
+                {
+                  "Price": 9380,
+                  "Size": 112900000
+                },
+                {
+                  "Price": 9400,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 9500,
+                  "Size": 146000000
+                },
+                {
+                  "Price": 9570,
+                  "Size": 162790000
+                },
+                {
+                  "Price": 9600,
+                  "Size": 175000000
+                },
+                {
+                  "Price": 9670,
+                  "Size": 1000000000
+                },
+                {
+                  "Price": 9740,
+                  "Size": 2500000000
+                },
+                {
+                  "Price": 9800,
+                  "Size": 3300000000
+                },
+                {
+                  "Price": 9900,
+                  "Size": 750000000
+                },
+                {
+                  "Price": 9930,
+                  "Size": 1000000000
+                },
+                {
+                  "Price": 9940,
+                  "Size": 1166660000
+                },
+                {
+                  "Price": 9970,
+                  "Size": 2333330000
+                },
+                {
+                  "Price": 9980,
+                  "Size": 500000000
+                },
+                {
+                  "Price": 9990,
+                  "Size": 21030000000
+                }
+              ],
+              "Timestamp": "2026-12-04T01:29:22.736Z",
+              "ReceivedAt": "2026-12-04T01:29:30.930231Z",
+              "Hash": "6945e715dae7ef53a0868121e3e18c03931b3468",
+              "TickSize": 10,
+              "MinOrderSize": 5000000,
+              "NegativeRisk": true
+            },
+            "no_book": {
+              "AssetID": "1158453093850811667789447830174189969714461627991092377601536583451862368769",
+              "ConditionID": "0x028fa94568f206cde2990efc420434c8e9000b00000000000000000000000200",
+              "Bids": [
+                {
+                  "Price": 9900,
+                  "Size": 139890000
+                },
+                {
+                  "Price": 9810,
+                  "Size": 70500000
+                },
+                {
+                  "Price": 9800,
+                  "Size": 420000000
+                },
+                {
+                  "Price": 9750,
+                  "Size": 5000000
+                },
+                {
+                  "Price": 9740,
+                  "Size": 5000000
+                },
+                {
+                  "Price": 9220,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 9210,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 9110,
+                  "Size": 32000000
+                },
+                {
+                  "Price": 9040,
+                  "Size": 12800000
+                },
+                {
+                  "Price": 9030,
+                  "Size": 45000000
+                },
+                {
+                  "Price": 9020,
+                  "Size": 21000000
+                },
+                {
+                  "Price": 9010,
+                  "Size": 30000000
+                },
+                {
+                  "Price": 9000,
+                  "Size": 10000000
+                },
+                {
+                  "Price": 8810,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 8800,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 8090,
+                  "Size": 70000000
+                },
+                {
+                  "Price": 8080,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 8060,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 8000,
+                  "Size": 35000000
+                },
+                {
+                  "Price": 7900,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 6510,
+                  "Size": 30000000
+                },
+                {
+                  "Price": 5380,
+                  "Size": 257000000
+                },
+                {
+                  "Price": 5370,
+                  "Size": 400000000
+                },
+                {
+                  "Price": 5360,
+                  "Size": 30000000
+                },
+                {
+                  "Price": 5340,
+                  "Size": 13100000
+                },
+                {
+                  "Price": 5000,
+                  "Size": 14000000
+                },
+                {
+                  "Price": 4600,
+                  "Size": 10860000
+                },
+                {
+                  "Price": 4510,
+                  "Size": 30000000
+                },
+                {
+                  "Price": 4500,
+                  "Size": 31100000
+                },
+                {
+                  "Price": 4300,
+                  "Size": 16270000
+                },
+                {
+                  "Price": 3500,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 3300,
+                  "Size": 21210000
+                },
+                {
+                  "Price": 3000,
+                  "Size": 28330000
+                },
+                {
+                  "Price": 2600,
+                  "Size": 46150000
+                },
+                {
+                  "Price": 2500,
+                  "Size": 5000000
+                },
+                {
+                  "Price": 2300,
+                  "Size": 30430000
+                },
+                {
+                  "Price": 1810,
+                  "Size": 38670000
+                },
+                {
+                  "Price": 1800,
+                  "Size": 38880000
+                },
+                {
+                  "Price": 1600,
+                  "Size": 48750000
+                },
+                {
+                  "Price": 1500,
+                  "Size": 46660000
+                },
+                {
+                  "Price": 1400,
+                  "Size": 49990000
+                },
+                {
+                  "Price": 1100,
+                  "Size": 45450000
+                },
+                {
+                  "Price": 1000,
+                  "Size": 70000000
+                },
+                {
+                  "Price": 910,
+                  "Size": 76920000
+                },
+                {
+                  "Price": 900,
+                  "Size": 10000000
+                },
+                {
+                  "Price": 700,
+                  "Size": 99990000
+                },
+                {
+                  "Price": 620,
+                  "Size": 112900000
+                },
+                {
+                  "Price": 600,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 500,
+                  "Size": 146000000
+                },
+                {
+                  "Price": 430,
+                  "Size": 162790000
+                },
+                {
+                  "Price": 400,
+                  "Size": 175000000
+                },
+                {
+                  "Price": 330,
+                  "Size": 1000000000
+                },
+                {
+                  "Price": 260,
+                  "Size": 2500000000
+                },
+                {
+                  "Price": 200,
+                  "Size": 3300000000
+                },
+                {
+                  "Price": 100,
+                  "Size": 750000000
+                },
+                {
+                  "Price": 70,
+                  "Size": 1000000000
+                },
+                {
+                  "Price": 60,
+                  "Size": 1166660000
+                },
+                {
+                  "Price": 30,
+                  "Size": 2333330000
+                },
+                {
+                  "Price": 20,
+                  "Size": 500000000
+                },
+                {
+                  "Price": 10,
+                  "Size": 21030000000
+                }
+              ],
+              "Asks": [
+                {
+                  "Price": 9980,
+                  "Size": 5474240000
+                },
+                {
+                  "Price": 9990,
+                  "Size": 30010030000
+                }
+              ],
+              "Timestamp": "2026-12-04T01:29:22.736Z",
+              "ReceivedAt": "2026-12-04T01:29:30.921076Z",
+              "Hash": "c395f780c0bc8719b34b510d5e7428b3f4ca4bb6",
+              "TickSize": 10,
+              "MinOrderSize": 5000000,
+              "NegativeRisk": true
+            },
+            "evaluated_at": "2026-12-04T01:29:30.931448Z",
+            "fees_enabled": true,
+            "fee_rate": 0.01,
+            "fee_exponent": 1,
+            "exception_wording_flags": [],
+            "verified_arbitrage": false
+          }
+        ],
+        "status_counts": {
+          "insufficient_top_liquidity": 1
+        },
+        "invalid_records_skipped": 0,
+        "incomplete": false
+      }
+    }
+  ],
+  "note": "Each ID scan is capped at five public fetches, one stale refresh and 10000 gross shares in automatic sizing; no orders or empirical fills."
+}

@@ -46,6 +46,7 @@ type summary struct {
 	Positive    int `json:"positive_candidates_need_review"`
 }
 type report struct {
+	PricingModel           string               `json:"pricing_model"`
 	AutomaticSizing        bool                 `json:"automatic_sizing"`
 	MaximumAutoQuantity    int64                `json:"maximum_auto_quantity"`
 	RefreshEnabled         bool                 `json:"refresh_enabled"`
@@ -149,7 +150,7 @@ func run(ctx context.Context, args []string, out, errOut io.Writer) error {
 	return execute(ctx, polymarket.NewClient(), polymarket.NewBookClient(), o, out)
 }
 func execute(ctx context.Context, gamma gammaReader, books bookReader, o options, out io.Writer) error {
-	r := report{AutomaticSizing: o.autoSize, MaximumAutoQuantity: o.maxAutoQuantity, RefreshEnabled: o.refreshStale, RefreshLimit: o.maxRefreshes, ResumedFrom: o.resumePath, PageLimit: o.pages, MarketLimit: o.maxMarkets, RequestLimit: o.maxRequests, DisplayTop: o.top, SavedReport: o.reportPath, Mode: "read_only_same_condition_complete_set_cost_scan", Limit: o.limit, Offset: o.offset, Warnings: []string{}, Results: []completeset.Result{}, Counts: map[string]int{}, Note: "Conditional cost research only, not executable or verified arbitrage. One YES and one NO of the same condition form a nominal 1-collateral benchmark only if net balances and the applicable merge/redemption path support it. No orders, credentials, balances or position operations."}
+	r := report{PricingModel: "documented_collateral_fee_model_v2", AutomaticSizing: o.autoSize, MaximumAutoQuantity: o.maxAutoQuantity, RefreshEnabled: o.refreshStale, RefreshLimit: o.maxRefreshes, ResumedFrom: o.resumePath, PageLimit: o.pages, MarketLimit: o.maxMarkets, RequestLimit: o.maxRequests, DisplayTop: o.top, SavedReport: o.reportPath, Mode: "read_only_same_condition_complete_set_cost_scan", Limit: o.limit, Offset: o.offset, Warnings: []string{}, Results: []completeset.Result{}, Counts: map[string]int{}, Note: "Conditional cost research only, not executable or verified arbitrage. One YES and one NO of the same condition form a nominal 1-collateral benchmark only if net balances and the applicable merge/redemption path support it. No orders, credentials, balances or position operations."}
 
 	var markets []models.Market
 	failed := false
@@ -317,7 +318,7 @@ func execute(ctx context.Context, gamma gammaReader, books bookReader, o options
 			value.Status, value.Reason = s.status, s.reason
 		}
 		value.RefreshAttempts, value.StatusBeforeRefresh = s.refreshes, s.beforeRefresh
-		if s.refreshes > 0 && value.ConservativeDifference != "" {
+		if s.refreshes > 0 && value.EstimatedDifference != "" {
 			r.RefreshedPriced++
 		}
 		r.Counts[value.Status]++
@@ -326,7 +327,7 @@ func execute(ctx context.Context, gamma gammaReader, books bookReader, o options
 
 	rankAndSummarize(&r)
 	r.Incomplete = failed || r.InvalidRecords > 0 || r.RequestBudgetExhausted
-	r.Warnings = append(r.Warnings, "Refreshes are bounded and preserve the exchange-age gate; refreshing local receipt does not establish freshness. Auto sizing chooses gross size, not verified net inventory. Ranked differences are normalized per gross pair when sizes vary.", "Gross quantity and available size refer to top-of-book shares; deeper liquidity is not consumed. Both CLOB size and Gamma minimum notional checks are enforced conservatively.", "Fees use explicit Gamma metadata, exponent 1 only, rounded upward per leg. Cash-fee and token-deduction treatments are estimates; actual fill-level rounding and net inventory must be verified.", "Rule flags only flag wording; absence is not proof that exceptions or clarifications do not exist. Complete-set merge eligibility and post-resolution payout rules are unverified.", "Quotes can move and either leg may fail to fill. Collateral parity, conversion, funding, transaction and redemption costs are excluded. No guaranteed profit.")
+	r.Warnings = append(r.Warnings, "Refreshes are bounded and preserve the exchange-age gate; refreshing local receipt does not establish freshness. Auto sizing chooses gross size, not verified net inventory. Ranked differences use documented collateral fees and are normalized per gross pair when sizes vary. Legacy token-fee values are stress comparisons only.", "Gross quantity and available size refer to top-of-book shares; deeper liquidity is not consumed. Both CLOB size and Gamma minimum notional checks are enforced conservatively.", "Fees use explicit Gamma metadata, exponent 1 only, rounded upward per leg. Cash-fee and token-deduction treatments are estimates; actual fill-level rounding and net inventory must be verified.", "Rule flags only flag wording; absence is not proof that exceptions or clarifications do not exist. Complete-set merge eligibility and post-resolution payout rules are unverified.", "Quotes can move and either leg may fail to fill. Collateral parity, conversion, funding, transaction and redemption costs are excluded. No guaranteed profit.")
 	if o.reportPath != "" {
 		if e := saveReport(o.reportPath, r); e != nil {
 			return fmt.Errorf("save report: %w", e)
@@ -386,7 +387,7 @@ func render(out io.Writer, r report) error {
 			fmt.Fprintln(&b, "  Gross premium (collateral units):", v.Premium)
 		}
 		if v.TotalEstimate != "" {
-			fmt.Fprintf(&b, "  Cash-fee estimate: %s | total estimate: %s\n  Conditional benchmark: %s | cash-fee difference: %s\n  Token-fee inventory estimate: %s balanced shares | difference: %s\n  Lower estimated difference: %s (NOT guaranteed profit)\n", v.FeeEstimate, v.TotalEstimate, v.ConditionalBenchmark, v.CashFeeDifference, v.NetBalancedShares, v.ShareFeeDifference, v.ConservativeDifference)
+			fmt.Fprintf(&b, "  Cash-fee estimate: %s | total estimate: %s\n  Conditional benchmark: %s | cash-fee difference: %s\n  Legacy token-fee stress inventory: %s balanced shares | difference: %s\n  Primary documented-fee difference: %s (NOT guaranteed profit)\n", v.FeeEstimate, v.TotalEstimate, v.ConditionalBenchmark, v.CashFeeDifference, v.NetBalancedShares, v.ShareFeeDifference, v.EstimatedDifference)
 		}
 		if v.DifferencePerGrossPair != "" {
 			fmt.Fprintln(&b, "  Estimated difference per gross pair:", v.DifferencePerGrossPair)

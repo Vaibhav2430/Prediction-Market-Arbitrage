@@ -13,8 +13,8 @@ func rankAndSummarize(r *report) {
 	// Decimal arithmetic avoids sorting negative estimates lexically or losing
 	// small differences to floating-point conversion.
 	sort.SliceStable(r.Results, func(i, j int) bool {
-		a, aok := new(big.Rat).SetString(r.Results[i].ConservativeDifference)
-		b, bok := new(big.Rat).SetString(r.Results[j].ConservativeDifference)
+		a, aok := new(big.Rat).SetString(r.Results[i].EstimatedDifference)
+		b, bok := new(big.Rat).SetString(r.Results[j].EstimatedDifference)
 		if aok != bok {
 			return aok
 		}
@@ -33,13 +33,13 @@ func rankAndSummarize(r *report) {
 	})
 	for i := range r.Results {
 		v := &r.Results[i]
-		if n, ok := new(big.Rat).SetString(v.ConservativeDifference); ok && v.Quantity > 0 {
+		if n, ok := new(big.Rat).SetString(v.EstimatedDifference); ok && v.Quantity > 0 {
 			v.DifferencePerGrossPair = n.Quo(n, big.NewRat(v.Quantity, 1)).FloatString(12)
 		}
 	}
 	r.Summary = summary{}
 	for _, v := range r.Results {
-		if v.ConservativeDifference != "" {
+		if v.EstimatedDifference != "" {
 			r.Summary.Priced++
 			if v.Status == "positive_candidate_needs_review" {
 				r.Summary.Positive++

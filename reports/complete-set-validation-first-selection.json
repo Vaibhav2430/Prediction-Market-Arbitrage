@@ -1,0 +1,123 @@
+{
+  "selected_at": "2026-12-04T01:26:41.166874+00:00",
+  "scope": "Convenience samples by topic, at most two search events and three active literal YES/NO markets per category label; not a verified taxonomy or representative sample. Each selected ID is revalidated by the scanner.",
+  "samples": [
+    {
+      "category_label": "crypto",
+      "query": "Bitcoin",
+      "endpoint": "https://gamma-api.polymarket.com/public-search",
+      "parameters": {
+        "q": "Bitcoin",
+        "events_status": "active",
+        "limit_per_type": "2",
+        "page": "1",
+        "search_tags": "false",
+        "search_profiles": "false",
+        "keep_closed_markets": "0"
+      },
+      "returned_event_count": 2,
+      "has_more": true,
+      "selected": [
+        {
+          "id": "2467206",
+          "question": "Will Bitcoin reach $95,000 by December 31, 2026?",
+          "event_id": "89502",
+          "event_title": "What price will Bitcoin hit in 2026?",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "701486",
+          "question": "Will Bitcoin reach $200,000 by December 31, 2026?",
+          "event_id": "89502",
+          "event_title": "What price will Bitcoin hit in 2026?",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "701487",
+          "question": "Will Bitcoin reach $190,000 by December 31, 2026?",
+          "event_id": "89502",
+          "event_title": "What price will Bitcoin hit in 2026?",
+          "protocol_version_at_selection": "v1"
+        }
+      ]
+    },
+    {
+      "category_label": "economics",
+      "query": "US GDP growth",
+      "endpoint": "https://gamma-api.polymarket.com/public-search",
+      "parameters": {
+        "q": "US GDP growth",
+        "events_status": "active",
+        "limit_per_type": "2",
+        "page": "1",
+        "search_tags": "false",
+        "search_profiles": "false",
+        "keep_closed_markets": "0"
+      },
+      "returned_event_count": 2,
+      "has_more": false,
+      "selected": [
+        {
+          "id": "6390705",
+          "question": "Will US GDP growth in Q4 2026 be less than 1.5%?",
+          "event_id": "1278505",
+          "event_title": "US GDP growth in Q4 2026?",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "6390706",
+          "question": "Will US GDP growth in Q4 2026 be between 1.5% and 2.0%?",
+          "event_id": "1278505",
+          "event_title": "US GDP growth in Q4 2026?",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "6390707",
+          "question": "Will US GDP growth in Q4 2026 be between 2.0% and 2.5%?",
+          "event_id": "1278505",
+          "event_title": "US GDP growth in Q4 2026?",
+          "protocol_version_at_selection": "v1"
+        }
+      ]
+    },
+    {
+      "category_label": "weather",
+      "query": "highest temperature NYC",
+      "endpoint": "https://gamma-api.polymarket.com/public-search",
+      "parameters": {
+        "q": "highest temperature NYC",
+        "events_status": "active",
+        "limit_per_type": "2",
+        "page": "1",
+        "search_tags": "false",
+        "search_profiles": "false",
+        "keep_closed_markets": "0"
+      },
+      "returned_event_count": 2,
+      "has_more": true,
+      "selected": [
+        {
+          "id": "7527647",
+          "question": "Will the highest temperature in New York City be 47\u00b0F or below on December 4?",
+          "event_id": "1493914",
+          "event_title": "Highest temperature in NYC on December 4?",
+          "protocol_version_at_selection": "v2"
+        },
+        {
+          "id": "7527648",
+          "question": "Will the highest temperature in New York City be between 48-49\u00b0F on December 4?",
+          "event_id": "1493914",
+          "event_title": "Highest temperature in NYC on December 4?",
+          "protocol_version_at_selection": "v2"
+        },
+        {
+          "id": "7527649",
+          "question": "Will the highest temperature in New York City be between 50-51\u00b0F on December 4?",
+          "event_id": "1493914",
+          "event_title": "Highest temperature in NYC on December 4?",
+          "protocol_version_at_selection": "v2"
+        }
+      ]
+    }
+  ]
+}

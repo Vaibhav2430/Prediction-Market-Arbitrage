@@ -964,14 +964,14 @@ the net comparison. The supported estimate follows the current
 upward to five decimal places per leg. Actual fees may be split and rounded per
 fill, so this is an estimate rather than an execution-cost guarantee.
 
-The command shows the cash-fee cost estimate and separately haircuts inventory
-for a possible token-deducted buy fee. The latter benchmarks only the smaller
-estimated remaining YES/NO balance and rounds deductions up to six decimals.
-It reports the lower of these two conditional differences. This avoids assuming
-that two gross purchases necessarily leave equal net token balances. Neither
-fee treatment is asserted as verified fill accounting; unmatched residual tokens
-receive no value in the token-fee benchmark. Costs and benchmarks are denominated
-in nominal collateral units, not guaranteed redeemable USD.
+The primary cost estimate now uses collateral fees, supported by the current
+official exchange implementations and SDK budget calculation. Candidate status
+and ranking use `documented_fee_benchmark_minus_cost`, normalized per gross pair.
+The older token-deduction scenario remains only as an explicitly labeled stress
+comparison. Its `lower_of_fee_treatment_differences` JSON field is historical
+comparison data and does not drive pricing. Actual fill accounting, net balances
+and merge eligibility remain unverified. Costs and benchmarks are nominal
+collateral units, not guaranteed redeemable USD.
 
 Polymarket documents balanced-set merges in its
 [position management guide](https://docs.polymarket.com/trading/positions/manage.md).
@@ -980,7 +980,7 @@ each market's exceptional settlement pays $1 or that a merge can be executed.
 Cancellation, split, fair-price, void and similar wording is flagged for review;
 an absent flag does not verify the rules or the completeness of clarifications.
 No registry approval or guaranteed-arbitrage conclusion is produced, even when
-the lower estimated difference is positive (`positive_candidate_needs_review`).
+the documented-fee estimated difference is positive (`positive_candidate_needs_review`).
 
 Both API timestamps and local receipts are checked at one final evaluation time
 after all book requests complete. Defaults are `-max-age 60s` and `-max-skew 3s`;
@@ -1018,7 +1018,7 @@ not a full-catalog or stable-snapshot claim. The next-offset hint describes
 catalog progress only: failed or budget-skipped books need a retry by market ID.
 
 The report summarizes priced, skipped, unavailable and positive-candidate counts.
-Priced rows sort by the lower estimated fee-treatment difference per gross pair, descending,
+Priced rows sort by the documented collateral-fee difference per gross pair, descending,
 using exact decimal arithmetic. Unpriced rows follow. `-top` limits detailed text
 output only; JSON and the saved report retain every evaluated market, including
 negative results and the reasons a comparison was withheld. A positive estimated
@@ -1065,7 +1065,7 @@ When no feasible size exists, the comparison stays withheld. In auto mode,
 `-quantity` is not the selected size; the result's `automatic_sizing` records the
 required minimum, top capacity, cap, selected size and reasoning.
 
-Because selected sizes can differ, ranking compares the lower estimated fee
+Because selected sizes can differ, ranking compares the documented collateral-fee
 margin divided by gross quantity using exact rational arithmetic. JSON and text
 also show a per-gross-pair estimate (displayed to twelve decimal places). Neither
 this normalization nor a positive estimate verifies profit or merge eligibility.
@@ -1094,3 +1094,59 @@ continuation sampled offsets 100–199, pricing 47, skipping 21 and withholding
 a positive candidate. These were separate live observations, so changing prices,
 liquidity, timestamps and catalog ordering prevent a controlled causal comparison.
 Both full reports are retained alongside the compact summary.
+
+
+### Official-source cost-model validation
+
+`reports/complete-set-cost-model-review.json` records current official document
+hashes and pinned official exchange/SDK source references. This is source
+validation, without empirical fills or deployed-bytecode verification.
+
+Current CTF Exchange V2 and Polymarket V2 Exchange source charge taker BUY fees
+in collateral alongside notional. The official SDK likewise includes fees in
+the buy spending budget. The scanner therefore uses the documented collateral-fee
+estimate as its primary model (`documented_collateral_fee_model_v2`, a model
+revision that applies to both supported position systems). A token-fee inventory
+haircut no longer determines ranking or candidate status. Fee estimates still
+round aggregate legs upward; actual per-fill rounding remains unverified.
+
+The official order workflow explicitly describes CLOB `min_order_size` as shares;
+Market Details describes Gamma `orderMinSize` as a USDC notional minimum. They
+are distinct fields and the sources do not justify removing either gate. Both
+remain enforced. A successful read-only comparison is not evidence that an order
+would be accepted. Full balanced-set merges are documented, but wallet balances,
+approvals, contract/module availability and transaction costs remain unchecked.
+
+The review also found a real V2 metadata issue: a condition can be a 31-byte ID
+or a 32-byte form carrying the final binary outcome byte. SDK normalization is
+now mirrored for Binary/NegRisk modules, and both position IDs must match that
+condition's outcomes 0 and 1. This fixes rejection of supported padded weather
+conditions without accepting arbitrary IDs or weakening same-condition checks.
+
+The reproducible small-sample selections are in
+`data/complete-set-validation-samples.json`; the first selection is retained in
+`reports/complete-set-validation-first-selection.json`. Both are bounded topic
+convenience samples, not a representative category taxonomy. At most two events
+were searched per topic and three literal YES/NO markets selected per category.
+After a thin initial batch, one additional batch excluded those IDs and preferred
+indicative probabilities near 0.5 solely for sampling. Those indicative values
+never enter the cost engine: pricing still requires actual current asks.
+
+Each selected ID was checked read-only with at most five fetches, one stale-book
+refresh and an automatic size cap of 10,000. Full category reports and the compact
+`reports/complete-set-category-validation-summary.json` preserve skipped and
+unavailable results as well as any priced comparisons. None of these checks
+submit orders, perform merges or establish a verified arbitrage opportunity.
+
+```sh
+# Recheck a selected ID from the validation manifest:
+go run ./cmd/complete-set -market-id 7527647 -auto-size -max-auto-quantity 10000 -refresh-stale -max-refreshes 1 -max-requests 5 -format json
+```
+
+The two saved category batches checked 18 distinct market IDs: three comparisons
+were priced (one each in the follow-up crypto, economics and V2 weather samples),
+12 were skipped for insufficient top liquidity and three were unavailable.
+No positive candidate was found. Per-market fetch budgets were respected: 56
+Gamma/book fetches in total across the 18 checks, plus bounded selection queries.
+All failures to price remain visible; this is a narrow convenience sample and
+cannot establish category-wide opportunity absence or empirically verify fills.

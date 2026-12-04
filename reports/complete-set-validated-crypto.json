@@ -1,0 +1,3379 @@
+{
+  "scope": "Convenience samples by topic, at most two search events and three active literal YES/NO markets per category label; not a verified taxonomy or representative sample. Each selected ID is revalidated by the scanner.",
+  "selection_query": "Bitcoin",
+  "category_label": "crypto",
+  "runs": [
+    {
+      "selected_market": {
+        "id": "7562208",
+        "question": "Will Bitcoin reach $56,000 November 30-December 6?",
+        "event_id": "1482303",
+        "event_title": "What price will Bitcoin hit November 30-December 6?",
+        "protocol_version_at_selection": "v1",
+        "sampling_indicative_yes_price": "0.455"
+      },
+      "exit_code": 0,
+      "error": null,
+      "report": {
+        "pricing_model": "documented_collateral_fee_model_v2",
+        "automatic_sizing": true,
+        "maximum_auto_quantity": 10000,
+        "refresh_enabled": true,
+        "refresh_limit": 1,
+        "refresh_attempts": 0,
+        "refreshed_markets_priced": 0,
+        "pages_fetched": 0,
+        "raw_records_seen": 1,
+        "duplicate_markets_omitted": 0,
+        "gamma_requests": 1,
+        "order_book_requests": 2,
+        "request_limit": 5,
+        "market_limit": 100,
+        "maximum_pages": 1,
+        "catalog_stop_reason": "single_market",
+        "request_budget_exhausted": false,
+        "summary": {
+          "priced": 1,
+          "skipped": 0,
+          "unavailable": 0,
+          "positive_candidates_need_review": 0
+        },
+        "display_top": 10,
+        "mode": "read_only_same_condition_complete_set_cost_scan",
+        "completed_at": "2026-12-04T01:31:20.665001Z",
+        "page_limit": 5,
+        "page_offset": 0,
+        "note": "Conditional cost research only, not executable or verified arbitrage. One YES and one NO of the same condition form a nominal 1-collateral benchmark only if net balances and the applicable merge/redemption path support it. No orders, credentials, balances or position operations.",
+        "warnings": [
+          "Refreshes are bounded and preserve the exchange-age gate; refreshing local receipt does not establish freshness. Auto sizing chooses gross size, not verified net inventory. Ranked differences use documented collateral fees and are normalized per gross pair when sizes vary. Legacy token-fee values are stress comparisons only.",
+          "Gross quantity and available size refer to top-of-book shares; deeper liquidity is not consumed. Both CLOB size and Gamma minimum notional checks are enforced conservatively.",
+          "Fees use explicit Gamma metadata, exponent 1 only, rounded upward per leg. Cash-fee and token-deduction treatments are estimates; actual fill-level rounding and net inventory must be verified.",
+          "Rule flags only flag wording; absence is not proof that exceptions or clarifications do not exist. Complete-set merge eligibility and post-resolution payout rules are unverified.",
+          "Quotes can move and either leg may fail to fill. Collateral parity, conversion, funding, transaction and redemption costs are excluded. No guaranteed profit."
+        ],
+        "results": [
+          {
+            "pricing_basis": "documented_collateral_fee_model_v2",
+            "documented_fee_benchmark_minus_cost": "-0.179270",
+            "estimated_difference_per_gross_pair": "-0.014939166667",
+            "automatic_sizing": {
+              "status": "selected",
+              "minimum_whole_shares_per_side": 12,
+              "whole_pairs_at_top": 50,
+              "configured_share_cap": 10000,
+              "selected_gross_shares_per_side": 12,
+              "reason": "Smallest gross whole-share size meeting both legs' minimum size and notional; fees and net inventory remain conditional"
+            },
+            "refresh_attempts": 0,
+            "negative_risk": false,
+            "gamma_minimum_notional": 5,
+            "fee_taker_only": true,
+            "market_id": "7562208",
+            "question": "Will Bitcoin reach $56,000 November 30-December 6?",
+            "condition_id": "0x24c5a4ad3e9c7097ecaeb0e445d2efb0f978a8c89bfb0ac5e60abb35766c1a80",
+            "protocol_version": "v1",
+            "rules": "This market will resolve to \"Yes\" if any Binance 1 minute candle for BTC/USDT from the creation of this market through 11:59 PM ET on the last day of the date range specified in the title has a final High price equal to or greater than the price specified in the title. Otherwise, this market will resolve to \"No\". Price action before this market's creation will not be considered.\n\nThe resolution source for this market is Binance, specifically the BTC/USDT High prices available at https://www.binance.com/en/trade/BTC_USDT, with the chart settings on \"1m\" for one-minute candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance BTC/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
+            "status": "non_positive_estimate",
+            "reason": "Primary estimate uses collateral fees supported by current official exchange source and SDK. Legacy token-fee values are a stress comparison, not the current pricing basis. Conditional complete-set benchmark only. Net balances, merge path and exceptional settlement are unverified; separate asks are not an atomic package. Fees rounded upward per leg; actual fill-level rounding can differ.",
+            "gross_shares_per_side": 12,
+            "whole_pairs_at_top": 50,
+            "yes_ask": {
+              "Price": 4500,
+              "Size": 50000000
+            },
+            "no_ask": {
+              "Price": 5600,
+              "Size": 1363000000
+            },
+            "yes_book": {
+              "AssetID": "42846643888916282218588383346532179500352888479443014269180020805656881242437",
+              "ConditionID": "0x24c5a4ad3e9c7097ecaeb0e445d2efb0f978a8c89bfb0ac5e60abb35766c1a80",
+              "Bids": [
+                {
+                  "Price": 4400,
+                  "Size": 1363000000
+                },
+                {
+                  "Price": 4300,
+                  "Size": 4035000000
+                },
+                {
+                  "Price": 4200,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 4100,
+                  "Size": 1535000000
+                },
+                {
+                  "Price": 4000,
+                  "Size": 400000000
+                },
+                {
+                  "Price": 3900,
+                  "Size": 72030000
+                },
+                {
+                  "Price": 3800,
+                  "Size": 333520000
+                },
+                {
+                  "Price": 3700,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 3600,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 3500,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 3400,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 3300,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 3200,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 2800,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 2700,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 2600,
+                  "Size": 6065000000
+                },
+                {
+                  "Price": 2200,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 2000,
+                  "Size": 6430000000
+                },
+                {
+                  "Price": 1700,
+                  "Size": 7315000000
+                },
+                {
+                  "Price": 1600,
+                  "Size": 29462500000
+                },
+                {
+                  "Price": 1100,
+                  "Size": 4770000000
+                },
+                {
+                  "Price": 1000,
+                  "Size": 40025000000
+                },
+                {
+                  "Price": 900,
+                  "Size": 22222220000
+                },
+                {
+                  "Price": 400,
+                  "Size": 15240000
+                },
+                {
+                  "Price": 300,
+                  "Size": 6940000000
+                },
+                {
+                  "Price": 200,
+                  "Size": 87500000000
+                },
+                {
+                  "Price": 100,
+                  "Size": 85015300000
+                }
+              ],
+              "Asks": [
+                {
+                  "Price": 4500,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 4600,
+                  "Size": 162000000
+                },
+                {
+                  "Price": 4700,
+                  "Size": 176470000
+                },
+                {
+                  "Price": 4800,
+                  "Size": 105000000
+                },
+                {
+                  "Price": 4900,
+                  "Size": 75000000
+                },
+                {
+                  "Price": 5000,
+                  "Size": 300000000
+                },
+                {
+                  "Price": 5100,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 7900,
+                  "Size": 3809520000
+                },
+                {
+                  "Price": 8100,
+                  "Size": 9001000000
+                },
+                {
+                  "Price": 8300,
+                  "Size": 4850000000
+                },
+                {
+                  "Price": 8400,
+                  "Size": 27870000000
+                },
+                {
+                  "Price": 8800,
+                  "Size": 7250000
+                },
+                {
+                  "Price": 8900,
+                  "Size": 17148180000
+                },
+                {
+                  "Price": 9100,
+                  "Size": 47777750000
+                },
+                {
+                  "Price": 9500,
+                  "Size": 14620000
+                },
+                {
+                  "Price": 9600,
+                  "Size": 54261000000
+                },
+                {
+                  "Price": 9800,
+                  "Size": 20690000
+                },
+                {
+                  "Price": 9900,
+                  "Size": 85023900000
+                }
+              ],
+              "Timestamp": "2026-12-04T01:31:20.715Z",
+              "ReceivedAt": "2026-12-04T01:31:20.662246Z",
+              "Hash": "adeb97be219de0a36ff17cd6401c4aaf989e7934",
+              "TickSize": 100,
+              "MinOrderSize": 5000000,
+              "NegativeRisk": false
+            },
+            "no_book": {
+              "AssetID": "32099825677565842245424192133868639184998509896969795574202548320418227424995",
+              "ConditionID": "0x24c5a4ad3e9c7097ecaeb0e445d2efb0f978a8c89bfb0ac5e60abb35766c1a80",
+              "Bids": [
+                {
+                  "Price": 5500,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 5400,
+                  "Size": 162000000
+                },
+                {
+                  "Price": 5300,
+                  "Size": 176470000
+                },
+                {
+                  "Price": 5200,
+                  "Size": 105000000
+                },
+                {
+                  "Price": 5100,
+                  "Size": 75000000
+                },
+                {
+                  "Price": 5000,
+                  "Size": 300000000
+                },
+                {
+                  "Price": 4900,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 2100,
+                  "Size": 3809520000
+                },
+                {
+                  "Price": 1900,
+                  "Size": 9001000000
+                },
+                {
+                  "Price": 1700,
+                  "Size": 4850000000
+                },
+                {
+                  "Price": 1600,
+                  "Size": 27870000000
+                },
+                {
+                  "Price": 1200,
+                  "Size": 7250000
+                },
+                {
+                  "Price": 1100,
+                  "Size": 17148180000
+                },
+                {
+                  "Price": 900,
+                  "Size": 47777750000
+                },
+                {
+                  "Price": 500,
+                  "Size": 14620000
+                },
+                {
+                  "Price": 400,
+                  "Size": 54261000000
+                },
+                {
+                  "Price": 200,
+                  "Size": 20690000
+                },
+                {
+                  "Price": 100,
+                  "Size": 85023900000
+                }
+              ],
+              "Asks": [
+                {
+                  "Price": 5600,
+                  "Size": 1363000000
+                },
+                {
+                  "Price": 5700,
+                  "Size": 4035000000
+                },
+                {
+                  "Price": 5800,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 5900,
+                  "Size": 1535000000
+                },
+                {
+                  "Price": 6000,
+                  "Size": 400000000
+                },
+                {
+                  "Price": 6100,
+                  "Size": 72030000
+                },
+                {
+                  "Price": 6200,
+                  "Size": 333520000
+                },
+                {
+                  "Price": 6300,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 6400,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 6500,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 6600,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 6700,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 6800,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 7200,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 7300,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 7400,
+                  "Size": 6065000000
+                },
+                {
+                  "Price": 7800,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 8000,
+                  "Size": 6430000000
+                },
+                {
+                  "Price": 8300,
+                  "Size": 7315000000
+                },
+                {
+                  "Price": 8400,
+                  "Size": 29462500000
+                },
+                {
+                  "Price": 8900,
+                  "Size": 4770000000
+                },
+                {
+                  "Price": 9000,
+                  "Size": 40025000000
+                },
+                {
+                  "Price": 9100,
+                  "Size": 22222220000
+                },
+                {
+                  "Price": 9600,
+                  "Size": 15240000
+                },
+                {
+                  "Price": 9700,
+                  "Size": 6940000000
+                },
+                {
+                  "Price": 9800,
+                  "Size": 87500000000
+                },
+                {
+                  "Price": 9900,
+                  "Size": 85015300000
+                }
+              ],
+              "Timestamp": "2026-12-04T01:31:20.715Z",
+              "ReceivedAt": "2026-12-04T01:31:20.664567Z",
+              "Hash": "5cc95587cb4cf0cc1ff86406857c2966d44d1eee",
+              "TickSize": 100,
+              "MinOrderSize": 5000000,
+              "NegativeRisk": false
+            },
+            "evaluated_at": "2026-12-04T01:31:20.665001Z",
+            "gross_premium_collateral": "12.12000",
+            "fee_estimate_collateral": "0.05927",
+            "cash_fee_cost_estimate_collateral": "12.17927",
+            "conditional_balanced_set_benchmark": "12.000000",
+            "cash_fee_benchmark_minus_cost": "-0.179270",
+            "share_fee_benchmark_minus_cost": "-0.186000",
+            "lower_of_fee_treatment_differences": "-0.186000",
+            "share_fee_balanced_inventory_estimate": "11.934000",
+            "fees_enabled": true,
+            "fee_rate": 0.01,
+            "fee_exponent": 1,
+            "exception_wording_flags": [],
+            "verified_arbitrage": false
+          }
+        ],
+        "status_counts": {
+          "non_positive_estimate": 1
+        },
+        "invalid_records_skipped": 0,
+        "incomplete": false
+      }
+    },
+    {
+      "selected_market": {
+        "id": "7468913",
+        "question": "Will Bitcoin dip to $50,000 November 30-December 6?",
+        "event_id": "1482303",
+        "event_title": "What price will Bitcoin hit November 30-December 6?",
+        "protocol_version_at_selection": "v1",
+        "sampling_indicative_yes_price": "0.434"
+      },
+      "exit_code": 0,
+      "error": null,
+      "report": {
+        "pricing_model": "documented_collateral_fee_model_v2",
+        "automatic_sizing": true,
+        "maximum_auto_quantity": 10000,
+        "refresh_enabled": true,
+        "refresh_limit": 1,
+        "refresh_attempts": 0,
+        "refreshed_markets_priced": 0,
+        "pages_fetched": 0,
+        "raw_records_seen": 1,
+        "duplicate_markets_omitted": 0,
+        "gamma_requests": 1,
+        "order_book_requests": 2,
+        "request_limit": 5,
+        "market_limit": 100,
+        "maximum_pages": 1,
+        "catalog_stop_reason": "single_market",
+        "request_budget_exhausted": false,
+        "summary": {
+          "priced": 0,
+          "skipped": 1,
+          "unavailable": 0,
+          "positive_candidates_need_review": 0
+        },
+        "display_top": 10,
+        "mode": "read_only_same_condition_complete_set_cost_scan",
+        "completed_at": "2026-12-04T01:31:20.888796Z",
+        "page_limit": 5,
+        "page_offset": 0,
+        "note": "Conditional cost research only, not executable or verified arbitrage. One YES and one NO of the same condition form a nominal 1-collateral benchmark only if net balances and the applicable merge/redemption path support it. No orders, credentials, balances or position operations.",
+        "warnings": [
+          "Refreshes are bounded and preserve the exchange-age gate; refreshing local receipt does not establish freshness. Auto sizing chooses gross size, not verified net inventory. Ranked differences use documented collateral fees and are normalized per gross pair when sizes vary. Legacy token-fee values are stress comparisons only.",
+          "Gross quantity and available size refer to top-of-book shares; deeper liquidity is not consumed. Both CLOB size and Gamma minimum notional checks are enforced conservatively.",
+          "Fees use explicit Gamma metadata, exponent 1 only, rounded upward per leg. Cash-fee and token-deduction treatments are estimates; actual fill-level rounding and net inventory must be verified.",
+          "Rule flags only flag wording; absence is not proof that exceptions or clarifications do not exist. Complete-set merge eligibility and post-resolution payout rules are unverified.",
+          "Quotes can move and either leg may fail to fill. Collateral parity, conversion, funding, transaction and redemption costs are excluded. No guaranteed profit."
+        ],
+        "results": [
+          {
+            "pricing_basis": "documented_collateral_fee_model_v2",
+            "automatic_sizing": {
+              "status": "no_feasible_size",
+              "minimum_whole_shares_per_side": 12,
+              "whole_pairs_at_top": 8,
+              "configured_share_cap": 10000,
+              "selected_gross_shares_per_side": 0,
+              "reason": "Need 12 whole shares per side; top capacity 8; configured cap 10000"
+            },
+            "refresh_attempts": 0,
+            "negative_risk": false,
+            "gamma_minimum_notional": 5,
+            "fee_taker_only": true,
+            "market_id": "7468913",
+            "question": "Will Bitcoin dip to $50,000 November 30-December 6?",
+            "condition_id": "0xf539c49f03d24f089e1b65fecea7571433790d0954ca4add6045ae0c5f3812e1",
+            "protocol_version": "v1",
+            "rules": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for Bitcoin (BTC/USDT) during the date range specified in the title (from 12:00 AM ET on the first date to 11:59 PM ET on the last) has a final \"Low\" price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Low\" prices available at https://www.binance.com/en/trade/BTC_USDT, with the chart settings on \"1m\" candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance BTC/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
+            "status": "insufficient_top_liquidity",
+            "reason": "Requested gross size exceeds top-of-book capacity; deeper levels are not consumed",
+            "gross_shares_per_side": 10000,
+            "whole_pairs_at_top": 8,
+            "yes_ask": {
+              "Price": 4460,
+              "Size": 8000000
+            },
+            "no_ask": {
+              "Price": 5630,
+              "Size": 73000000
+            },
+            "yes_book": {
+              "AssetID": "62030365566600687897367506162259319478207772734059317657938910842869167872761",
+              "ConditionID": "0xf539c49f03d24f089e1b65fecea7571433790d0954ca4add6045ae0c5f3812e1",
+              "Bids": [
+                {
+                  "Price": 4370,
+                  "Size": 73000000
+                },
+                {
+                  "Price": 4360,
+                  "Size": 817540000
+                },
+                {
+                  "Price": 4350,
+                  "Size": 3067000000
+                },
+                {
+                  "Price": 4300,
+                  "Size": 67000000
+                },
+                {
+                  "Price": 4280,
+                  "Size": 20480000
+                },
+                {
+                  "Price": 4260,
+                  "Size": 1570000000
+                },
+                {
+                  "Price": 4200,
+                  "Size": 67000000
+                },
+                {
+                  "Price": 4080,
+                  "Size": 73000000
+                },
+                {
+                  "Price": 3490,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 3480,
+                  "Size": 86000000
+                },
+                {
+                  "Price": 2980,
+                  "Size": 167000000
+                },
+                {
+                  "Price": 2700,
+                  "Size": 6390000000
+                },
+                {
+                  "Price": 2460,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 2320,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 2300,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 2220,
+                  "Size": 6310000000
+                },
+                {
+                  "Price": 2210,
+                  "Size": 1000000000
+                },
+                {
+                  "Price": 2200,
+                  "Size": 200000000
+                },
+                {
+                  "Price": 1980,
+                  "Size": 505000000
+                },
+                {
+                  "Price": 1930,
+                  "Size": 6390000000
+                },
+                {
+                  "Price": 1770,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 1580,
+                  "Size": 10920000000
+                },
+                {
+                  "Price": 1520,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 1390,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 1250,
+                  "Size": 35000000
+                },
+                {
+                  "Price": 1120,
+                  "Size": 9500000000
+                },
+                {
+                  "Price": 1110,
+                  "Size": 39964300000
+                },
+                {
+                  "Price": 1100,
+                  "Size": 343000000
+                },
+                {
+                  "Price": 1000,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 770,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 730,
+                  "Size": 7270000000
+                },
+                {
+                  "Price": 720,
+                  "Size": 54722150000
+                },
+                {
+                  "Price": 530,
+                  "Size": 5590000
+                },
+                {
+                  "Price": 520,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 510,
+                  "Size": 1000000000
+                },
+                {
+                  "Price": 500,
+                  "Size": 38005000000
+                },
+                {
+                  "Price": 370,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 300,
+                  "Size": 5000000
+                },
+                {
+                  "Price": 220,
+                  "Size": 6890000
+                },
+                {
+                  "Price": 210,
+                  "Size": 45170000
+                },
+                {
+                  "Price": 140,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 110,
+                  "Size": 1000000000
+                },
+                {
+                  "Price": 100,
+                  "Size": 85000000000
+                },
+                {
+                  "Price": 50,
+                  "Size": 19470000
+                },
+                {
+                  "Price": 40,
+                  "Size": 500000000
+                },
+                {
+                  "Price": 30,
+                  "Size": 1666320000
+                },
+                {
+                  "Price": 20,
+                  "Size": 3339730000
+                },
+                {
+                  "Price": 10,
+                  "Size": 5687820000
+                }
+              ],
+              "Asks": [
+                {
+                  "Price": 4460,
+                  "Size": 8000000
+                },
+                {
+                  "Price": 4470,
+                  "Size": 8000000
+                },
+                {
+                  "Price": 4490,
+                  "Size": 8000000
+                },
+                {
+                  "Price": 4500,
+                  "Size": 69000000
+                },
+                {
+                  "Price": 4510,
+                  "Size": 8000000
+                },
+                {
+                  "Price": 4520,
+                  "Size": 8000000
+                },
+                {
+                  "Price": 4550,
+                  "Size": 67000000
+                },
+                {
+                  "Price": 4600,
+                  "Size": 117000000
+                },
+                {
+                  "Price": 4610,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 4620,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 4630,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 4640,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 4650,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 4660,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 4670,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 4680,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 4690,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 4710,
+                  "Size": 55000000
+                },
+                {
+                  "Price": 4900,
+                  "Size": 58000000
+                },
+                {
+                  "Price": 5000,
+                  "Size": 264510000
+                },
+                {
+                  "Price": 5020,
+                  "Size": 1420000000
+                },
+                {
+                  "Price": 5100,
+                  "Size": 3000000000
+                },
+                {
+                  "Price": 5280,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 5290,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 5610,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 5800,
+                  "Size": 300000000
+                },
+                {
+                  "Price": 6240,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 6400,
+                  "Size": 55000000
+                },
+                {
+                  "Price": 6450,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 6880,
+                  "Size": 27000000
+                },
+                {
+                  "Price": 7090,
+                  "Size": 4590000000
+                },
+                {
+                  "Price": 7170,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 7320,
+                  "Size": 6490000000
+                },
+                {
+                  "Price": 7520,
+                  "Size": 88710000
+                },
+                {
+                  "Price": 7800,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 7990,
+                  "Size": 7280000000
+                },
+                {
+                  "Price": 8290,
+                  "Size": 6090000
+                },
+                {
+                  "Price": 8300,
+                  "Size": 8820000
+                },
+                {
+                  "Price": 8320,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 8430,
+                  "Size": 13000000000
+                },
+                {
+                  "Price": 8440,
+                  "Size": 28838150000
+                },
+                {
+                  "Price": 8500,
+                  "Size": 951990000
+                },
+                {
+                  "Price": 8880,
+                  "Size": 5043000000
+                },
+                {
+                  "Price": 8900,
+                  "Size": 17698180000
+                },
+                {
+                  "Price": 9120,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 9140,
+                  "Size": 49069750000
+                },
+                {
+                  "Price": 9270,
+                  "Size": 6840000
+                },
+                {
+                  "Price": 9280,
+                  "Size": 18550000
+                },
+                {
+                  "Price": 9400,
+                  "Size": 15000000
+                },
+                {
+                  "Price": 9500,
+                  "Size": 5000000
+                },
+                {
+                  "Price": 9780,
+                  "Size": 20010000
+                },
+                {
+                  "Price": 9790,
+                  "Size": 6570000000
+                },
+                {
+                  "Price": 9800,
+                  "Size": 87500000000
+                },
+                {
+                  "Price": 9880,
+                  "Size": 12250000
+                },
+                {
+                  "Price": 9890,
+                  "Size": 1831000000
+                },
+                {
+                  "Price": 9900,
+                  "Size": 85000000000
+                },
+                {
+                  "Price": 9950,
+                  "Size": 28580000
+                },
+                {
+                  "Price": 9960,
+                  "Size": 507510000
+                },
+                {
+                  "Price": 9970,
+                  "Size": 1344220000
+                },
+                {
+                  "Price": 9980,
+                  "Size": 2015020000
+                },
+                {
+                  "Price": 9990,
+                  "Size": 5067800000
+                }
+              ],
+              "Timestamp": "2026-12-04T01:31:20.94Z",
+              "ReceivedAt": "2026-12-04T01:31:20.887529Z",
+              "Hash": "78ca61aea0e2120228a9d039036ea9744abda7ec",
+              "TickSize": 10,
+              "MinOrderSize": 5000000,
+              "NegativeRisk": false
+            },
+            "no_book": {
+              "AssetID": "106746525144668124491606185289098202864995105663104642127726290778983876759949",
+              "ConditionID": "0xf539c49f03d24f089e1b65fecea7571433790d0954ca4add6045ae0c5f3812e1",
+              "Bids": [
+                {
+                  "Price": 5540,
+                  "Size": 8000000
+                },
+                {
+                  "Price": 5530,
+                  "Size": 8000000
+                },
+                {
+                  "Price": 5510,
+                  "Size": 8000000
+                },
+                {
+                  "Price": 5500,
+                  "Size": 69000000
+                },
+                {
+                  "Price": 5490,
+                  "Size": 8000000
+                },
+                {
+                  "Price": 5480,
+                  "Size": 8000000
+                },
+                {
+                  "Price": 5450,
+                  "Size": 67000000
+                },
+                {
+                  "Price": 5400,
+                  "Size": 117000000
+                },
+                {
+                  "Price": 5390,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 5380,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 5370,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 5360,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 5350,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 5340,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 5330,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 5320,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 5310,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 5290,
+                  "Size": 55000000
+                },
+                {
+                  "Price": 5100,
+                  "Size": 58000000
+                },
+                {
+                  "Price": 5000,
+                  "Size": 264510000
+                },
+                {
+                  "Price": 4980,
+                  "Size": 1420000000
+                },
+                {
+                  "Price": 4900,
+                  "Size": 3000000000
+                },
+                {
+                  "Price": 4720,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 4710,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 4390,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 4200,
+                  "Size": 300000000
+                },
+                {
+                  "Price": 3760,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 3600,
+                  "Size": 55000000
+                },
+                {
+                  "Price": 3550,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 3120,
+                  "Size": 27000000
+                },
+                {
+                  "Price": 2910,
+                  "Size": 4590000000
+                },
+                {
+                  "Price": 2830,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 2680,
+                  "Size": 6490000000
+                },
+                {
+                  "Price": 2480,
+                  "Size": 88710000
+                },
+                {
+                  "Price": 2200,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 2010,
+                  "Size": 7280000000
+                },
+                {
+                  "Price": 1710,
+                  "Size": 6090000
+                },
+                {
+                  "Price": 1700,
+                  "Size": 8820000
+                },
+                {
+                  "Price": 1680,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 1570,
+                  "Size": 13000000000
+                },
+                {
+                  "Price": 1560,
+                  "Size": 28838150000
+                },
+                {
+                  "Price": 1500,
+                  "Size": 951990000
+                },
+                {
+                  "Price": 1120,
+                  "Size": 5043000000
+                },
+                {
+                  "Price": 1100,
+                  "Size": 17698180000
+                },
+                {
+                  "Price": 880,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 860,
+                  "Size": 49069750000
+                },
+                {
+                  "Price": 730,
+                  "Size": 6840000
+                },
+                {
+                  "Price": 720,
+                  "Size": 18550000
+                },
+                {
+                  "Price": 600,
+                  "Size": 15000000
+                },
+                {
+                  "Price": 500,
+                  "Size": 5000000
+                },
+                {
+                  "Price": 220,
+                  "Size": 20010000
+                },
+                {
+                  "Price": 210,
+                  "Size": 6570000000
+                },
+                {
+                  "Price": 200,
+                  "Size": 87500000000
+                },
+                {
+                  "Price": 120,
+                  "Size": 12250000
+                },
+                {
+                  "Price": 110,
+                  "Size": 1831000000
+                },
+                {
+                  "Price": 100,
+                  "Size": 85000000000
+                },
+                {
+                  "Price": 50,
+                  "Size": 28580000
+                },
+                {
+                  "Price": 40,
+                  "Size": 507510000
+                },
+                {
+                  "Price": 30,
+                  "Size": 1344220000
+                },
+                {
+                  "Price": 20,
+                  "Size": 2015020000
+                },
+                {
+                  "Price": 10,
+                  "Size": 5067800000
+                }
+              ],
+              "Asks": [
+                {
+                  "Price": 5630,
+                  "Size": 73000000
+                },
+                {
+                  "Price": 5640,
+                  "Size": 817540000
+                },
+                {
+                  "Price": 5650,
+                  "Size": 3067000000
+                },
+                {
+                  "Price": 5700,
+                  "Size": 67000000
+                },
+                {
+                  "Price": 5720,
+                  "Size": 20480000
+                },
+                {
+                  "Price": 5740,
+                  "Size": 1570000000
+                },
+                {
+                  "Price": 5800,
+                  "Size": 67000000
+                },
+                {
+                  "Price": 5920,
+                  "Size": 73000000
+                },
+                {
+                  "Price": 6510,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 6520,
+                  "Size": 86000000
+                },
+                {
+                  "Price": 7020,
+                  "Size": 167000000
+                },
+                {
+                  "Price": 7300,
+                  "Size": 6390000000
+                },
+                {
+                  "Price": 7540,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 7680,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 7700,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 7780,
+                  "Size": 6310000000
+                },
+                {
+                  "Price": 7790,
+                  "Size": 1000000000
+                },
+                {
+                  "Price": 7800,
+                  "Size": 200000000
+                },
+                {
+                  "Price": 8020,
+                  "Size": 505000000
+                },
+                {
+                  "Price": 8070,
+                  "Size": 6390000000
+                },
+                {
+                  "Price": 8230,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 8420,
+                  "Size": 10920000000
+                },
+                {
+                  "Price": 8480,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 8610,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 8750,
+                  "Size": 35000000
+                },
+                {
+                  "Price": 8880,
+                  "Size": 9500000000
+                },
+                {
+                  "Price": 8890,
+                  "Size": 39964300000
+                },
+                {
+                  "Price": 8900,
+                  "Size": 343000000
+                },
+                {
+                  "Price": 9000,
+                  "Size": 50000000
+                },
+                {
+                  "Price": 9230,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 9270,
+                  "Size": 7270000000
+                },
+                {
+                  "Price": 9280,
+                  "Size": 54722150000
+                },
+                {
+                  "Price": 9470,
+                  "Size": 5590000
+                },
+                {
+                  "Price": 9480,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 9490,
+                  "Size": 1000000000
+                },
+                {
+                  "Price": 9500,
+                  "Size": 38005000000
+                },
+                {
+                  "Price": 9630,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 9700,
+                  "Size": 5000000
+                },
+                {
+                  "Price": 9780,
+                  "Size": 6890000
+                },
+                {
+                  "Price": 9790,
+                  "Size": 45170000
+                },
+                {
+                  "Price": 9860,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 9890,
+                  "Size": 1000000000
+                },
+                {
+                  "Price": 9900,
+                  "Size": 85000000000
+                },
+                {
+                  "Price": 9950,
+                  "Size": 19470000
+                },
+                {
+                  "Price": 9960,
+                  "Size": 500000000
+                },
+                {
+                  "Price": 9970,
+                  "Size": 1666320000
+                },
+                {
+                  "Price": 9980,
+                  "Size": 3339730000
+                },
+                {
+                  "Price": 9990,
+                  "Size": 5687820000
+                }
+              ],
+              "Timestamp": "2026-12-04T01:31:20.94Z",
+              "ReceivedAt": "2026-12-04T01:31:20.887531Z",
+              "Hash": "7e575e439b933e8aee2d5d3a55e5f8644f323bf2",
+              "TickSize": 10,
+              "MinOrderSize": 5000000,
+              "NegativeRisk": false
+            },
+            "evaluated_at": "2026-12-04T01:31:20.888796Z",
+            "fees_enabled": true,
+            "fee_rate": 0.01,
+            "fee_exponent": 1,
+            "exception_wording_flags": [],
+            "verified_arbitrage": false
+          }
+        ],
+        "status_counts": {
+          "insufficient_top_liquidity": 1
+        },
+        "invalid_records_skipped": 0,
+        "incomplete": false
+      }
+    },
+    {
+      "selected_market": {
+        "id": "701502",
+        "question": "Will Bitcoin dip to $45,000 by December 31, 2026?",
+        "event_id": "89502",
+        "event_title": "What price will Bitcoin hit in 2026?",
+        "protocol_version_at_selection": "v1",
+        "sampling_indicative_yes_price": "0.3125"
+      },
+      "exit_code": 0,
+      "error": null,
+      "report": {
+        "pricing_model": "documented_collateral_fee_model_v2",
+        "automatic_sizing": true,
+        "maximum_auto_quantity": 10000,
+        "refresh_enabled": true,
+        "refresh_limit": 1,
+        "refresh_attempts": 0,
+        "refreshed_markets_priced": 0,
+        "pages_fetched": 0,
+        "raw_records_seen": 1,
+        "duplicate_markets_omitted": 0,
+        "gamma_requests": 1,
+        "order_book_requests": 2,
+        "request_limit": 5,
+        "market_limit": 100,
+        "maximum_pages": 1,
+        "catalog_stop_reason": "single_market",
+        "request_budget_exhausted": false,
+        "summary": {
+          "priced": 0,
+          "skipped": 1,
+          "unavailable": 0,
+          "positive_candidates_need_review": 0
+        },
+        "display_top": 10,
+        "mode": "read_only_same_condition_complete_set_cost_scan",
+        "completed_at": "2026-12-04T01:31:21.118808Z",
+        "page_limit": 5,
+        "page_offset": 0,
+        "note": "Conditional cost research only, not executable or verified arbitrage. One YES and one NO of the same condition form a nominal 1-collateral benchmark only if net balances and the applicable merge/redemption path support it. No orders, credentials, balances or position operations.",
+        "warnings": [
+          "Refreshes are bounded and preserve the exchange-age gate; refreshing local receipt does not establish freshness. Auto sizing chooses gross size, not verified net inventory. Ranked differences use documented collateral fees and are normalized per gross pair when sizes vary. Legacy token-fee values are stress comparisons only.",
+          "Gross quantity and available size refer to top-of-book shares; deeper liquidity is not consumed. Both CLOB size and Gamma minimum notional checks are enforced conservatively.",
+          "Fees use explicit Gamma metadata, exponent 1 only, rounded upward per leg. Cash-fee and token-deduction treatments are estimates; actual fill-level rounding and net inventory must be verified.",
+          "Rule flags only flag wording; absence is not proof that exceptions or clarifications do not exist. Complete-set merge eligibility and post-resolution payout rules are unverified.",
+          "Quotes can move and either leg may fail to fill. Collateral parity, conversion, funding, transaction and redemption costs are excluded. No guaranteed profit."
+        ],
+        "results": [
+          {
+            "pricing_basis": "documented_collateral_fee_model_v2",
+            "automatic_sizing": {
+              "status": "no_feasible_size",
+              "minimum_whole_shares_per_side": 16,
+              "whole_pairs_at_top": 10,
+              "configured_share_cap": 10000,
+              "selected_gross_shares_per_side": 0,
+              "reason": "Need 16 whole shares per side; top capacity 10; configured cap 10000"
+            },
+            "refresh_attempts": 0,
+            "negative_risk": false,
+            "gamma_minimum_notional": 5,
+            "fee_taker_only": true,
+            "market_id": "701502",
+            "question": "Will Bitcoin dip to $45,000 by December 31, 2026?",
+            "condition_id": "0x024b68f77bfc019341ee3db8f57c103334e4b9430bba4746d8c94aafd8b36fee",
+            "protocol_version": "v1",
+            "rules": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for Bitcoin (BTC/USDT) between November 24, 2025, 14:00 and December 31, 2026, 23:59 in the ET timezone has a final \"Low\" price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Low\" prices available at https://www.binance.com/en/trade/BTC_USDT, with the chart settings on \"1m\" for one-minute candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance BTC/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.\n",
+            "status": "insufficient_top_liquidity",
+            "reason": "Requested gross size exceeds top-of-book capacity; deeper levels are not consumed",
+            "gross_shares_per_side": 10000,
+            "whole_pairs_at_top": 10,
+            "yes_ask": {
+              "Price": 3130,
+              "Size": 10000000
+            },
+            "no_ask": {
+              "Price": 6880,
+              "Size": 270000000
+            },
+            "yes_book": {
+              "AssetID": "9894510651052373088408067031031513212801618531203062911959630395716258202132",
+              "ConditionID": "0x024b68f77bfc019341ee3db8f57c103334e4b9430bba4746d8c94aafd8b36fee",
+              "Bids": [
+                {
+                  "Price": 3120,
+                  "Size": 270000000
+                },
+                {
+                  "Price": 3110,
+                  "Size": 3100000000
+                },
+                {
+                  "Price": 3100,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 3020,
+                  "Size": 150000000
+                },
+                {
+                  "Price": 2950,
+                  "Size": 167000000
+                },
+                {
+                  "Price": 2920,
+                  "Size": 150000000
+                },
+                {
+                  "Price": 2910,
+                  "Size": 5020000
+                },
+                {
+                  "Price": 2900,
+                  "Size": 257000000
+                },
+                {
+                  "Price": 2850,
+                  "Size": 93000000
+                },
+                {
+                  "Price": 2800,
+                  "Size": 5000000
+                },
+                {
+                  "Price": 2650,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 2600,
+                  "Size": 10000000
+                },
+                {
+                  "Price": 2520,
+                  "Size": 25000000
+                },
+                {
+                  "Price": 2410,
+                  "Size": 8300000
+                },
+                {
+                  "Price": 2200,
+                  "Size": 14000000
+                },
+                {
+                  "Price": 2160,
+                  "Size": 134040000
+                },
+                {
+                  "Price": 2110,
+                  "Size": 5379000000
+                },
+                {
+                  "Price": 2100,
+                  "Size": 316030000
+                },
+                {
+                  "Price": 2000,
+                  "Size": 14000000
+                },
+                {
+                  "Price": 1900,
+                  "Size": 14000000
+                },
+                {
+                  "Price": 1810,
+                  "Size": 7400000000
+                },
+                {
+                  "Price": 1800,
+                  "Size": 14000000
+                },
+                {
+                  "Price": 1750,
+                  "Size": 10000000000
+                },
+                {
+                  "Price": 1730,
+                  "Size": 514880000
+                },
+                {
+                  "Price": 1700,
+                  "Size": 14000000
+                },
+                {
+                  "Price": 1650,
+                  "Size": 150000000
+                },
+                {
+                  "Price": 1610,
+                  "Size": 9020000000
+                },
+                {
+                  "Price": 1600,
+                  "Size": 1368060000
+                },
+                {
+                  "Price": 1590,
+                  "Size": 249990000
+                },
+                {
+                  "Price": 1580,
+                  "Size": 20120000
+                },
+                {
+                  "Price": 1570,
+                  "Size": 20140000
+                },
+                {
+                  "Price": 1560,
+                  "Size": 20120000
+                },
+                {
+                  "Price": 1550,
+                  "Size": 20120000
+                },
+                {
+                  "Price": 1540,
+                  "Size": 69340000
+                },
+                {
+                  "Price": 1530,
+                  "Size": 406280000
+                },
+                {
+                  "Price": 1520,
+                  "Size": 20180000
+                },
+                {
+                  "Price": 1510,
+                  "Size": 11900180000
+                },
+                {
+                  "Price": 1500,
+                  "Size": 79390000
+                },
+                {
+                  "Price": 1490,
+                  "Size": 20180000
+                },
+                {
+                  "Price": 1480,
+                  "Size": 20200000
+                },
+                {
+                  "Price": 1470,
+                  "Size": 20220000
+                },
+                {
+                  "Price": 1460,
+                  "Size": 20240000
+                },
+                {
+                  "Price": 1450,
+                  "Size": 20260000
+                },
+                {
+                  "Price": 1440,
+                  "Size": 20280000
+                },
+                {
+                  "Price": 1430,
+                  "Size": 20300000
+                },
+                {
+                  "Price": 1420,
+                  "Size": 20060000
+                },
+                {
+                  "Price": 1400,
+                  "Size": 14000000
+                },
+                {
+                  "Price": 1330,
+                  "Size": 321800000
+                },
+                {
+                  "Price": 1300,
+                  "Size": 4514000000
+                },
+                {
+                  "Price": 1200,
+                  "Size": 214000000
+                },
+                {
+                  "Price": 1130,
+                  "Size": 1321800000
+                },
+                {
+                  "Price": 1120,
+                  "Size": 13920000000
+                },
+                {
+                  "Price": 1100,
+                  "Size": 6661730000
+                },
+                {
+                  "Price": 1000,
+                  "Size": 164000000
+                },
+                {
+                  "Price": 970,
+                  "Size": 1000000000
+                },
+                {
+                  "Price": 910,
+                  "Size": 6140000
+                },
+                {
+                  "Price": 900,
+                  "Size": 8139000000
+                },
+                {
+                  "Price": 810,
+                  "Size": 99990000
+                },
+                {
+                  "Price": 800,
+                  "Size": 14000000
+                },
+                {
+                  "Price": 760,
+                  "Size": 120000000
+                },
+                {
+                  "Price": 740,
+                  "Size": 336930000
+                },
+                {
+                  "Price": 730,
+                  "Size": 10000000000
+                },
+                {
+                  "Price": 720,
+                  "Size": 20000000000
+                },
+                {
+                  "Price": 700,
+                  "Size": 11505070000
+                },
+                {
+                  "Price": 640,
+                  "Size": 20000000000
+                },
+                {
+                  "Price": 610,
+                  "Size": 7620000000
+                },
+                {
+                  "Price": 600,
+                  "Size": 15843750000
+                },
+                {
+                  "Price": 580,
+                  "Size": 4301390000
+                },
+                {
+                  "Price": 520,
+                  "Size": 7130000
+                },
+                {
+                  "Price": 510,
+                  "Size": 1000000000
+                },
+                {
+                  "Price": 500,
+                  "Size": 20580000000
+                },
+                {
+                  "Price": 430,
+                  "Size": 1000000000
+                },
+                {
+                  "Price": 400,
+                  "Size": 36562500000
+                },
+                {
+                  "Price": 390,
+                  "Size": 400000000
+                },
+                {
+                  "Price": 340,
+                  "Size": 5870000
+                },
+                {
+                  "Price": 330,
+                  "Size": 233670000
+                },
+                {
+                  "Price": 300,
+                  "Size": 51387240000
+                },
+                {
+                  "Price": 270,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 240,
+                  "Size": 1199930000
+                },
+                {
+                  "Price": 230,
+                  "Size": 311560000
+                },
+                {
+                  "Price": 220,
+                  "Size": 2000000000
+                },
+                {
+                  "Price": 210,
+                  "Size": 999990000
+                },
+                {
+                  "Price": 200,
+                  "Size": 81523500000
+                },
+                {
+                  "Price": 140,
+                  "Size": 7270000
+                },
+                {
+                  "Price": 130,
+                  "Size": 311560000
+                },
+                {
+                  "Price": 120,
+                  "Size": 1500000000
+                },
+                {
+                  "Price": 110,
+                  "Size": 613770000
+                },
+                {
+                  "Price": 100,
+                  "Size": 258263620000
+                },
+                {
+                  "Price": 90,
+                  "Size": 9100000
+                },
+                {
+                  "Price": 80,
+                  "Size": 250000000
+                },
+                {
+                  "Price": 70,
+                  "Size": 7532080000
+                },
+                {
+                  "Price": 60,
+                  "Size": 2342460000
+                },
+                {
+                  "Price": 50,
+                  "Size": 8600000000
+                },
+                {
+                  "Price": 40,
+                  "Size": 1017006950000
+                },
+                {
+                  "Price": 30,
+                  "Size": 109838010000
+                },
+                {
+                  "Price": 20,
+                  "Size": 334362240000
+                },
+                {
+                  "Price": 10,
+                  "Size": 1270805900000
+                }
+              ],
+              "Asks": [
+                {
+                  "Price": 3130,
+                  "Size": 10000000
+                },
+                {
+                  "Price": 3140,
+                  "Size": 585650000
+                },
+                {
+                  "Price": 3180,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 3190,
+                  "Size": 254000000
+                },
+                {
+                  "Price": 3200,
+                  "Size": 579990000
+                },
+                {
+                  "Price": 3210,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 3220,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 3230,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 3240,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 3250,
+                  "Size": 140000000
+                },
+                {
+                  "Price": 3260,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 3270,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 3300,
+                  "Size": 21000000
+                },
+                {
+                  "Price": 3330,
+                  "Size": 74950000
+                },
+                {
+                  "Price": 3340,
+                  "Size": 542410000
+                },
+                {
+                  "Price": 3390,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 3440,
+                  "Size": 990000000
+                },
+                {
+                  "Price": 3480,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 3500,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 3510,
+                  "Size": 949990000
+                },
+                {
+                  "Price": 3520,
+                  "Size": 3000000000
+                },
+                {
+                  "Price": 3730,
+                  "Size": 25000000
+                },
+                {
+                  "Price": 3980,
+                  "Size": 166110000
+                },
+                {
+                  "Price": 4000,
+                  "Size": 400000000
+                },
+                {
+                  "Price": 4030,
+                  "Size": 10000000
+                },
+                {
+                  "Price": 4110,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 4150,
+                  "Size": 170940000
+                },
+                {
+                  "Price": 4280,
+                  "Size": 174820000
+                },
+                {
+                  "Price": 4360,
+                  "Size": 74970000
+                },
+                {
+                  "Price": 4390,
+                  "Size": 4450000000
+                },
+                {
+                  "Price": 4400,
+                  "Size": 1299000000
+                },
+                {
+                  "Price": 4460,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 4500,
+                  "Size": 97330000
+                },
+                {
+                  "Price": 4580,
+                  "Size": 184500000
+                },
+                {
+                  "Price": 4660,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 4690,
+                  "Size": 188320000
+                },
+                {
+                  "Price": 4700,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 4720,
+                  "Size": 10000000
+                },
+                {
+                  "Price": 4750,
+                  "Size": 57000000
+                },
+                {
+                  "Price": 4760,
+                  "Size": 159500000
+                },
+                {
+                  "Price": 4800,
+                  "Size": 7000000
+                },
+                {
+                  "Price": 4880,
+                  "Size": 215500000
+                },
+                {
+                  "Price": 4980,
+                  "Size": 3415000000
+                },
+                {
+                  "Price": 4990,
+                  "Size": 199600000
+                },
+                {
+                  "Price": 5000,
+                  "Size": 15233000000
+                },
+                {
+                  "Price": 5040,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 5050,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 5070,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 5080,
+                  "Size": 303250000
+                },
+                {
+                  "Price": 5100,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 5140,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 5200,
+                  "Size": 300000000
+                },
+                {
+                  "Price": 5290,
+                  "Size": 4950000000
+                },
+                {
+                  "Price": 5300,
+                  "Size": 1540000000
+                },
+                {
+                  "Price": 5400,
+                  "Size": 31130000
+                },
+                {
+                  "Price": 5500,
+                  "Size": 6387890000
+                },
+                {
+                  "Price": 5700,
+                  "Size": 5000000
+                },
+                {
+                  "Price": 5900,
+                  "Size": 343900000
+                },
+                {
+                  "Price": 6010,
+                  "Size": 8661000000
+                },
+                {
+                  "Price": 6100,
+                  "Size": 250000000
+                },
+                {
+                  "Price": 6300,
+                  "Size": 2812000000
+                },
+                {
+                  "Price": 6400,
+                  "Size": 510770000
+                },
+                {
+                  "Price": 6490,
+                  "Size": 6585000000
+                },
+                {
+                  "Price": 6500,
+                  "Size": 3302930000
+                },
+                {
+                  "Price": 6510,
+                  "Size": 50400000
+                },
+                {
+                  "Price": 6600,
+                  "Size": 361780000
+                },
+                {
+                  "Price": 6700,
+                  "Size": 1609000000
+                },
+                {
+                  "Price": 6800,
+                  "Size": 214000000
+                },
+                {
+                  "Price": 6900,
+                  "Size": 772580000
+                },
+                {
+                  "Price": 6920,
+                  "Size": 350000000
+                },
+                {
+                  "Price": 6950,
+                  "Size": 30000000
+                },
+                {
+                  "Price": 6960,
+                  "Size": 4930000000
+                },
+                {
+                  "Price": 7000,
+                  "Size": 294440000
+                },
+                {
+                  "Price": 7100,
+                  "Size": 300000000
+                },
+                {
+                  "Price": 7200,
+                  "Size": 1005000000
+                },
+                {
+                  "Price": 7330,
+                  "Size": 5740000000
+                },
+                {
+                  "Price": 7400,
+                  "Size": 640610000
+                },
+                {
+                  "Price": 7490,
+                  "Size": 9960090000
+                },
+                {
+                  "Price": 7500,
+                  "Size": 2050740000
+                },
+                {
+                  "Price": 7600,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 7820,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 7860,
+                  "Size": 500000000
+                },
+                {
+                  "Price": 7900,
+                  "Size": 676190000
+                },
+                {
+                  "Price": 7960,
+                  "Size": 1000000000
+                },
+                {
+                  "Price": 7980,
+                  "Size": 749930000
+                },
+                {
+                  "Price": 7990,
+                  "Size": 7500000000
+                },
+                {
+                  "Price": 8000,
+                  "Size": 69837280000
+                },
+                {
+                  "Price": 8080,
+                  "Size": 6400000000
+                },
+                {
+                  "Price": 8100,
+                  "Size": 8855000000
+                },
+                {
+                  "Price": 8110,
+                  "Size": 10000000
+                },
+                {
+                  "Price": 8300,
+                  "Size": 3399930000
+                },
+                {
+                  "Price": 8400,
+                  "Size": 1137000000
+                },
+                {
+                  "Price": 8460,
+                  "Size": 500000000
+                },
+                {
+                  "Price": 8500,
+                  "Size": 7054650000
+                },
+                {
+                  "Price": 8580,
+                  "Size": 14590560000
+                },
+                {
+                  "Price": 8600,
+                  "Size": 468090000
+                },
+                {
+                  "Price": 8800,
+                  "Size": 8000000
+                },
+                {
+                  "Price": 8860,
+                  "Size": 500000000
+                },
+                {
+                  "Price": 8900,
+                  "Size": 1009090000
+                },
+                {
+                  "Price": 8980,
+                  "Size": 1000000000
+                },
+                {
+                  "Price": 8990,
+                  "Size": 13570000000
+                },
+                {
+                  "Price": 9000,
+                  "Size": 91867530000
+                },
+                {
+                  "Price": 9100,
+                  "Size": 3982100000
+                },
+                {
+                  "Price": 9120,
+                  "Size": 22272720000
+                },
+                {
+                  "Price": 9230,
+                  "Size": 550320000
+                },
+                {
+                  "Price": 9400,
+                  "Size": 1671660000
+                },
+                {
+                  "Price": 9500,
+                  "Size": 80256380000
+                },
+                {
+                  "Price": 9690,
+                  "Size": 350000000
+                },
+                {
+                  "Price": 9700,
+                  "Size": 10000000
+                },
+                {
+                  "Price": 9800,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 9870,
+                  "Size": 9010000
+                },
+                {
+                  "Price": 9880,
+                  "Size": 1216660000
+                },
+                {
+                  "Price": 9890,
+                  "Size": 52287540000
+                },
+                {
+                  "Price": 9900,
+                  "Size": 90548980000
+                },
+                {
+                  "Price": 9910,
+                  "Size": 777770000
+                },
+                {
+                  "Price": 9920,
+                  "Size": 875000000
+                },
+                {
+                  "Price": 9930,
+                  "Size": 999990000
+                },
+                {
+                  "Price": 9940,
+                  "Size": 1166660000
+                },
+                {
+                  "Price": 9950,
+                  "Size": 1405870000
+                },
+                {
+                  "Price": 9960,
+                  "Size": 1750000000
+                },
+                {
+                  "Price": 9970,
+                  "Size": 306166640000
+                },
+                {
+                  "Price": 9980,
+                  "Size": 8506490000
+                },
+                {
+                  "Price": 9990,
+                  "Size": 527020370000
+                }
+              ],
+              "Timestamp": "2026-12-04T01:31:21.033Z",
+              "ReceivedAt": "2026-12-04T01:31:21.117828Z",
+              "Hash": "25519c6fc1ab79538a149dddddc19d6072d7810c",
+              "TickSize": 10,
+              "MinOrderSize": 5000000,
+              "NegativeRisk": false
+            },
+            "no_book": {
+              "AssetID": "20326394798700413571801660749437036272627203479853632032510011746755865615562",
+              "ConditionID": "0x024b68f77bfc019341ee3db8f57c103334e4b9430bba4746d8c94aafd8b36fee",
+              "Bids": [
+                {
+                  "Price": 6870,
+                  "Size": 10000000
+                },
+                {
+                  "Price": 6860,
+                  "Size": 585650000
+                },
+                {
+                  "Price": 6820,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 6810,
+                  "Size": 254000000
+                },
+                {
+                  "Price": 6800,
+                  "Size": 579990000
+                },
+                {
+                  "Price": 6790,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 6780,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 6770,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 6760,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 6750,
+                  "Size": 140000000
+                },
+                {
+                  "Price": 6740,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 6730,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 6700,
+                  "Size": 21000000
+                },
+                {
+                  "Price": 6670,
+                  "Size": 74950000
+                },
+                {
+                  "Price": 6660,
+                  "Size": 542410000
+                },
+                {
+                  "Price": 6610,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 6560,
+                  "Size": 990000000
+                },
+                {
+                  "Price": 6520,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 6500,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 6490,
+                  "Size": 949990000
+                },
+                {
+                  "Price": 6480,
+                  "Size": 3000000000
+                },
+                {
+                  "Price": 6270,
+                  "Size": 25000000
+                },
+                {
+                  "Price": 6020,
+                  "Size": 166110000
+                },
+                {
+                  "Price": 6000,
+                  "Size": 400000000
+                },
+                {
+                  "Price": 5970,
+                  "Size": 10000000
+                },
+                {
+                  "Price": 5890,
+                  "Size": 20000000
+                },
+                {
+                  "Price": 5850,
+                  "Size": 170940000
+                },
+                {
+                  "Price": 5720,
+                  "Size": 174820000
+                },
+                {
+                  "Price": 5640,
+                  "Size": 74970000
+                },
+                {
+                  "Price": 5610,
+                  "Size": 4450000000
+                },
+                {
+                  "Price": 5600,
+                  "Size": 1299000000
+                },
+                {
+                  "Price": 5540,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 5500,
+                  "Size": 97330000
+                },
+                {
+                  "Price": 5420,
+                  "Size": 184500000
+                },
+                {
+                  "Price": 5340,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 5310,
+                  "Size": 188320000
+                },
+                {
+                  "Price": 5300,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 5280,
+                  "Size": 10000000
+                },
+                {
+                  "Price": 5250,
+                  "Size": 57000000
+                },
+                {
+                  "Price": 5240,
+                  "Size": 159500000
+                },
+                {
+                  "Price": 5200,
+                  "Size": 7000000
+                },
+                {
+                  "Price": 5120,
+                  "Size": 215500000
+                },
+                {
+                  "Price": 5020,
+                  "Size": 3415000000
+                },
+                {
+                  "Price": 5010,
+                  "Size": 199600000
+                },
+                {
+                  "Price": 5000,
+                  "Size": 15233000000
+                },
+                {
+                  "Price": 4960,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 4950,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 4930,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 4920,
+                  "Size": 303250000
+                },
+                {
+                  "Price": 4900,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 4860,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 4800,
+                  "Size": 300000000
+                },
+                {
+                  "Price": 4710,
+                  "Size": 4950000000
+                },
+                {
+                  "Price": 4700,
+                  "Size": 1540000000
+                },
+                {
+                  "Price": 4600,
+                  "Size": 31130000
+                },
+                {
+                  "Price": 4500,
+                  "Size": 6387890000
+                },
+                {
+                  "Price": 4300,
+                  "Size": 5000000
+                },
+                {
+                  "Price": 4100,
+                  "Size": 343900000
+                },
+                {
+                  "Price": 3990,
+                  "Size": 8661000000
+                },
+                {
+                  "Price": 3900,
+                  "Size": 250000000
+                },
+                {
+                  "Price": 3700,
+                  "Size": 2812000000
+                },
+                {
+                  "Price": 3600,
+                  "Size": 510770000
+                },
+                {
+                  "Price": 3510,
+                  "Size": 6585000000
+                },
+                {
+                  "Price": 3500,
+                  "Size": 3302930000
+                },
+                {
+                  "Price": 3490,
+                  "Size": 50400000
+                },
+                {
+                  "Price": 3400,
+                  "Size": 361780000
+                },
+                {
+                  "Price": 3300,
+                  "Size": 1609000000
+                },
+                {
+                  "Price": 3200,
+                  "Size": 214000000
+                },
+                {
+                  "Price": 3100,
+                  "Size": 772580000
+                },
+                {
+                  "Price": 3080,
+                  "Size": 350000000
+                },
+                {
+                  "Price": 3050,
+                  "Size": 30000000
+                },
+                {
+                  "Price": 3040,
+                  "Size": 4930000000
+                },
+                {
+                  "Price": 3000,
+                  "Size": 294440000
+                },
+                {
+                  "Price": 2900,
+                  "Size": 300000000
+                },
+                {
+                  "Price": 2800,
+                  "Size": 1005000000
+                },
+                {
+                  "Price": 2670,
+                  "Size": 5740000000
+                },
+                {
+                  "Price": 2600,
+                  "Size": 640610000
+                },
+                {
+                  "Price": 2510,
+                  "Size": 9960090000
+                },
+                {
+                  "Price": 2500,
+                  "Size": 2050740000
+                },
+                {
+                  "Price": 2400,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 2180,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 2140,
+                  "Size": 500000000
+                },
+                {
+                  "Price": 2100,
+                  "Size": 676190000
+                },
+                {
+                  "Price": 2040,
+                  "Size": 1000000000
+                },
+                {
+                  "Price": 2020,
+                  "Size": 749930000
+                },
+                {
+                  "Price": 2010,
+                  "Size": 7500000000
+                },
+                {
+                  "Price": 2000,
+                  "Size": 69837280000
+                },
+                {
+                  "Price": 1920,
+                  "Size": 6400000000
+                },
+                {
+                  "Price": 1900,
+                  "Size": 8855000000
+                },
+                {
+                  "Price": 1890,
+                  "Size": 10000000
+                },
+                {
+                  "Price": 1700,
+                  "Size": 3399930000
+                },
+                {
+                  "Price": 1600,
+                  "Size": 1137000000
+                },
+                {
+                  "Price": 1540,
+                  "Size": 500000000
+                },
+                {
+                  "Price": 1500,
+                  "Size": 7054650000
+                },
+                {
+                  "Price": 1420,
+                  "Size": 14590560000
+                },
+                {
+                  "Price": 1400,
+                  "Size": 468090000
+                },
+                {
+                  "Price": 1200,
+                  "Size": 8000000
+                },
+                {
+                  "Price": 1140,
+                  "Size": 500000000
+                },
+                {
+                  "Price": 1100,
+                  "Size": 1009090000
+                },
+                {
+                  "Price": 1020,
+                  "Size": 1000000000
+                },
+                {
+                  "Price": 1010,
+                  "Size": 13570000000
+                },
+                {
+                  "Price": 1000,
+                  "Size": 91867530000
+                },
+                {
+                  "Price": 900,
+                  "Size": 3982100000
+                },
+                {
+                  "Price": 880,
+                  "Size": 22272720000
+                },
+                {
+                  "Price": 770,
+                  "Size": 550320000
+                },
+                {
+                  "Price": 600,
+                  "Size": 1671660000
+                },
+                {
+                  "Price": 500,
+                  "Size": 80256380000
+                },
+                {
+                  "Price": 310,
+                  "Size": 350000000
+                },
+                {
+                  "Price": 300,
+                  "Size": 10000000
+                },
+                {
+                  "Price": 200,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 130,
+                  "Size": 9010000
+                },
+                {
+                  "Price": 120,
+                  "Size": 1216660000
+                },
+                {
+                  "Price": 110,
+                  "Size": 52287540000
+                },
+                {
+                  "Price": 100,
+                  "Size": 90548980000
+                },
+                {
+                  "Price": 90,
+                  "Size": 777770000
+                },
+                {
+                  "Price": 80,
+                  "Size": 875000000
+                },
+                {
+                  "Price": 70,
+                  "Size": 999990000
+                },
+                {
+                  "Price": 60,
+                  "Size": 1166660000
+                },
+                {
+                  "Price": 50,
+                  "Size": 1405870000
+                },
+                {
+                  "Price": 40,
+                  "Size": 1750000000
+                },
+                {
+                  "Price": 30,
+                  "Size": 306166640000
+                },
+                {
+                  "Price": 20,
+                  "Size": 8506490000
+                },
+                {
+                  "Price": 10,
+                  "Size": 527020370000
+                }
+              ],
+              "Asks": [
+                {
+                  "Price": 6880,
+                  "Size": 270000000
+                },
+                {
+                  "Price": 6890,
+                  "Size": 3100000000
+                },
+                {
+                  "Price": 6900,
+                  "Size": 100000000
+                },
+                {
+                  "Price": 6980,
+                  "Size": 150000000
+                },
+                {
+                  "Price": 7050,
+                  "Size": 167000000
+                },
+                {
+                  "Price": 7080,
+                  "Size": 150000000
+                },
+                {
+                  "Price": 7090,
+                  "Size": 5020000
+                },
+                {
+                  "Price": 7100,
+                  "Size": 257000000
+                },
+                {
+                  "Price": 7150,
+                  "Size": 93000000
+                },
+                {
+                  "Price": 7200,
+                  "Size": 5000000
+                },
+                {
+                  "Price": 7350,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 7400,
+                  "Size": 10000000
+                },
+                {
+                  "Price": 7480,
+                  "Size": 25000000
+                },
+                {
+                  "Price": 7590,
+                  "Size": 8300000
+                },
+                {
+                  "Price": 7800,
+                  "Size": 14000000
+                },
+                {
+                  "Price": 7840,
+                  "Size": 134040000
+                },
+                {
+                  "Price": 7890,
+                  "Size": 5379000000
+                },
+                {
+                  "Price": 7900,
+                  "Size": 316030000
+                },
+                {
+                  "Price": 8000,
+                  "Size": 14000000
+                },
+                {
+                  "Price": 8100,
+                  "Size": 14000000
+                },
+                {
+                  "Price": 8190,
+                  "Size": 7400000000
+                },
+                {
+                  "Price": 8200,
+                  "Size": 14000000
+                },
+                {
+                  "Price": 8250,
+                  "Size": 10000000000
+                },
+                {
+                  "Price": 8270,
+                  "Size": 514880000
+                },
+                {
+                  "Price": 8300,
+                  "Size": 14000000
+                },
+                {
+                  "Price": 8350,
+                  "Size": 150000000
+                },
+                {
+                  "Price": 8390,
+                  "Size": 9020000000
+                },
+                {
+                  "Price": 8400,
+                  "Size": 1368060000
+                },
+                {
+                  "Price": 8410,
+                  "Size": 249990000
+                },
+                {
+                  "Price": 8420,
+                  "Size": 20120000
+                },
+                {
+                  "Price": 8430,
+                  "Size": 20140000
+                },
+                {
+                  "Price": 8440,
+                  "Size": 20120000
+                },
+                {
+                  "Price": 8450,
+                  "Size": 20120000
+                },
+                {
+                  "Price": 8460,
+                  "Size": 69340000
+                },
+                {
+                  "Price": 8470,
+                  "Size": 406280000
+                },
+                {
+                  "Price": 8480,
+                  "Size": 20180000
+                },
+                {
+                  "Price": 8490,
+                  "Size": 11900180000
+                },
+                {
+                  "Price": 8500,
+                  "Size": 79390000
+                },
+                {
+                  "Price": 8510,
+                  "Size": 20180000
+                },
+                {
+                  "Price": 8520,
+                  "Size": 20200000
+                },
+                {
+                  "Price": 8530,
+                  "Size": 20220000
+                },
+                {
+                  "Price": 8540,
+                  "Size": 20240000
+                },
+                {
+                  "Price": 8550,
+                  "Size": 20260000
+                },
+                {
+                  "Price": 8560,
+                  "Size": 20280000
+                },
+                {
+                  "Price": 8570,
+                  "Size": 20300000
+                },
+                {
+                  "Price": 8580,
+                  "Size": 20060000
+                },
+                {
+                  "Price": 8600,
+                  "Size": 14000000
+                },
+                {
+                  "Price": 8670,
+                  "Size": 321800000
+                },
+                {
+                  "Price": 8700,
+                  "Size": 4514000000
+                },
+                {
+                  "Price": 8800,
+                  "Size": 214000000
+                },
+                {
+                  "Price": 8870,
+                  "Size": 1321800000
+                },
+                {
+                  "Price": 8880,
+                  "Size": 13920000000
+                },
+                {
+                  "Price": 8900,
+                  "Size": 6661730000
+                },
+                {
+                  "Price": 9000,
+                  "Size": 164000000
+                },
+                {
+                  "Price": 9030,
+                  "Size": 1000000000
+                },
+                {
+                  "Price": 9090,
+                  "Size": 6140000
+                },
+                {
+                  "Price": 9100,
+                  "Size": 8139000000
+                },
+                {
+                  "Price": 9190,
+                  "Size": 99990000
+                },
+                {
+                  "Price": 9200,
+                  "Size": 14000000
+                },
+                {
+                  "Price": 9240,
+                  "Size": 120000000
+                },
+                {
+                  "Price": 9260,
+                  "Size": 336930000
+                },
+                {
+                  "Price": 9270,
+                  "Size": 10000000000
+                },
+                {
+                  "Price": 9280,
+                  "Size": 20000000000
+                },
+                {
+                  "Price": 9300,
+                  "Size": 11505070000
+                },
+                {
+                  "Price": 9360,
+                  "Size": 20000000000
+                },
+                {
+                  "Price": 9390,
+                  "Size": 7620000000
+                },
+                {
+                  "Price": 9400,
+                  "Size": 15843750000
+                },
+                {
+                  "Price": 9420,
+                  "Size": 4301390000
+                },
+                {
+                  "Price": 9480,
+                  "Size": 7130000
+                },
+                {
+                  "Price": 9490,
+                  "Size": 1000000000
+                },
+                {
+                  "Price": 9500,
+                  "Size": 20580000000
+                },
+                {
+                  "Price": 9570,
+                  "Size": 1000000000
+                },
+                {
+                  "Price": 9600,
+                  "Size": 36562500000
+                },
+                {
+                  "Price": 9610,
+                  "Size": 400000000
+                },
+                {
+                  "Price": 9660,
+                  "Size": 5870000
+                },
+                {
+                  "Price": 9670,
+                  "Size": 233670000
+                },
+                {
+                  "Price": 9700,
+                  "Size": 51387240000
+                },
+                {
+                  "Price": 9730,
+                  "Size": 40000000
+                },
+                {
+                  "Price": 9760,
+                  "Size": 1199930000
+                },
+                {
+                  "Price": 9770,
+                  "Size": 311560000
+                },
+                {
+                  "Price": 9780,
+                  "Size": 2000000000
+                },
+                {
+                  "Price": 9790,
+                  "Size": 999990000
+                },
+                {
+                  "Price": 9800,
+                  "Size": 81523500000
+                },
+                {
+                  "Price": 9860,
+                  "Size": 7270000
+                },
+                {
+                  "Price": 9870,
+                  "Size": 311560000
+                },
+                {
+                  "Price": 9880,
+                  "Size": 1500000000
+                },
+                {
+                  "Price": 9890,
+                  "Size": 613770000
+                },
+                {
+                  "Price": 9900,
+                  "Size": 258263620000
+                },
+                {
+                  "Price": 9910,
+                  "Size": 9100000
+                },
+                {
+                  "Price": 9920,
+                  "Size": 250000000
+                },
+                {
+                  "Price": 9930,
+                  "Size": 7532080000
+                },
+                {
+                  "Price": 9940,
+                  "Size": 2342460000
+                },
+                {
+                  "Price": 9950,
+                  "Size": 8600000000
+                },
+                {
+                  "Price": 9960,
+                  "Size": 1017006950000
+                },
+                {
+                  "Price": 9970,
+                  "Size": 109838010000
+                },
+                {
+                  "Price": 9980,
+                  "Size": 334362240000
+                },
+                {
+                  "Price": 9990,
+                  "Size": 1270805900000
+                }
+              ],
+              "Timestamp": "2026-12-04T01:31:21.033Z",
+              "ReceivedAt": "2026-12-04T01:31:21.117838Z",
+              "Hash": "4219445ebeb2fef531c904a40a2dcc24ded3a607",
+              "TickSize": 10,
+              "MinOrderSize": 5000000,
+              "NegativeRisk": false
+            },
+            "evaluated_at": "2026-12-04T01:31:21.118808Z",
+            "fees_enabled": true,
+            "fee_rate": 0.01,
+            "fee_exponent": 1,
+            "exception_wording_flags": [],
+            "verified_arbitrage": false
+          }
+        ],
+        "status_counts": {
+          "insufficient_top_liquidity": 1
+        },
+        "invalid_records_skipped": 0,
+        "incomplete": false
+      }
+    }
+  ],
+  "note": "Each ID scan is capped at five public fetches, one stale refresh and 10000 gross shares in automatic sizing; no orders or empirical fills."
+}

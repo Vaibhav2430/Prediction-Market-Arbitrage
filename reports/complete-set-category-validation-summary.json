@@ -1,0 +1,109 @@
+{
+  "pricing_model": "documented_collateral_fee_model_v2",
+  "scope": "Two bounded convenience batches, three markets per category in each. Initial thin samples were followed by one batch of distinct IDs near midrange indicative prices for sampling only. Actual costs always use actual asks. Not representative category estimates.",
+  "market_fetch_request_cap_per_scan": 5,
+  "search_event_cap_per_query": 2,
+  "manifest": "data/complete-set-validation-samples.json",
+  "first_manifest": "reports/complete-set-validation-first-selection.json",
+  "samples": [
+    {
+      "batch": "first",
+      "category": "crypto",
+      "markets": 3,
+      "priced": 0,
+      "skipped": 3,
+      "unavailable": 0,
+      "positive": 0,
+      "requests": 9,
+      "statuses": {
+        "insufficient_top_liquidity": 3
+      },
+      "errors": []
+    },
+    {
+      "batch": "first",
+      "category": "economics",
+      "markets": 3,
+      "priced": 0,
+      "skipped": 3,
+      "unavailable": 0,
+      "positive": 0,
+      "requests": 9,
+      "statuses": {
+        "insufficient_top_liquidity": 3
+      },
+      "errors": []
+    },
+    {
+      "batch": "first",
+      "category": "weather",
+      "markets": 3,
+      "priced": 0,
+      "skipped": 1,
+      "unavailable": 2,
+      "positive": 0,
+      "requests": 9,
+      "statuses": {
+        "missing_ask": 2,
+        "insufficient_top_liquidity": 1
+      },
+      "errors": []
+    },
+    {
+      "batch": "followup",
+      "category": "crypto",
+      "markets": 3,
+      "priced": 1,
+      "skipped": 2,
+      "unavailable": 0,
+      "positive": 0,
+      "requests": 9,
+      "statuses": {
+        "non_positive_estimate": 1,
+        "insufficient_top_liquidity": 2
+      },
+      "errors": []
+    },
+    {
+      "batch": "followup",
+      "category": "economics",
+      "markets": 3,
+      "priced": 1,
+      "skipped": 2,
+      "unavailable": 0,
+      "positive": 0,
+      "requests": 9,
+      "statuses": {
+        "insufficient_top_liquidity": 2,
+        "non_positive_estimate": 1
+      },
+      "errors": []
+    },
+    {
+      "batch": "followup",
+      "category": "weather",
+      "markets": 3,
+      "priced": 1,
+      "skipped": 1,
+      "unavailable": 1,
+      "positive": 0,
+      "requests": 11,
+      "statuses": {
+        "insufficient_top_liquidity": 1,
+        "non_positive_estimate": 1,
+        "stale_or_invalid_snapshot": 1
+      },
+      "errors": []
+    }
+  ],
+  "totals": {
+    "markets": 18,
+    "priced": 3,
+    "skipped": 12,
+    "unavailable": 3,
+    "positive": 0,
+    "requests": 56
+  },
+  "verified_arbitrage": false,
+  "trading_performed": false
+}

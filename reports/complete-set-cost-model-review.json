@@ -1,0 +1,155 @@
+{
+  "reviewed_at": "2026-12-04T01:30:20.119587+00:00",
+  "mode": "read_only_source_validation",
+  "pricing_model": "documented_collateral_fee_model_v2",
+  "official_documents": [
+    {
+      "id": "fees",
+      "url": "https://docs.polymarket.com/trading/fees.md",
+      "sha256": "4883108d06e9b84be70faf4e7ebce456a9bc351ccda4241c716123eeae9657d6",
+      "bytes": 7176
+    },
+    {
+      "id": "market_details",
+      "url": "https://docs.polymarket.com/market-data/market-details.md",
+      "sha256": "3d0aae3acc0290b2dd8175a7f6f5298185b61f77dff5c04171011d2590cc759e",
+      "bytes": 29558
+    },
+    {
+      "id": "orders",
+      "url": "https://docs.polymarket.com/trading/place-orders.md",
+      "sha256": "6e8ebd2736dae45807050c006ce805463847b1bffae069e03663d0e4d8e1f980",
+      "bytes": 53706
+    },
+    {
+      "id": "positions",
+      "url": "https://docs.polymarket.com/trading/positions/manage.md",
+      "sha256": "8d1f3f37fd79c92a3265d45c363421852bc87cc8fefe7bcf49b0cdbc8a170d38",
+      "bytes": 24744
+    },
+    {
+      "id": "contracts",
+      "url": "https://docs.polymarket.com/resources/contracts.md",
+      "sha256": "3e87e2f9273eb287874794638b195846f37389caa98da8c9004629ff096b8958",
+      "bytes": 15519
+    }
+  ],
+  "pinned_official_source": [
+    {
+      "id": "ctf-buy-fees",
+      "url": "https://github.com/Polymarket/ctf-exchange-v2/blob/ccc0596074f4dfd62c944fbca4de252893b82b4b/src/exchange/mixins/Trading.sol#L300",
+      "commit": "ccc0596074f4dfd62c944fbca4de252893b82b4b",
+      "file_sha256": "dd8d18fca897e664583a93944b379435e6f70e84f4190c39d669b2be62596012",
+      "anchor_line": 300
+    },
+    {
+      "id": "sdk-fee-calculation",
+      "url": "https://github.com/Polymarket/ts-sdk/blob/9143b265193c08e2a6751404646c8bf7bf787d21/packages/client/src/actions/orders/market.ts#L427",
+      "commit": "9143b265193c08e2a6751404646c8bf7bf787d21",
+      "file_sha256": "c8f7ab7384d3a13436f2f859d1179a7fff274d518fa30da614c6755ee8af7b7a",
+      "anchor_line": 427
+    },
+    {
+      "id": "sdk-condition-normalization",
+      "url": "https://github.com/Polymarket/ts-sdk/blob/9143b265193c08e2a6751404646c8bf7bf787d21/packages/client/src/abis.ts#L639",
+      "commit": "9143b265193c08e2a6751404646c8bf7bf787d21",
+      "file_sha256": "3c6a7fab61b70f450f5de7dc326bd70846deef9604b5645066e7ca0c141c02e1",
+      "anchor_line": 639
+    },
+    {
+      "id": "v2-buy-fees",
+      "url": "https://github.com/Polymarket/polymarket-v2-external/blob/741f8bbe88c3f29a1c55d1248a3dd411f622f111/src/exchange/Exchange.sol#L729",
+      "commit": "741f8bbe88c3f29a1c55d1248a3dd411f622f111",
+      "file_sha256": "698f29ff5c659e7f54cb98bfe206bddd19d62e7dfbe9bddfe3f06e6d5cfadcd0",
+      "anchor_line": 729
+    },
+    {
+      "id": "v2-merge-route",
+      "url": "https://github.com/Polymarket/polymarket-v2-external/blob/741f8bbe88c3f29a1c55d1248a3dd411f622f111/src/routers/Router.sol#L170",
+      "commit": "741f8bbe88c3f29a1c55d1248a3dd411f622f111",
+      "file_sha256": "02cc7055b3d7cfce30d8e2cf59de1e646348a4e21d11982a826e11ab3f3e5ccc",
+      "anchor_line": 170
+    },
+    {
+      "id": "v2-merge-module",
+      "url": "https://github.com/Polymarket/polymarket-v2-external/blob/741f8bbe88c3f29a1c55d1248a3dd411f622f111/src/modules/abstract/BaseModule.sol#L224",
+      "commit": "741f8bbe88c3f29a1c55d1248a3dd411f622f111",
+      "file_sha256": "f2c098892ecf3a522d1e54aac546218080b968b1a1b5696d14cf19f09d2c0a9c",
+      "anchor_line": 224
+    }
+  ],
+  "findings": [
+    {
+      "assumption": "fee_formula",
+      "status": "supported_for_exponent_1",
+      "finding": "Current official docs and SDK calculate taker collateral fees from gross shares, rate and price times one-minus-price. Category tables are not substituted for market-specific metadata. Other exponents remain unsupported.",
+      "sources": [
+        "fees",
+        "market_details",
+        "sdk-fee-calculation"
+      ]
+    },
+    {
+      "assumption": "buy_fee_collection_asset",
+      "status": "supported_by_current_official_sources_not_empirical_fills",
+      "finding": "Pinned current CTF exchange and V2 exchange source transfer buy fees in collateral in addition to trade notional. SDK budget adjustment includes that fee in spend. The former token-deduction haircut is retained only as a legacy stress comparison and no longer drives candidate status or ranking.",
+      "sources": [
+        "ctf-buy-fees",
+        "v2-buy-fees",
+        "sdk-fee-calculation",
+        "contracts"
+      ]
+    },
+    {
+      "assumption": "minimum_order_units",
+      "status": "documented_distinct_fields_conservative_checks_preserved",
+      "finding": "Place Orders explicitly defines CLOB min_order_size in shares. Market Details describes Gamma orderMinSize in USDC. SDK maps both fields but does not establish they are interchangeable. Both gates remain enforced; this review does not claim they are redundant or that an unsubmitted order would be accepted.",
+      "sources": [
+        "orders",
+        "market_details"
+      ]
+    },
+    {
+      "assumption": "fee_rounding",
+      "status": "conservative_estimate_not_exact_fill_accounting",
+      "finding": "Docs publish five-decimal rounding; the scanner rounds aggregate leg fees upward deliberately. Per-fill splitting, rounding and backend fee assessment are not empirically verified. It is not a guaranteed total-cost bound.",
+      "sources": [
+        "fees"
+      ]
+    },
+    {
+      "assumption": "complete_set_merge",
+      "status": "mechanism_supported_individual_eligibility_unverified",
+      "finding": "Docs and V2 Router/BaseModule merge equal quantities of the two outcomes into collateral. CTF needs the appropriate collateral adapter, V2 needs Router. Metadata does not prove wallet balances, approvals, deployed bytecode, module registration, paused state, or transaction success; the benchmark remains conditional.",
+      "sources": [
+        "positions",
+        "contracts",
+        "v2-merge-route",
+        "v2-merge-module"
+      ]
+    },
+    {
+      "assumption": "v2_condition_encoding",
+      "status": "corrected_and_live_sampled",
+      "finding": "Live Gamma weather data used a 32-byte V2 condition form. Official SDK accepts 31-byte conditions and a 32-byte form with binary outcome byte 00/01. The scanner now normalizes those forms for Binary/NegRisk modules and additionally verifies the two position IDs are that condition shifted by eight bits with outcomes 0 and 1. CTF IDs stay exact 32-byte identities.",
+      "sources": [
+        "sdk-condition-normalization",
+        "v2-merge-route"
+      ]
+    }
+  ],
+  "not_performed": [
+    "Orders or empirical fills",
+    "Private balances, allowances or credentials",
+    "Merge/redemption transactions",
+    "Per-market deployed-bytecode verification"
+  ],
+  "remaining_uncertainties": [
+    "Actual fill-level fee rounding and complete order acceptance",
+    "Per-market/account merge eligibility and execution costs",
+    "Market-specific exceptional settlement and clarification completeness",
+    "Funding, conversions and collateral parity"
+  ],
+  "verified_arbitrage": false,
+  "trading_performed": false
+}

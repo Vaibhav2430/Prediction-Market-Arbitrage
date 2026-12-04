@@ -39,7 +39,7 @@ func assessSnapshot(s snapshot, o options, now time.Time) (completeset.Result, e
 	}
 	r, e = completeset.Assess(s.market, s.y, s.n, quantity, now, o.maxAge, o.maxSkew)
 	r.Sizing = &selected
-	if selected.Selected == 0 && r.ConservativeDifference != "" {
+	if selected.Selected == 0 && r.EstimatedDifference != "" {
 		return completeset.Result{}, fmt.Errorf("size selector disagrees with quote constraints")
 	}
 	return r, e

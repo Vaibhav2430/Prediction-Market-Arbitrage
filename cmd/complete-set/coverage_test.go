@@ -96,7 +96,7 @@ func TestAutomaticSizeUsesMinimumFeasibleGrossQuantity(t *testing.T) {
 	}
 }
 func TestRankNormalizesDifferentSelectedSizes(t *testing.T) {
-	r := report{Results: []completeset.Result{{MarketID: "large", Quantity: 100, ConservativeDifference: "1.000000"}, {MarketID: "small", Quantity: 5, ConservativeDifference: "0.100000"}}}
+	r := report{Results: []completeset.Result{{MarketID: "large", Quantity: 100, EstimatedDifference: "1.000000"}, {MarketID: "small", Quantity: 5, EstimatedDifference: "0.100000"}}}
 	rankAndSummarize(&r)
 	if r.Results[0].MarketID != "small" || r.Results[0].DifferencePerGrossPair != "0.020000000000" {
 		t.Fatal(r)

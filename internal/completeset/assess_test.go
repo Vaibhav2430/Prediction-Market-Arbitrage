@@ -2,6 +2,7 @@ package completeset
 
 import (
 	"encoding/json"
+	"math/big"
 	"strings"
 	"testing"
 	"time"
@@ -93,7 +94,7 @@ func TestWithholdsOnMissingOrInvalidInputs(t *testing.T) {
 				y.Hash = ""
 			}
 			r, e := Assess(m, y, n, q, now, time.Minute, 3*time.Second)
-			if e != nil || r.ConservativeDifference != "" || r.TotalEstimate != "" || r.VerifiedArbitrage || r.Status == "positive_candidate_needs_review" {
+			if e != nil || r.EstimatedDifference != "" || r.ConservativeDifference != "" || r.TotalEstimate != "" || r.VerifiedArbitrage || r.Status == "positive_candidate_needs_review" {
 				t.Fatal(r, e)
 			}
 		})
@@ -124,9 +125,14 @@ func TestExceptionFlagsDoNotVerifySettlement(t *testing.T) {
 		t.Fatal(r, e)
 	}
 	m.ProtocolVersion = "v2"
-	m.ConditionID = "0x" + strings.Repeat("a", 62)
+	m.ConditionID = "0x01" + strings.Repeat("a", 60)
 	y.ConditionID = m.ConditionID
 	n.ConditionID = m.ConditionID
+	c, _ := new(big.Int).SetString(m.ConditionID[2:], 16)
+	c.Lsh(c, 8)
+	y.AssetID = c.String()
+	n.AssetID = new(big.Int).Add(c, big.NewInt(1)).String()
+	m.Outcomes = []models.Outcome{{Name: "Yes", TokenID: y.AssetID}, {Name: "No", TokenID: n.AssetID}}
 	r, e = Assess(m, y, n, 100, now, time.Minute, 3*time.Second)
 	if e != nil || r.Status != "positive_candidate_needs_review" {
 		t.Fatal(r, e)
@@ -141,5 +147,53 @@ func TestMatchedNegativeRiskMetadataRemainsConditional(t *testing.T) {
 	r, e := Assess(m, y, n, 100, now, time.Minute, 3*time.Second)
 	if e != nil || r.Status != "positive_candidate_needs_review" || r.VerifiedArbitrage {
 		t.Fatal(r, e)
+	}
+}
+
+func TestDocumentedCollateralFeeModelDoesNotUseLegacyTokenHaircut(t *testing.T) {
+	m, y, n, now := fixture()
+	y.Asks[0].Price = 1000
+	n.Asks[0].Price = 8950
+	n.TickSize = 10
+	r, e := Assess(m, y, n, 100, now, time.Minute, 3*time.Second)
+	if e != nil || r.EstimatedDifference != "0.316020" || r.ConservativeDifference != "-0.400000" || r.Status != "positive_candidate_needs_review" || r.PricingBasis != "documented_collateral_fee_model_v2" || r.VerifiedArbitrage {
+		t.Fatal(r, e)
+	}
+	m.ProtocolVersion = "v2"
+	m.ConditionID = "0x01" + strings.Repeat("a", 60)
+	y.ConditionID = m.ConditionID
+	n.ConditionID = m.ConditionID
+	c, _ := new(big.Int).SetString(m.ConditionID[2:], 16)
+	c.Lsh(c, 8)
+	y.AssetID = c.String()
+	n.AssetID = new(big.Int).Add(c, big.NewInt(1)).String()
+	m.Outcomes = []models.Outcome{{Name: "Yes", TokenID: y.AssetID}, {Name: "No", TokenID: n.AssetID}}
+	r, e = Assess(m, y, n, 100, now, time.Minute, 3*time.Second)
+	if e != nil || r.EstimatedDifference != "0.316020" {
+		t.Fatal(r, e)
+	}
+}
+
+func TestV2PaddedConditionAndPositionIdentity(t *testing.T) {
+	m, y, n, now := fixture()
+	m.ProtocolVersion = "v2"
+	m.ConditionID = "0x028fa94568f206cde2990efc420434c8e9000b00000000000000000000000000"
+	c, _ := new(big.Int).SetString(m.ConditionID[2:], 16)
+	y.AssetID = c.String()
+	n.AssetID = new(big.Int).Add(c, big.NewInt(1)).String()
+	m.Outcomes = []models.Outcome{{Name: "Yes", TokenID: y.AssetID}, {Name: "No", TokenID: n.AssetID}}
+	y.ConditionID = m.ConditionID[:64]
+	n.ConditionID = m.ConditionID
+	r, e := Assess(m, y, n, 100, now, time.Minute, 3*time.Second)
+	if e != nil || r.EstimatedDifference == "" {
+		t.Fatal(r, e)
+	}
+	m.Outcomes[1].TokenID = "22"
+	r, e = Assess(m, y, n, 100, now, time.Minute, 3*time.Second)
+	if e != nil || r.Status != "unsupported_identity" || r.EstimatedDifference != "" {
+		t.Fatal(r, e)
+	}
+	if validCondition(m.ConditionID[:64]+"02", "v2") {
+		t.Fatal("invalid outcome byte accepted")
 	}
 }
