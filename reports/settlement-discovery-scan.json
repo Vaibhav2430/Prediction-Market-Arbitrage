@@ -1,0 +1,2408 @@
+{
+  "mode": "read_only_bounded_discovery",
+  "generated_at": "2026-12-03T22:12:29.076752Z",
+  "reported_deadline_from": "2026-12-03T22:12:29.076752Z",
+  "reported_deadline_to": "2027-03-03T22:12:29.076752Z",
+  "note": "Pattern-based same-direction screening (NBA uses explicit team-outcome mapping), not equivalence or a full-catalog search. Date window filters platform-reported deadlines, not proven event cutoffs. Narrow API settlement clauses are screened before ranking: known conflicts are excluded; documented matches get review priority. Full settlement review is always required before pricing. Unknown facts remain unresolved; inverted equivalents and lower-ranked/unsampled markets may be missed. No pricing, approval, registry changes or trading.",
+  "samples": [
+    {
+      "profile": {
+        "id": "gdp-releases",
+        "family": "gdp_release",
+        "polymarket_query": "US GDP growth",
+        "kalshi_series": [
+          "KXGDP"
+        ]
+      },
+      "polymarket_markets": 13,
+      "kalshi_markets": 9,
+      "polymarket_pages": 1,
+      "kalshi_pages": 1,
+      "unsupported_family_omitted": 0,
+      "non_yes_no_omitted": 0,
+      "outside_or_missing_reported_deadline": 18,
+      "next_search_page": 2,
+      "search_has_more": false,
+      "kalshi_series_cursors": {
+        "KXGDP": ""
+      },
+      "market_cap_reached": false,
+      "filters": {
+        "settlement_screened_pairs": 1,
+        "settlement_conflict_pairs": 0,
+        "settlement_unresolved_pairs": 1,
+        "compared_pairs": 117,
+        "already_tracked_pairs": 0,
+        "rejection_examples": [
+          {
+            "polymarket_id": "6390705",
+            "kalshi_id": "KXGDP-27JAN28-T4.0",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "1.5",
+              "observation": {
+                "year": 2027,
+                "month": 1,
+                "day": 28
+              },
+              "evidence": {
+                "observation_date": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA.",
+                "predicate": "title: less than 1.5"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "4",
+              "observation": {},
+              "evidence": {
+                "predicate": "YES label: Above 4.0"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6390705",
+            "kalshi_id": "KXGDP-27JAN28-T3.5",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "1.5",
+              "observation": {
+                "year": 2027,
+                "month": 1,
+                "day": 28
+              },
+              "evidence": {
+                "observation_date": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA.",
+                "predicate": "title: less than 1.5"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "3.5",
+              "observation": {},
+              "evidence": {
+                "predicate": "YES label: Above 3.5"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6390705",
+            "kalshi_id": "KXGDP-27JAN28-T3.0",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "1.5",
+              "observation": {
+                "year": 2027,
+                "month": 1,
+                "day": 28
+              },
+              "evidence": {
+                "observation_date": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA.",
+                "predicate": "title: less than 1.5"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "3",
+              "observation": {},
+              "evidence": {
+                "predicate": "YES label: Above 3.0"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6390705",
+            "kalshi_id": "KXGDP-27JAN28-T2.5",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "1.5",
+              "observation": {
+                "year": 2027,
+                "month": 1,
+                "day": 28
+              },
+              "evidence": {
+                "observation_date": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA.",
+                "predicate": "title: less than 1.5"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "2.5",
+              "observation": {},
+              "evidence": {
+                "predicate": "YES label: Above 2.5"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6390705",
+            "kalshi_id": "KXGDP-27JAN28-T2.0",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "1.5",
+              "observation": {
+                "year": 2027,
+                "month": 1,
+                "day": 28
+              },
+              "evidence": {
+                "observation_date": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA.",
+                "predicate": "title: less than 1.5"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "2",
+              "observation": {},
+              "evidence": {
+                "predicate": "YES label: Above 2.0"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6390705",
+            "kalshi_id": "KXGDP-27JAN28-T1.5",
+            "reasons": [
+              "direction"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "1.5",
+              "observation": {
+                "year": 2027,
+                "month": 1,
+                "day": 28
+              },
+              "evidence": {
+                "observation_date": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA.",
+                "predicate": "title: less than 1.5"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "1.5",
+              "observation": {},
+              "evidence": {
+                "predicate": "YES label: Above 1.5"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6390705",
+            "kalshi_id": "KXGDP-27JAN28-T1.0",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "1.5",
+              "observation": {
+                "year": 2027,
+                "month": 1,
+                "day": 28
+              },
+              "evidence": {
+                "observation_date": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA.",
+                "predicate": "title: less than 1.5"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "1",
+              "observation": {},
+              "evidence": {
+                "predicate": "YES label: Above 1.0"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6390705",
+            "kalshi_id": "KXGDP-27JAN28-T0.5",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "1.5",
+              "observation": {
+                "year": 2027,
+                "month": 1,
+                "day": 28
+              },
+              "evidence": {
+                "observation_date": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA.",
+                "predicate": "title: less than 1.5"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "0.5",
+              "observation": {},
+              "evidence": {
+                "predicate": "YES label: Above 0.5"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6390705",
+            "kalshi_id": "KXGDP-27JAN28-T0.0",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "1.5",
+              "observation": {
+                "year": 2027,
+                "month": 1,
+                "day": 28
+              },
+              "evidence": {
+                "observation_date": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA.",
+                "predicate": "title: less than 1.5"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "0",
+              "observation": {},
+              "evidence": {
+                "predicate": "YES label: Above 0.0"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6390711",
+            "kalshi_id": "KXGDP-27JAN28-T3.5",
+            "reasons": [
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "4",
+              "observation": {
+                "year": 2027,
+                "month": 1,
+                "day": 28
+              },
+              "evidence": {
+                "observation_date": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA.",
+                "predicate": "title: greater than 4.0"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "3.5",
+              "observation": {},
+              "evidence": {
+                "predicate": "YES label: Above 3.5"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6390711",
+            "kalshi_id": "KXGDP-27JAN28-T3.0",
+            "reasons": [
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "4",
+              "observation": {
+                "year": 2027,
+                "month": 1,
+                "day": 28
+              },
+              "evidence": {
+                "observation_date": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA.",
+                "predicate": "title: greater than 4.0"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "3",
+              "observation": {},
+              "evidence": {
+                "predicate": "YES label: Above 3.0"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6390711",
+            "kalshi_id": "KXGDP-27JAN28-T2.5",
+            "reasons": [
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "4",
+              "observation": {
+                "year": 2027,
+                "month": 1,
+                "day": 28
+              },
+              "evidence": {
+                "observation_date": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA.",
+                "predicate": "title: greater than 4.0"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "2.5",
+              "observation": {},
+              "evidence": {
+                "predicate": "YES label: Above 2.5"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6390711",
+            "kalshi_id": "KXGDP-27JAN28-T2.0",
+            "reasons": [
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "4",
+              "observation": {
+                "year": 2027,
+                "month": 1,
+                "day": 28
+              },
+              "evidence": {
+                "observation_date": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA.",
+                "predicate": "title: greater than 4.0"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "2",
+              "observation": {},
+              "evidence": {
+                "predicate": "YES label: Above 2.0"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6390711",
+            "kalshi_id": "KXGDP-27JAN28-T1.5",
+            "reasons": [
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "4",
+              "observation": {
+                "year": 2027,
+                "month": 1,
+                "day": 28
+              },
+              "evidence": {
+                "observation_date": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA.",
+                "predicate": "title: greater than 4.0"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "1.5",
+              "observation": {},
+              "evidence": {
+                "predicate": "YES label: Above 1.5"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6390711",
+            "kalshi_id": "KXGDP-27JAN28-T1.0",
+            "reasons": [
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "4",
+              "observation": {
+                "year": 2027,
+                "month": 1,
+                "day": 28
+              },
+              "evidence": {
+                "observation_date": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA.",
+                "predicate": "title: greater than 4.0"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "1",
+              "observation": {},
+              "evidence": {
+                "predicate": "YES label: Above 1.0"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6390711",
+            "kalshi_id": "KXGDP-27JAN28-T0.5",
+            "reasons": [
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "4",
+              "observation": {
+                "year": 2027,
+                "month": 1,
+                "day": 28
+              },
+              "evidence": {
+                "observation_date": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA.",
+                "predicate": "title: greater than 4.0"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "0.5",
+              "observation": {},
+              "evidence": {
+                "predicate": "YES label: Above 0.5"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6390711",
+            "kalshi_id": "KXGDP-27JAN28-T0.0",
+            "reasons": [
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "4",
+              "observation": {
+                "year": 2027,
+                "month": 1,
+                "day": 28
+              },
+              "evidence": {
+                "observation_date": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA.",
+                "predicate": "title: greater than 4.0"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "0",
+              "observation": {},
+              "evidence": {
+                "predicate": "YES label: Above 0.0"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "677164",
+            "kalshi_id": "KXGDP-27JAN28-T4.0",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "0.5",
+              "resolution_source_family": "bea.gov",
+              "observation": {},
+              "evidence": {
+                "predicate": "title: less than 0.5",
+                "resolution_source": "https://www.bea.gov/data/gdp/gross-domestic-product"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "4",
+              "observation": {},
+              "evidence": {
+                "predicate": "YES label: Above 4.0"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "677164",
+            "kalshi_id": "KXGDP-27JAN28-T3.5",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "0.5",
+              "resolution_source_family": "bea.gov",
+              "observation": {},
+              "evidence": {
+                "predicate": "title: less than 0.5",
+                "resolution_source": "https://www.bea.gov/data/gdp/gross-domestic-product"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "3.5",
+              "observation": {},
+              "evidence": {
+                "predicate": "YES label: Above 3.5"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "677164",
+            "kalshi_id": "KXGDP-27JAN28-T3.0",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "0.5",
+              "resolution_source_family": "bea.gov",
+              "observation": {},
+              "evidence": {
+                "predicate": "title: less than 0.5",
+                "resolution_source": "https://www.bea.gov/data/gdp/gross-domestic-product"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "3",
+              "observation": {},
+              "evidence": {
+                "predicate": "YES label: Above 3.0"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          }
+        ],
+        "text_candidates": 1,
+        "rejected_pairs": 34,
+        "rejection_reasons": {
+          "direction": 18,
+          "threshold": 32
+        }
+      },
+      "surviving_pairs": 1,
+      "retained_candidates": 1,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "payroll-releases",
+        "family": "employment_release",
+        "polymarket_query": "nonfarm payrolls",
+        "kalshi_series": [
+          "KXPAYROLLS"
+        ]
+      },
+      "polymarket_markets": 12,
+      "kalshi_markets": 32,
+      "polymarket_pages": 1,
+      "kalshi_pages": 1,
+      "unsupported_family_omitted": 0,
+      "non_yes_no_omitted": 0,
+      "outside_or_missing_reported_deadline": 0,
+      "next_search_page": 2,
+      "search_has_more": false,
+      "kalshi_series_cursors": {
+        "KXPAYROLLS": ""
+      },
+      "market_cap_reached": false,
+      "filters": {
+        "settlement_screened_pairs": 0,
+        "settlement_conflict_pairs": 0,
+        "settlement_unresolved_pairs": 0,
+        "compared_pairs": 384,
+        "already_tracked_pairs": 0,
+        "rejection_examples": [
+          {
+            "polymarket_id": "6937523",
+            "kalshi_id": "KXPAYROLLS-26NOV-T200000",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "25000",
+              "resolution_source_family": "bls.gov",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4,
+                "clock": "08:30",
+                "zone": "ET"
+              },
+              "evidence": {
+                "observation_clock": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "observation_date": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "predicate": "title: less than 25k",
+                "resolution_source": "https://www.bls.gov/bls/newsrels.htm"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "measurement"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "200000",
+              "observation": {},
+              "evidence": {
+                "predicate": "primary rules: above 200000 "
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6937523",
+            "kalshi_id": "KXPAYROLLS-26NOV-T175000",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "25000",
+              "resolution_source_family": "bls.gov",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4,
+                "clock": "08:30",
+                "zone": "ET"
+              },
+              "evidence": {
+                "observation_clock": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "observation_date": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "predicate": "title: less than 25k",
+                "resolution_source": "https://www.bls.gov/bls/newsrels.htm"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "measurement"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "175000",
+              "observation": {},
+              "evidence": {
+                "predicate": "primary rules: above 175000 "
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6937523",
+            "kalshi_id": "KXPAYROLLS-26NOV-T150000",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "25000",
+              "resolution_source_family": "bls.gov",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4,
+                "clock": "08:30",
+                "zone": "ET"
+              },
+              "evidence": {
+                "observation_clock": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "observation_date": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "predicate": "title: less than 25k",
+                "resolution_source": "https://www.bls.gov/bls/newsrels.htm"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "measurement"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "150000",
+              "observation": {},
+              "evidence": {
+                "predicate": "primary rules: above 150000 "
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6937523",
+            "kalshi_id": "KXPAYROLLS-26DEC-T75000",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "25000",
+              "resolution_source_family": "bls.gov",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4,
+                "clock": "08:30",
+                "zone": "ET"
+              },
+              "evidence": {
+                "observation_clock": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "observation_date": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "predicate": "title: less than 25k",
+                "resolution_source": "https://www.bls.gov/bls/newsrels.htm"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "measurement"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "75000",
+              "observation": {},
+              "evidence": {
+                "predicate": "primary rules: above 75,000 "
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6937523",
+            "kalshi_id": "KXPAYROLLS-26DEC-T50000",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "25000",
+              "resolution_source_family": "bls.gov",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4,
+                "clock": "08:30",
+                "zone": "ET"
+              },
+              "evidence": {
+                "observation_clock": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "observation_date": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "predicate": "title: less than 25k",
+                "resolution_source": "https://www.bls.gov/bls/newsrels.htm"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "measurement"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "50000",
+              "observation": {},
+              "evidence": {
+                "predicate": "primary rules: above 50,000 "
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6937523",
+            "kalshi_id": "KXPAYROLLS-26DEC-T25000",
+            "reasons": [
+              "direction"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "25000",
+              "resolution_source_family": "bls.gov",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4,
+                "clock": "08:30",
+                "zone": "ET"
+              },
+              "evidence": {
+                "observation_clock": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "observation_date": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "predicate": "title: less than 25k",
+                "resolution_source": "https://www.bls.gov/bls/newsrels.htm"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "measurement"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "25000",
+              "observation": {},
+              "evidence": {
+                "predicate": "primary rules: above 25,000 "
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6937523",
+            "kalshi_id": "KXPAYROLLS-26DEC-T200000",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "25000",
+              "resolution_source_family": "bls.gov",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4,
+                "clock": "08:30",
+                "zone": "ET"
+              },
+              "evidence": {
+                "observation_clock": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "observation_date": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "predicate": "title: less than 25k",
+                "resolution_source": "https://www.bls.gov/bls/newsrels.htm"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "measurement"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "200000",
+              "observation": {},
+              "evidence": {
+                "predicate": "primary rules: above 200,000 "
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6937523",
+            "kalshi_id": "KXPAYROLLS-26DEC-T175000",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "25000",
+              "resolution_source_family": "bls.gov",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4,
+                "clock": "08:30",
+                "zone": "ET"
+              },
+              "evidence": {
+                "observation_clock": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "observation_date": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "predicate": "title: less than 25k",
+                "resolution_source": "https://www.bls.gov/bls/newsrels.htm"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "measurement"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "175000",
+              "observation": {},
+              "evidence": {
+                "predicate": "primary rules: above 175,000 "
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6937523",
+            "kalshi_id": "KXPAYROLLS-26DEC-T150000",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "25000",
+              "resolution_source_family": "bls.gov",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4,
+                "clock": "08:30",
+                "zone": "ET"
+              },
+              "evidence": {
+                "observation_clock": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "observation_date": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "predicate": "title: less than 25k",
+                "resolution_source": "https://www.bls.gov/bls/newsrels.htm"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "measurement"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "150000",
+              "observation": {},
+              "evidence": {
+                "predicate": "primary rules: above 150,000 "
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6937523",
+            "kalshi_id": "KXPAYROLLS-26DEC-T125000",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "25000",
+              "resolution_source_family": "bls.gov",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4,
+                "clock": "08:30",
+                "zone": "ET"
+              },
+              "evidence": {
+                "observation_clock": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "observation_date": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "predicate": "title: less than 25k",
+                "resolution_source": "https://www.bls.gov/bls/newsrels.htm"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "measurement"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "125000",
+              "observation": {},
+              "evidence": {
+                "predicate": "primary rules: above 125,000 "
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6937523",
+            "kalshi_id": "KXPAYROLLS-26DEC-T100000",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "25000",
+              "resolution_source_family": "bls.gov",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4,
+                "clock": "08:30",
+                "zone": "ET"
+              },
+              "evidence": {
+                "observation_clock": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "observation_date": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "predicate": "title: less than 25k",
+                "resolution_source": "https://www.bls.gov/bls/newsrels.htm"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "measurement"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "100000",
+              "observation": {},
+              "evidence": {
+                "predicate": "primary rules: above 100,000 "
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6937523",
+            "kalshi_id": "KXPAYROLLS-26DEC-T0",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "25000",
+              "resolution_source_family": "bls.gov",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4,
+                "clock": "08:30",
+                "zone": "ET"
+              },
+              "evidence": {
+                "observation_clock": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "observation_date": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "predicate": "title: less than 25k",
+                "resolution_source": "https://www.bls.gov/bls/newsrels.htm"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "measurement"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "0",
+              "observation": {},
+              "evidence": {
+                "predicate": "primary rules: above 0 "
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6937523",
+            "kalshi_id": "KXPAYROLLS-26NOV-T90000",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "25000",
+              "resolution_source_family": "bls.gov",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4,
+                "clock": "08:30",
+                "zone": "ET"
+              },
+              "evidence": {
+                "observation_clock": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "observation_date": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "predicate": "title: less than 25k",
+                "resolution_source": "https://www.bls.gov/bls/newsrels.htm"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "measurement"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "90000",
+              "observation": {},
+              "evidence": {
+                "predicate": "primary rules: above 90000 "
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6937523",
+            "kalshi_id": "KXPAYROLLS-26NOV-T80000",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "25000",
+              "resolution_source_family": "bls.gov",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4,
+                "clock": "08:30",
+                "zone": "ET"
+              },
+              "evidence": {
+                "observation_clock": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "observation_date": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "predicate": "title: less than 25k",
+                "resolution_source": "https://www.bls.gov/bls/newsrels.htm"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "measurement"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "80000",
+              "observation": {},
+              "evidence": {
+                "predicate": "primary rules: above 80000 "
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6937523",
+            "kalshi_id": "KXPAYROLLS-26NOV-T70000",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "25000",
+              "resolution_source_family": "bls.gov",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4,
+                "clock": "08:30",
+                "zone": "ET"
+              },
+              "evidence": {
+                "observation_clock": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "observation_date": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "predicate": "title: less than 25k",
+                "resolution_source": "https://www.bls.gov/bls/newsrels.htm"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "measurement"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "70000",
+              "observation": {},
+              "evidence": {
+                "predicate": "primary rules: above 70000 "
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6937523",
+            "kalshi_id": "KXPAYROLLS-26NOV-T60000",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "25000",
+              "resolution_source_family": "bls.gov",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4,
+                "clock": "08:30",
+                "zone": "ET"
+              },
+              "evidence": {
+                "observation_clock": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "observation_date": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "predicate": "title: less than 25k",
+                "resolution_source": "https://www.bls.gov/bls/newsrels.htm"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "measurement"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "60000",
+              "observation": {},
+              "evidence": {
+                "predicate": "primary rules: above 60000 "
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6937523",
+            "kalshi_id": "KXPAYROLLS-26NOV-T50000",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "25000",
+              "resolution_source_family": "bls.gov",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4,
+                "clock": "08:30",
+                "zone": "ET"
+              },
+              "evidence": {
+                "observation_clock": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "observation_date": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "predicate": "title: less than 25k",
+                "resolution_source": "https://www.bls.gov/bls/newsrels.htm"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "measurement"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "50000",
+              "observation": {},
+              "evidence": {
+                "predicate": "primary rules: above 50000 "
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6937523",
+            "kalshi_id": "KXPAYROLLS-26NOV-T40000",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "25000",
+              "resolution_source_family": "bls.gov",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4,
+                "clock": "08:30",
+                "zone": "ET"
+              },
+              "evidence": {
+                "observation_clock": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "observation_date": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "predicate": "title: less than 25k",
+                "resolution_source": "https://www.bls.gov/bls/newsrels.htm"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "measurement"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "40000",
+              "observation": {},
+              "evidence": {
+                "predicate": "primary rules: above 40000 "
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6937523",
+            "kalshi_id": "KXPAYROLLS-26NOV-T30000",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "25000",
+              "resolution_source_family": "bls.gov",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4,
+                "clock": "08:30",
+                "zone": "ET"
+              },
+              "evidence": {
+                "observation_clock": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "observation_date": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "predicate": "title: less than 25k",
+                "resolution_source": "https://www.bls.gov/bls/newsrels.htm"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "measurement"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "30000",
+              "observation": {},
+              "evidence": {
+                "predicate": "primary rules: above 30000 "
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          },
+          {
+            "polymarket_id": "6937523",
+            "kalshi_id": "KXPAYROLLS-26NOV-T20000",
+            "reasons": [
+              "direction",
+              "threshold"
+            ],
+            "polymarket_facts": {
+              "contract_type": "threshold",
+              "direction": "lt",
+              "lower_amount": "25000",
+              "resolution_source_family": "bls.gov",
+              "observation": {
+                "year": 2026,
+                "month": 12,
+                "day": 4,
+                "clock": "08:30",
+                "zone": "ET"
+              },
+              "evidence": {
+                "observation_clock": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "observation_date": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+                "predicate": "title: less than 25k",
+                "resolution_source": "https://www.bls.gov/bls/newsrels.htm"
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "measurement"
+              ]
+            },
+            "kalshi_facts": {
+              "contract_type": "threshold",
+              "direction": "gt",
+              "lower_amount": "20000",
+              "observation": {},
+              "evidence": {
+                "predicate": "primary rules: above 20000 "
+              },
+              "unknown_details": [
+                "subject",
+                "observation mode",
+                "resolution source",
+                "measurement",
+                "observation date",
+                "observation year",
+                "observation time/time zone"
+              ]
+            }
+          }
+        ],
+        "text_candidates": 0,
+        "rejected_pairs": 288,
+        "rejection_reasons": {
+          "contract_type": 120,
+          "direction": 168,
+          "threshold": 165
+        }
+      },
+      "surviving_pairs": 0,
+      "retained_candidates": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": {
+        "id": "retail-sales",
+        "family": "retail_sales_release",
+        "polymarket_query": "US retail sales",
+        "kalshi_series": [
+          "KXRETAIL"
+        ]
+      },
+      "polymarket_markets": 22,
+      "kalshi_markets": 0,
+      "polymarket_pages": 2,
+      "kalshi_pages": 1,
+      "unsupported_family_omitted": 0,
+      "non_yes_no_omitted": 0,
+      "outside_or_missing_reported_deadline": 6,
+      "next_search_page": 3,
+      "search_has_more": true,
+      "kalshi_series_cursors": {
+        "KXRETAIL": ""
+      },
+      "market_cap_reached": false,
+      "filters": {
+        "settlement_screened_pairs": 0,
+        "settlement_conflict_pairs": 0,
+        "settlement_unresolved_pairs": 0,
+        "compared_pairs": 0,
+        "already_tracked_pairs": 0,
+        "rejection_examples": [],
+        "text_candidates": 0,
+        "rejected_pairs": 0,
+        "rejection_reasons": {}
+      },
+      "surviving_pairs": 0,
+      "retained_candidates": 0,
+      "warnings": [
+        "Page bounds reached with more results possible; continuation is reported, not fetched automatically."
+      ],
+      "errors": []
+    }
+  ],
+  "new_review_queue": [
+    {
+      "profile_id": "gdp-releases",
+      "family": "gdp_release",
+      "draft_pair": {
+        "id": "discovered-6390711-kxgdp-27jan28-t4.0",
+        "family": "gdp_release",
+        "polymarket_id": "6390711",
+        "kalshi_ticker": "KXGDP-27JAN28-T4.0",
+        "assumed_yes_relation": "same",
+        "polymarket_event_ids": [
+          "1278505"
+        ],
+        "polymarket_question_id": "0xbd6997de99dc0adf2b5032c12100fb34e27c12f6ced98323ec2f08cc2fd39306"
+      },
+      "unparsed_detail_count": 12,
+      "comparison": {
+        "settlement_screen": {
+          "status": "needs_manual_settlement_review",
+          "scope": "Recognized API clauses only. Linked PDF terms, Additional Details, clarification completeness and full scenario review are unverified. No prices or automatic approval.",
+          "documented_matches": 0,
+          "known_conflicts": 0,
+          "unresolved_dimensions": 4,
+          "pricing_eligible": false,
+          "checks": [
+            {
+              "dimension": "cancellation",
+              "status": "unresolved",
+              "polymarket_evidence": [],
+              "kalshi_evidence": [],
+              "reason": "One or both complete policies are missing, ambiguous or unsupported. Missing information is not agreement."
+            },
+            {
+              "dimension": "missing_data_deadline",
+              "status": "unresolved",
+              "polymarket_evidence": [],
+              "kalshi_evidence": [],
+              "reason": "One or both complete policies are missing, ambiguous or unsupported. Missing information is not agreement."
+            },
+            {
+              "dimension": "revisions",
+              "status": "unresolved",
+              "polymarket_evidence": [],
+              "kalshi_evidence": [],
+              "reason": "One or both complete policies are missing, ambiguous or unsupported. Missing information is not agreement."
+            },
+            {
+              "dimension": "full_settlement_review",
+              "status": "unresolved",
+              "polymarket_evidence": null,
+              "kalshi_evidence": null,
+              "reason": "Full source documents, exception scopes, outcome mapping and scenario review have not been verified by this API screen."
+            }
+          ]
+        },
+        "status": "needs_review",
+        "text_similarity": 0.5,
+        "shared_terms": [
+          "gdp",
+          "q4",
+          "than"
+        ],
+        "polymarket": {
+          "venue": "polymarket",
+          "id": "6390711",
+          "title": "Will US GDP growth in Q4 2026 be greater than 4.0%?",
+          "event": "US GDP growth in Q4 2026?",
+          "yes_label": "Yes",
+          "no_label": "No",
+          "deadline": "2027-01-29T04:59:00Z",
+          "deadline_kind": "Gamma endDate",
+          "rules_primary": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA."
+        },
+        "kalshi": {
+          "venue": "kalshi",
+          "id": "KXGDP-27JAN28-T4.0",
+          "title": "Will **real GDP** increase by more than 4.0% in Q4 2026?",
+          "event": "KXGDP-27JAN28",
+          "yes_label": "Above 4.0%",
+          "no_label": "Above 4.0%",
+          "deadline": "2027-01-28T13:29:00Z",
+          "deadline_kind": "trading close_time",
+          "expected_expiration": "2027-01-28T18:30:00Z",
+          "latest_expiration": "2027-04-29T15:00:00Z",
+          "rules_primary": "If real GDP (as measured by the BEA’s seasonally adjusted and annualized Advance Estimate) increases by more than 4.0, then the market resolves to Yes.",
+          "rules_secondary": "The market will close at 8:29 AM on the day of the expected release of the data. The market will expire at the first 10:00 AM following the release of the data for Q4 2026, or 3 months following that expected date of data release. Please note the Expiration Value is the one-decimal value published by the BEA."
+        },
+        "review_warnings": [
+          "Manual review required: text similarity does not establish contract equivalence.",
+          "YES/NO direction is unverified; confirm that both YES outcomes describe the same predicate.",
+          "Gamma endDate and Kalshi close_time have different meanings; verify event cutoff, time zone, and settlement timing.",
+          "Review resolution sources, thresholds, cancellation/postponement rules, and exceptional settlement conditions in full.",
+          "Directional or negative wording differs; outcomes may be inverted or describe different predicates.",
+          "Displayed deadlines differ; this pair is not verified for a common event window.",
+          "Polymarket resolution source is missing; consult the original contract.",
+          "Polymarket unparsed details: subject, observation mode, resolution source, measurement, observation time/time zone. Missing details are not evidence of agreement.",
+          "Kalshi unparsed details: subject, observation mode, resolution source, measurement, observation date, observation year, observation time/time zone. Missing details are not evidence of agreement."
+        ],
+        "polymarket_facts": {
+          "contract_type": "threshold",
+          "direction": "gt",
+          "lower_amount": "4",
+          "observation": {
+            "year": 2027,
+            "month": 1,
+            "day": 28
+          },
+          "evidence": {
+            "observation_date": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA.",
+            "predicate": "title: greater than 4.0"
+          },
+          "unknown_details": [
+            "subject",
+            "observation mode",
+            "resolution source",
+            "measurement",
+            "observation time/time zone"
+          ]
+        },
+        "kalshi_facts": {
+          "contract_type": "threshold",
+          "direction": "gt",
+          "lower_amount": "4",
+          "observation": {},
+          "evidence": {
+            "predicate": "YES label: Above 4.0"
+          },
+          "unknown_details": [
+            "subject",
+            "observation mode",
+            "resolution source",
+            "measurement",
+            "observation date",
+            "observation year",
+            "observation time/time zone"
+          ]
+        }
+      }
+    }
+  ],
+  "draft_shortlist": {
+    "version": 1,
+    "scope": "Automatically discovered bounded same-direction candidates (NBA team labels explicitly mapped to Kalshi YES); all require manual review. Not the approval registry.",
+    "reference_documents": [
+      {
+        "id": "polymarket-resolution",
+        "url": "https://docs.polymarket.com/concepts/resolution.md",
+        "note": "General process; does not determine every contract exception."
+      },
+      {
+        "id": "kalshi-rulebook",
+        "url": "https://kalshi-public-docs.s3.amazonaws.com/regulatory/rulebook/Kalshi%20DCM%20Rulebook%20v.1.32.docx.pdf",
+        "note": "Explicit reference version 1.32, observed on official listing November 25, 2026. Recheck the current listing manually; successful retrieval does not prove latest version."
+      }
+    ],
+    "pairs": [
+      {
+        "id": "discovered-6390711-kxgdp-27jan28-t4.0",
+        "family": "gdp_release",
+        "polymarket_id": "6390711",
+        "kalshi_ticker": "KXGDP-27JAN28-T4.0",
+        "assumed_yes_relation": "same",
+        "polymarket_event_ids": [
+          "1278505"
+        ],
+        "polymarket_question_id": "0xbd6997de99dc0adf2b5032c12100fb34e27c12f6ced98323ec2f08cc2fd39306"
+      }
+    ]
+  },
+  "collected_evidence": {
+    "mode": "read_only_rules_shortlist",
+    "scope": "Automatically discovered bounded same-direction candidates (NBA team labels explicitly mapped to Kalshi YES); all require manual review. Not the approval registry.",
+    "generated_at": "2026-12-03T22:12:31.887367Z",
+    "note": "Explicit bounded candidate list, not a full-catalog search. Rank measures documented review progress, not probability, equivalence or profit. All pairs require manual review; no prices, registry approval or trading.",
+    "reference_documents": [
+      {
+        "id": "polymarket-resolution",
+        "url": "https://docs.polymarket.com/concepts/resolution.md",
+        "note": "General process; does not determine every contract exception.",
+        "sha256": "d3f87f627f6ac6c05a19a75f51669294e84fe33b485456680a24083fac5699ab",
+        "bytes": 7196,
+        "text": "\u003e ## Documentation Index\n\u003e Fetch the complete documentation index at: https://docs.polymarket.com/llms.txt\n\u003e Use this file to discover all available pages before exploring further.\n\n# Resolution\n\n\u003e How markets are resolved and winning positions redeemed\n\nWhen the outcome of an event becomes known, the market is **resolved**. Resolution determines which outcome won, allowing holders of winning tokens to redeem them for \\$1 each. Losing tokens become worthless.\n\nPolymarket uses two **Resolution Sources**, UMA for prediction markets and Chainlink TWAP for up-down markets.\n\n## UMA-Resolved Markets\n\nPrediction markets use the **UMA Optimistic Oracle** for decentralized, permissionless resolution.\n\n![](https://mintcdn.com/polymarket-292d1b1b/FOMte3ewbG-LVy3k/images/core-concepts/resolution-lifecycle.png?fit=max\\\u0026auto=format\\\u0026n=FOMte3ewbG-LVy3k\\\u0026q=85\\\u0026s=6726569af3efd6f4fda54528c8eb0d0a)\n\n### Resolution Rules\n\nEvery market has pre-defined resolution rules that specify:\n\n* **Resolution source** — Where the outcome will be determined from (e.g., official announcements, specific websites)\n* **End date** — When the market is eligible for resolution\n* **Edge cases** — How ambiguous situations should be handled\n\n\u003e [!WARNING]\n\u003e\n\u003e Always read the resolution rules before trading. The market title describes\n\u003e the question, but the **rules** define how it resolves.\n\n**1. Proposal**\n\nAnyone can propose a resolution by:\n\n1. Selecting the winning outcome\n2. Posting a bond (typically \\$750 pUSD)\n3. Submitting the proposal to the UMA Oracle\n\nIf the proposal is correct and undisputed, the proposer receives their bond back plus a reward.\n\n\u003e [!WARNING]\n\u003e\n\u003e If you propose incorrectly or too early, you lose your entire bond. Only\n\u003e propose if you're confident in the outcome and understand the process.\n\n**2. Challenge Period**\n\nAfter a proposal, there's a **2-hour challenge period** where anyone can dispute the outcome.\n\n* **If no dispute**: The proposal is accepted and the market resolves\n* **If disputed**: A new proposal round begins. If the second proposal is also disputed, the resolution escalates to UMA's DVM (Data Verification Mechanism) for a token holder vote.\n\nThere are three possible resolution flows:\n\n1. **No dispute** — Propose then Resolve (fastest, \\~2 hours)\n2. **One dispute** — Propose, Challenge, second Propose, Resolve (second proposal accepted)\n3. **Two disputes** — Propose, Challenge, second Propose, second Challenge, Resolve via DVM vote\n\n**3. Dispute - If Challenged**\n\nTo dispute a proposal:\n\n1. Post a counter-bond (same amount as proposer, typically \\$750)\n2. The dispute triggers a new proposal round, or if already in the second round, a debate period\n\nDuring the **24-48 hour debate period**, evidence can be submitted in UMA's Discord channels (`#evidence-rationale` and `#voting-discussion`).\n\n**4. UMA Vote**\n\nAfter the debate period, UMA token holders vote on the correct outcome. The voting process takes approximately 48 hours.\n\n| Outcome | Result | Bond Distribution |\n| - | - | - |\n| **Proposer wins** | Original proposal accepted | Proposer gets bond back + half of disputer's bond |\n| **Disputer wins** | Proposal rejected, new proposal needed | Disputer gets bond back + half of proposer's bond |\n| **Too Early** | Event hasn't concluded yet | Disputer gets bond back + half of proposer's bond |\n| **Unknown/50-50** | Neither outcome applicable (rare) | Market resolves 50/50 — each token redeems for \\$0.50; disputer gets bond back + half of proposer's bond |\n\n### Last Fair Market Price\n\nSome markets' rules say that if the event cannot produce a result, such as a walkover, a cancellation or a postponement past the window in the rules, the market resolves at its **last fair market price** (LFMP) instead of Yes or No. Each token then redeems for that price, between \\$0.00 and \\$1.00. See [Last Fair Market Price](https://docs.polymarket.com/concepts/last-fair-market-price.md).\n\n### Clarifications\n\nIn rare cases, unforeseen circumstances require clarification of the rules after trading begins. Polymarket may issue an **\"Additional context\"** update that proposers and voters should consider during resolution.\n\nClarifications:\n\n* Cannot change the fundamental intent of the question\n* Are published onchain via the bulletin board contract\n* Should be considered by UMA voters when resolving disputes\n\nTo read a market's clarifications programmatically, see [Market\nClarifications](https://docs.polymarket.com/market-data/market-details.md#market-clarifications).\n\n\u003e [!TIP]\n\u003e\n\u003e If you believe a clarification is needed, request it in the [Polymarket\n\u003e Discord](https://discord.com/invite/polymarket) `#market-review` channel.\n\n### Resolution Timeline\n\n| Phase | Duration |\n| - | - |\n| Challenge period | 2 hours |\n| Debate period (if disputed) | 24-48 hours |\n| UMA voting (if disputed) | \\~48 hours |\n\n**Undisputed resolution**: \\~2 hours after proposal\n\n**Disputed resolution**: 4-6 days total\n\nSee [Resolution Contracts](https://docs.polymarket.com/resources/contracts.md#resolution-contracts) for UMA contract addresses.\n\n## Chainlink TWAP–Resolved Up-Down Markets\n\nEach market specifies an asset pair, a start time, and a duration. For example, a market may ask whether BTC/USD moves Up or Down during a specific one-hour window. The TWAP at the start sets the **price to beat**. When the duration ends, the TWAP at that time sets the **final price**. Both values come from the same **Chainlink TWAP stream**. A **time-weighted average price (TWAP)** represents an asset's average price over a defined lookback window.\n\n![](https://mintcdn.com/polymarket-292d1b1b/_aswwXEhQSghbFEe/images/core-concepts/chainlink-twap-resolution.png?fit=max\\\u0026auto=format\\\u0026n=_aswwXEhQSghbFEe\\\u0026q=85\\\u0026s=1a7a30851b1155e88dbf05322a395a41)\n\n### How Resolution Works\n\nThe market resolves **Up** when the final price is **equal to or greater** than the price to beat, and **Down** when it is **lower**. Because the inputs and comparison are fixed, the same observations always produce the same result without UMA's proposal-and-dispute process.\n\n## After Resolution\n\nOnce a market resolves:\n\n* **Trading stops** — You can no longer buy or sell tokens for this market\n* **Winning tokens** become redeemable for \\$1.00 each\n* **Losing tokens** become worthless (\\$0.00)\n* **Markets that resolve at a price** (50-50 or [last fair market price](https://docs.polymarket.com/concepts/last-fair-market-price.md)): each token redeems for that price\n\n## Resources\n\n* [UMA Oracle Portal](https://oracle.uma.xyz/) — View and interact with proposals\n* [UMA Documentation](https://docs.uma.xyz/) — Learn more about the Optimistic Oracle\n* [Chainlink TWAP Prices](https://docs.polymarket.com/market-data/chainlink-twap.md) — Learn how to access Chainlink-computed TWAP prices\n* [Chainlink TWAP Documentation](https://chain.link/article/twap-and-vwap-pricing-mechanisms) — Learn how time-weighted average pricing works\n* [Polymarket Discord](https://discord.com/invite/polymarket) — Discuss resolutions and request clarifications\n\n\nThis documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform."
+      },
+      {
+        "id": "kalshi-rulebook",
+        "url": "https://kalshi-public-docs.s3.amazonaws.com/regulatory/rulebook/Kalshi%20DCM%20Rulebook%20v.1.32.docx.pdf",
+        "note": "Explicit reference version 1.32, observed on official listing November 25, 2026. Recheck the current listing manually; successful retrieval does not prove latest version.",
+        "sha256": "707a90e23a59821cf53af76e80cab4d5a02408ab6db26599a16e36b13e603259",
+        "bytes": 1890515
+      }
+    ],
+    "results": [
+      {
+        "rank": 1,
+        "pair": {
+          "id": "discovered-6390711-kxgdp-27jan28-t4.0",
+          "family": "gdp_release",
+          "polymarket_id": "6390711",
+          "kalshi_ticker": "KXGDP-27JAN28-T4.0",
+          "assumed_yes_relation": "same",
+          "polymarket_event_ids": [
+            "1278505"
+          ],
+          "polymarket_question_id": "0xbd6997de99dc0adf2b5032c12100fb34e27c12f6ced98323ec2f08cc2fd39306"
+        },
+        "status": "needs_review",
+        "evidence_fingerprint": "47b32940a02155470e7738f981d2df5c56ad6db39379d87d8df907796009bbca",
+        "current_snapshot": {
+          "polymarket": {
+            "venue": "polymarket",
+            "id": "6390711",
+            "title": "Will US GDP growth in Q4 2026 be greater than 4.0%?",
+            "event": "",
+            "yes_label": "Yes",
+            "no_label": "No",
+            "deadline": "2027-01-29T04:59:00Z",
+            "deadline_kind": "Gamma endDate",
+            "rules_primary": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA."
+          },
+          "polymarket_condition_id": "0xd2b5700c63fc04639f33041c0e635a890ec32365502e2b7c3eef80383e622235",
+          "polymarket_outcomes": [
+            {
+              "name": "Yes",
+              "asset_id": "15791869181628167495650373808119172170254873042135197751375289086261352710412"
+            },
+            {
+              "name": "No",
+              "asset_id": "61817819083564633432519406822157514605890822896832442809352743912918629069519"
+            }
+          ],
+          "kalshi": {
+            "venue": "kalshi",
+            "id": "KXGDP-27JAN28-T4.0",
+            "title": "Will **real GDP** increase by more than 4.0% in Q4 2026?",
+            "event": "KXGDP-27JAN28",
+            "yes_label": "Above 4.0%",
+            "no_label": "Above 4.0%",
+            "deadline": "2027-01-28T13:29:00Z",
+            "deadline_kind": "trading close_time",
+            "expected_expiration": "2027-01-28T18:30:00Z",
+            "latest_expiration": "2027-04-29T15:00:00Z",
+            "rules_primary": "If real GDP (as measured by the BEA’s seasonally adjusted and annualized Advance Estimate) increases by more than 4.0, then the market resolves to Yes.",
+            "rules_secondary": "The market will close at 8:29 AM on the day of the expected release of the data. The market will expire at the first 10:00 AM following the release of the data for Q4 2026, or 3 months following that expected date of data release. Please note the Expiration Value is the one-decimal value published by the BEA."
+          },
+          "kalshi_sources": {
+            "event_ticker": "KXGDP-27JAN28",
+            "series_ticker": "KXGDP",
+            "terms_url": "https://assets.kalshi.com/contract_terms/GDP.pdf",
+            "event_sources": [
+              {
+                "name": "Bureau of Economic Analysis",
+                "url": "https://www.bea.gov/data/gdp/gross-domestic-product"
+              }
+            ],
+            "series_sources": [
+              {
+                "name": "Bureau of Economic Analysis",
+                "url": "https://www.bea.gov/data/gdp/gross-domestic-product"
+              }
+            ]
+          },
+          "terms_sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7"
+        },
+        "clarifications": [
+          {
+            "filter": "market_id",
+            "id": "6390711",
+            "offset": 0,
+            "records": [],
+            "has_more_possible": false
+          },
+          {
+            "filter": "event_id",
+            "id": "1278505",
+            "offset": 0,
+            "records": [],
+            "has_more_possible": false
+          },
+          {
+            "filter": "question_id",
+            "id": "0xbd6997de99dc0adf2b5032c12100fb34e27c12f6ced98323ec2f08cc2fd39306",
+            "offset": 0,
+            "records": [],
+            "has_more_possible": false
+          }
+        ],
+        "checks": [
+          {
+            "dimension": "event_definition",
+            "verdict": "unresolved",
+            "reason": "No current source-backed manual interpretation recorded.",
+            "evidence": []
+          },
+          {
+            "dimension": "outcome_mapping",
+            "verdict": "unresolved",
+            "reason": "No current source-backed manual interpretation recorded.",
+            "evidence": []
+          },
+          {
+            "dimension": "resolution_source",
+            "verdict": "unresolved",
+            "reason": "No current source-backed manual interpretation recorded.",
+            "evidence": []
+          },
+          {
+            "dimension": "event_cutoff",
+            "verdict": "unresolved",
+            "reason": "No current source-backed manual interpretation recorded.",
+            "evidence": []
+          },
+          {
+            "dimension": "cancellation",
+            "verdict": "unresolved",
+            "reason": "No current source-backed manual interpretation recorded.",
+            "evidence": []
+          },
+          {
+            "dimension": "postponement",
+            "verdict": "unresolved",
+            "reason": "No current source-backed manual interpretation recorded.",
+            "evidence": []
+          },
+          {
+            "dimension": "revisions",
+            "verdict": "unresolved",
+            "reason": "No current source-backed manual interpretation recorded.",
+            "evidence": []
+          },
+          {
+            "dimension": "disputed_outcome",
+            "verdict": "unresolved",
+            "reason": "No current source-backed manual interpretation recorded.",
+            "evidence": []
+          }
+        ],
+        "aligned_review_dimensions": 0,
+        "conflicting_review_dimensions": 0,
+        "unresolved_review_dimensions": 8,
+        "collection_errors": [],
+        "warnings": [
+          "YES relation is a supplied hypothesis; evidence excerpts are manual interpretations, not semantic proof.",
+          "Reference URLs are explicit selections; successful retrieval does not verify the latest rulebook version or completeness of public notices.",
+          "PDFs are identified by URL and hash; their excerpts require manual transcription review. Full binding terms are linked in the snapshot.",
+          "Kalshi Additional Details are not completely represented by API rules_secondary; inspect the market page separately."
+        ]
+      }
+    ]
+  },
+  "incomplete": true
+}

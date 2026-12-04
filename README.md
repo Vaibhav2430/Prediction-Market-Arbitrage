@@ -840,3 +840,52 @@ For unemployment, the last available month and a later November print can fall
 on different sides of 3.8%, breaking the ordinary inverted mapping. Revision
 and discretionary-review cases remain unresolved; no overall floor is asserted.
 No approval registry, pricing, order books or trading behavior is changed.
+
+
+### Early settlement screening in discovery
+
+Discovery now screens supported API rule clauses before selecting its top review
+candidates. The JSON `settlement_screen` separates `known_conflict`,
+`documented_match` and `unresolved` checks for cancellation, missing-data
+fallback/deadline policies and revisions. Recognized policy differences exclude
+a candidate from the new queue; unknown or unsupported wording remains visible
+and never counts as agreement. Different trigger types are not compared as if
+they described the same missing-result scenario. Revision exclusion after
+Expiration does not prove inclusion before Expiration and therefore stays
+unresolved against a first-release policy unless inclusion is explicit.
+
+Supported clauses are deliberately narrow. Examples, exceptions, negated
+contexts and multiple recognized policies remain unresolved. Only primary and
+secondary API rules are parsed; titles and trading close times do not establish
+settlement policies. Linked PDFs, Additional Details, clarification completeness
+and full scenario coverage remain a mandatory manual-review gap. This screen
+always reports `pricing_eligible: false`, including when all three narrow policies
+match; it never approves a registry entry or initiates price requests.
+
+Candidates with more documented policy matches rank ahead of text similarity,
+both before the per-profile top-50 cap and in the final review queue. Text and
+structural filters still apply. Output reports settlement rejections separately
+from unresolved pairs; counters cover text/structure survivors, not every raw
+cross-pair. At most 20 settlement rejection examples retain source excerpts.
+A high-priority candidate is an efficient review target, not a verified hedge.
+
+A separate additional-profile manifest selects verified Kalshi GDP, payroll and
+retail-sales series without expanding the default scan:
+
+```sh
+go run ./cmd/discover -profiles data/discovery-additional-families.json -pages 2 -events 3 -max-markets 100 -horizon 2160h -top 5
+# Full bounded scan, rules, unknowns and continuation:
+go run ./cmd/discover -profiles data/discovery-additional-families.json -pages 2 -events 3 -max-markets 100 -horizon 2160h -top 5 -format json
+```
+
+The saved December 3, 2026 run in `reports/settlement-discovery-scan.json` sampled
+13 Polymarket/9 Kalshi GDP markets, 12/32 payroll markets and 22/0 retail-sales
+markets inside the reported-deadline window. One GDP wording candidate survived:
+Polymarket `6390711` / Kalshi `KXGDP-27JAN28-T4.0`, both about Q4 2026 growth above
+4.0%. It has zero documented settlement-policy matches and four unresolved
+dimensions (including full review); it is not approved or price eligible.
+Detailed public evidence was collected successfully. Retail-sales search hit the
+page bound, so the report is incomplete and cannot establish absence of matches.
+Series-selection provenance is saved in `reports/settlement-discovery-series.json`.
+The new economic families use generic structural recognition: unparsed period,
+measurement, source and threshold details must still be checked manually.

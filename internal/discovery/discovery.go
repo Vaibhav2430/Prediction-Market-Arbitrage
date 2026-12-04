@@ -134,7 +134,7 @@ func inWindow(c matching.Contract, o Options) bool {
 	return e == nil && !t.Before(o.Now) && !t.After(o.Now.Add(o.Horizon))
 }
 func Discover(ctx context.Context, cfg Config, tracked shortlist.Config, gamma Gamma, kal Kalshi, o Options) (Report, error) {
-	r := Report{Mode: "read_only_bounded_discovery", GeneratedAt: o.Now.UTC(), WindowStart: o.Now.UTC(), WindowEnd: o.Now.Add(o.Horizon).UTC(), Note: "Pattern-based same-direction screening (NBA uses explicit team-outcome mapping), not equivalence or a full-catalog search. Date window filters platform-reported deadlines, not proven event cutoffs. Unknown facts remain unresolved; inverted equivalents and lower-ranked/unsampled markets may be missed. No pricing, approval, registry changes or trading.", Samples: []Sample{}, Queue: []Candidate{}}
+	r := Report{Mode: "read_only_bounded_discovery", GeneratedAt: o.Now.UTC(), WindowStart: o.Now.UTC(), WindowEnd: o.Now.Add(o.Horizon).UTC(), Note: "Pattern-based same-direction screening (NBA uses explicit team-outcome mapping), not equivalence or a full-catalog search. Date window filters platform-reported deadlines, not proven event cutoffs. Narrow API settlement clauses are screened before ranking: known conflicts are excluded; documented matches get review priority. Full settlement review is always required before pricing. Unknown facts remain unresolved; inverted equivalents and lower-ranked/unsampled markets may be missed. No pricing, approval, registry changes or trading.", Samples: []Sample{}, Queue: []Candidate{}}
 	if e := o.Validate(); e != nil {
 		return r, e
 	}
@@ -270,7 +270,7 @@ func Discover(ctx context.Context, cfg Config, tracked shortlist.Config, gamma G
 		}
 		sample.PolymarketMarkets = len(ps)
 		sample.KalshiMarkets = len(ks)
-		candidates, total, stats, e := matching.FindDetailed(ctx, ps, ks, matching.Options{Threshold: o.Threshold, Top: 50, TrackedPairs: already, RulesFirst: true})
+		candidates, total, stats, e := matching.FindDetailed(ctx, ps, ks, matching.Options{Threshold: o.Threshold, Top: 50, TrackedPairs: already, RulesFirst: true, SettlementFirst: true})
 		sample.Filters = stats
 		sample.SurvivingPairs = total
 		sample.RetainedCandidates = len(candidates)
@@ -278,7 +278,7 @@ func Discover(ctx context.Context, cfg Config, tracked shortlist.Config, gamma G
 			sample.Errors = append(sample.Errors, "matching: "+e.Error())
 		}
 		if total > len(candidates) {
-			sample.Warnings = append(sample.Warnings, "Retained only the top 50 textual survivors in this profile; lower-ranked candidates may be omitted before review-priority ordering.")
+			sample.Warnings = append(sample.Warnings, "Retained only the top 50 settlement-prioritized survivors in this profile; lower-ranked candidates may be omitted. Documented policy matches rank ahead of text similarity; unknowns remain unresolved.")
 		}
 		if sample.Capped {
 			sample.Warnings = append(sample.Warnings, "Market cap reached; continuation can omit the remainder of the capped page. Narrow or expand the profile deliberately.")
@@ -350,6 +350,15 @@ func unique(ids []string) []string {
 	return out
 }
 func better(a, b Candidate) bool {
+	x, y := a.Comparison.Settlement, b.Comparison.Settlement
+	if x != nil && y != nil {
+		if x.Matches != y.Matches {
+			return x.Matches > y.Matches
+		}
+		if x.Unknown != y.Unknown {
+			return x.Unknown < y.Unknown
+		}
+	}
 	if a.UnknownDetails != b.UnknownDetails {
 		return a.UnknownDetails < b.UnknownDetails
 	}

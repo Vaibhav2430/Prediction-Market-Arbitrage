@@ -1,0 +1,25 @@
+{
+  "source": "https://api.elections.kalshi.com/trade-api/v2/series?category=Economics",
+  "verified_at": "2026-12-03T22:12:29.076752Z",
+  "selected_series": [
+    {
+      "ticker": "KXGDP",
+      "title": "US GDP growth",
+      "category": "Economics",
+      "contract_terms_url": "https://assets.kalshi.com/contract_terms/GDP.pdf"
+    },
+    {
+      "ticker": "KXPAYROLLS",
+      "title": "Jobs numbers",
+      "category": "Economics",
+      "contract_terms_url": "https://assets.kalshi.com/contract_terms/PAYROLLS.pdf"
+    },
+    {
+      "ticker": "KXRETAIL",
+      "title": "Retail sales growth",
+      "category": "Economics",
+      "contract_terms_url": "https://assets.kalshi.com/contract_terms/RETAIL.pdf"
+    }
+  ],
+  "note": "Metadata verifies series identity only, not open-market availability or equivalent rules."
+}

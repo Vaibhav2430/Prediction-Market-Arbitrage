@@ -215,3 +215,18 @@ func TestNBADiscoveryRetainsMappedTeamAssetsAndSkipsProps(t *testing.T) {
 		t.Fatal(r, e)
 	}
 }
+
+func TestDiscoverySettlementConflictExcludedUnknownRetained(t *testing.T) {
+	cfg, tracked, g, k, o := fixture()
+	g.page.Markets[0].Description = "If the event is canceled, this market will resolve to 50-50."
+	k.page.Markets[0].RulesPrimary = "If the event is canceled, this market will resolve to a fair price."
+	r, err := Discover(context.Background(), cfg, tracked, g, k, o)
+	if err != nil || len(r.Queue) != 0 || r.Draft != nil || r.Samples[0].Filters.SettlementConflicts != 1 {
+		t.Fatal(r, err)
+	}
+	k.page.Markets[0].RulesPrimary = "Cancellation rules not provided in this response."
+	r, err = Discover(context.Background(), cfg, tracked, g, k, o)
+	if err != nil || len(r.Queue) != 1 || r.Queue[0].Comparison.Settlement.Unknown != 4 || r.Queue[0].Comparison.Settlement.PricingEligible || r.Draft.Pairs[0].Review != nil {
+		t.Fatal(r, err)
+	}
+}

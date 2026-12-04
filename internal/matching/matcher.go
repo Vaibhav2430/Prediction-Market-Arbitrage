@@ -51,14 +51,15 @@ func FromKalshi(m kalshi.Market) Contract {
 }
 
 type Candidate struct {
-	Status          string   `json:"status"`
-	Similarity      float64  `json:"text_similarity"`
-	SharedTerms     []string `json:"shared_terms"`
-	Polymarket      Contract `json:"polymarket"`
-	Kalshi          Contract `json:"kalshi"`
-	Warnings        []string `json:"review_warnings"`
-	PolymarketFacts Facts    `json:"polymarket_facts"`
-	KalshiFacts     Facts    `json:"kalshi_facts"`
+	Settlement      *SettlementScreen `json:"settlement_screen,omitempty"`
+	Status          string            `json:"status"`
+	Similarity      float64           `json:"text_similarity"`
+	SharedTerms     []string          `json:"shared_terms"`
+	Polymarket      Contract          `json:"polymarket"`
+	Kalshi          Contract          `json:"kalshi"`
+	Warnings        []string          `json:"review_warnings"`
+	PolymarketFacts Facts             `json:"polymarket_facts"`
+	KalshiFacts     Facts             `json:"kalshi_facts"`
 }
 
 type Options struct {
@@ -66,8 +67,9 @@ type Options struct {
 	Top       int
 	Query     string
 	// Already tracked pairs are omitted from the new-review queue, not declared equivalent or currently conflicting.
-	TrackedPairs map[string]bool
-	RulesFirst   bool
+	TrackedPairs    map[string]bool
+	RulesFirst      bool
+	SettlementFirst bool
 }
 
 type prepared struct {
@@ -89,15 +91,24 @@ type Rejection struct {
 
 func PairKey(polyID, kalshiID string) string { return polyID + "\x00" + kalshiID }
 
+type SettlementRejection struct {
+	PolymarketID string           `json:"polymarket_id"`
+	KalshiID     string           `json:"kalshi_id"`
+	Screen       SettlementScreen `json:"settlement_screen"`
+}
 type FilterStats struct {
-	NBAIdentityPairs      int            `json:"nba_same_game_pairs,omitempty"`
-	NBAIdentityRejections []Rejection    `json:"nba_same_game_rejections,omitempty"`
-	ComparedPairs         int            `json:"compared_pairs"`
-	TrackedPairs          int            `json:"already_tracked_pairs"`
-	RejectionExamples     []Rejection    `json:"rejection_examples"`
-	TextCandidates        int            `json:"text_candidates"`
-	RejectedPairs         int            `json:"rejected_pairs"`
-	RejectionReasons      map[string]int `json:"rejection_reasons"`
+	SettlementScreened    int                   `json:"settlement_screened_pairs"`
+	SettlementConflicts   int                   `json:"settlement_conflict_pairs"`
+	SettlementUnresolved  int                   `json:"settlement_unresolved_pairs"`
+	SettlementExamples    []SettlementRejection `json:"settlement_rejection_examples,omitempty"`
+	NBAIdentityPairs      int                   `json:"nba_same_game_pairs,omitempty"`
+	NBAIdentityRejections []Rejection           `json:"nba_same_game_rejections,omitempty"`
+	ComparedPairs         int                   `json:"compared_pairs"`
+	TrackedPairs          int                   `json:"already_tracked_pairs"`
+	RejectionExamples     []Rejection           `json:"rejection_examples"`
+	TextCandidates        int                   `json:"text_candidates"`
+	RejectedPairs         int                   `json:"rejected_pairs"`
+	RejectionReasons      map[string]int        `json:"rejection_reasons"`
 }
 
 func Find(ctx context.Context, poly, kal []Contract, options Options) ([]Candidate, int, error) {
@@ -176,8 +187,31 @@ func FindDetailed(ctx context.Context, poly, kal []Contract, options Options) ([
 				recordRejection(&stats, a, b, conflicts)
 				continue
 			}
+			var screen *SettlementScreen
+			if options.SettlementFirst {
+				value := ScreenSettlement(a.contract, b.contract)
+				screen = &value
+				stats.SettlementScreened++
+				if value.Conflicts > 0 {
+					stats.SettlementConflicts++
+					reasons := []string{}
+					for _, check := range value.Checks {
+						if check.Status == "known_conflict" {
+							reasons = append(reasons, "settlement_"+check.Dimension)
+						}
+					}
+					recordRejection(&stats, a, b, reasons)
+					if len(stats.SettlementExamples) < 20 {
+						stats.SettlementExamples = append(stats.SettlementExamples, SettlementRejection{a.contract.ID, b.contract.ID, value})
+					}
+					continue
+				}
+				if value.Unknown > 0 {
+					stats.SettlementUnresolved++
+				}
+			}
 			total++
-			candidate := Candidate{Status: "needs_review", Similarity: score, SharedTerms: shared, Polymarket: a.contract, Kalshi: b.contract, PolymarketFacts: a.facts, KalshiFacts: b.facts}
+			candidate := Candidate{Settlement: screen, Status: "needs_review", Similarity: score, SharedTerms: shared, Polymarket: a.contract, Kalshi: b.contract, PolymarketFacts: a.facts, KalshiFacts: b.facts}
 			// Keep ranking memory bounded even if many pairs are similar.
 			if len(best) < options.Top {
 				best = append(best, candidate)
@@ -213,6 +247,14 @@ func FindDetailed(ctx context.Context, poly, kal []Contract, options Options) ([
 }
 
 func better(a, b Candidate) bool {
+	if a.Settlement != nil && b.Settlement != nil {
+		if a.Settlement.Matches != b.Settlement.Matches {
+			return a.Settlement.Matches > b.Settlement.Matches
+		}
+		if a.Settlement.Unknown != b.Settlement.Unknown {
+			return a.Settlement.Unknown < b.Settlement.Unknown
+		}
+	}
 	if a.Similarity != b.Similarity {
 		return a.Similarity > b.Similarity
 	}

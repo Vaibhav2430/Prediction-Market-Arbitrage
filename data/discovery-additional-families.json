@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "profiles": [
+    {"id":"gdp-releases","family":"gdp_release","polymarket_query":"US GDP growth","kalshi_series":["KXGDP"]},
+    {"id":"payroll-releases","family":"employment_release","polymarket_query":"nonfarm payrolls","kalshi_series":["KXPAYROLLS"]},
+    {"id":"retail-sales","family":"retail_sales_release","polymarket_query":"US retail sales","kalshi_series":["KXRETAIL"]}
+  ]
+}
