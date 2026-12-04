@@ -1018,7 +1018,7 @@ not a full-catalog or stable-snapshot claim. The next-offset hint describes
 catalog progress only: failed or budget-skipped books need a retry by market ID.
 
 The report summarizes priced, skipped, unavailable and positive-candidate counts.
-Priced rows sort by the lower estimated fee-treatment difference, descending,
+Priced rows sort by the lower estimated fee-treatment difference per gross pair, descending,
 using exact decimal arithmetic. Unpriced rows follow. `-top` limits detailed text
 output only; JSON and the saved report retain every evaluated market, including
 negative results and the reasons a comparison was withheld. A positive estimated
@@ -1042,3 +1042,55 @@ with insufficient top liquidity; unavailable rows were 14 missing asks and 26
 stale/invalid snapshots. These observations describe this sample only. Original
 freshness, minimum-size and fee gates remain in force; no missing quote was
 turned into a zero-cost leg or a positive estimate.
+
+
+### Coverage: automatic size, one stale-book refresh and continuation
+
+The preceding pagination work is committed separately. Coverage options remain
+opt-in; fixed `-quantity` and the default single-page behavior are preserved.
+
+```sh
+# Rerun the first bounded sample using the smallest feasible gross size:
+go run ./cmd/complete-set -limit 20 -pages 5 -max-markets 100 -max-requests 250 -auto-size -max-auto-quantity 10000 -refresh-stale -max-refreshes 20 -timeout 3m -report reports/complete-set-coverage-scan.json
+# Continue at the saved next_offset, rather than scanning the first page again:
+go run ./cmd/complete-set -resume-from reports/complete-set-coverage-scan.json -limit 20 -pages 5 -max-markets 100 -max-requests 250 -auto-size -max-auto-quantity 10000 -refresh-stale -max-refreshes 20 -timeout 3m -report reports/complete-set-coverage-next.json
+```
+
+`-auto-size` computes the smallest whole gross-share quantity meeting the existing
+minimum-size and minimum-notional requirements on both legs. It rounds required
+size upward, requires that size at both actual best asks, and respects
+`-max-auto-quantity` (default 10,000; maximum 1,000,000). It does not consume deeper
+levels, optimize profit or assume gross purchases leave equal net inventory.
+When no feasible size exists, the comparison stays withheld. In auto mode,
+`-quantity` is not the selected size; the result's `automatic_sizing` records the
+required minimum, top capacity, cap, selected size and reasoning.
+
+Because selected sizes can differ, ranking compares the lower estimated fee
+margin divided by gross quantity using exact rational arithmetic. JSON and text
+also show a per-gross-pair estimate (displayed to twelve decimal places). Neither
+this normalization nor a positive estimate verifies profit or merge eligibility.
+
+`-refresh-stale` rereads both outcome books once for a stale/invalid timestamp or
+excessive YES/NO skew. At most `-max-refreshes` markets (default 20; maximum 200)
+are retried, and each retry reserves two calls from the same `-max-requests`
+budget. There are no repeated retry loops or extra unmetered requests. An
+unchanged exchange timestamp remains stale even when local receipt is new.
+A failed refresh cannot fall back to an earlier positive estimate. Every result
+is reassessed at the final scan time, so even a refreshed quote can age out while
+later requests run. Refresh attempts and resulting priced counts are reported.
+
+`-resume-from` reads `next_offset` from a compatible complete-set JSON report,
+with a 32 MiB input bound. It cannot be combined with `-offset` or `-market-id`.
+`-offset` remains available for an explicit starting position. Continuation is
+catalog progress only; changing catalogs can still shift offsets, and old failed
+books are not automatically retried by continuing to the next page. Original
+request, age, fee, identity and settlement-review safeguards remain in force.
+
+`reports/complete-set-coverage-summary.json` compares the saved runs. The first
+100-record rerun priced 53 markets (previous fixed-size run: 10), skipped two,
+and withheld 45; its 20 refreshes produced no additional priced result. The
+continuation sampled offsets 100–199, pricing 47, skipping 21 and withholding
+32; 12 refreshes again produced no additional priced result. Neither run found
+a positive candidate. These were separate live observations, so changing prices,
+liquidity, timestamps and catalog ordering prevent a controlled causal comparison.
+Both full reports are retained alongside the compact summary.

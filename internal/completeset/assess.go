@@ -14,6 +14,10 @@ import (
 )
 
 type Result struct {
+	DifferencePerGrossPair string             `json:"estimated_difference_per_gross_pair,omitempty"`
+	Sizing                 *Sizing            `json:"automatic_sizing,omitempty"`
+	RefreshAttempts        int                `json:"refresh_attempts"`
+	StatusBeforeRefresh    string             `json:"status_before_refresh,omitempty"`
 	NegativeRisk           *bool              `json:"negative_risk"`
 	MinimumNotional        json.RawMessage    `json:"gamma_minimum_notional"`
 	FeeTakerOnly           *bool              `json:"fee_taker_only"`

@@ -28,6 +28,10 @@ type bookReader interface {
 	FetchOrderBook(context.Context, string) (models.TokenBook, error)
 }
 type options struct {
+	autoSize, refreshStale              bool
+	maxAutoQuantity                     int64
+	maxRefreshes                        int
+	resumePath                          string
 	pages, maxMarkets, maxRequests, top int
 	reportPath                          string
 	id, format                          string
@@ -42,6 +46,13 @@ type summary struct {
 	Positive    int `json:"positive_candidates_need_review"`
 }
 type report struct {
+	AutomaticSizing        bool                 `json:"automatic_sizing"`
+	MaximumAutoQuantity    int64                `json:"maximum_auto_quantity"`
+	RefreshEnabled         bool                 `json:"refresh_enabled"`
+	RefreshLimit           int                  `json:"refresh_limit"`
+	RefreshAttempts        int                  `json:"refresh_attempts"`
+	RefreshedPriced        int                  `json:"refreshed_markets_priced"`
+	ResumedFrom            string               `json:"resumed_from,omitempty"`
 	PagesFetched           int                  `json:"pages_fetched"`
 	RawRecords             int                  `json:"raw_records_seen"`
 	DuplicateMarkets       int                  `json:"duplicate_markets_omitted"`
@@ -88,6 +99,11 @@ func run(ctx context.Context, args []string, out, errOut io.Writer) error {
 	f.IntVar(&o.maxRequests, "max-requests", 250, "maximum Gamma plus individual book requests, 1..500")
 	f.IntVar(&o.top, "top", 10, "maximum detailed text rows, 1..200; JSON retains all")
 	f.StringVar(&o.reportPath, "report", "", "save the complete JSON report atomically to this path")
+	f.BoolVar(&o.autoSize, "auto-size", false, "choose the smallest feasible gross size for each market")
+	f.Int64Var(&o.maxAutoQuantity, "max-auto-quantity", 10000, "automatic sizing share cap, 1..1000000")
+	f.BoolVar(&o.refreshStale, "refresh-stale", false, "retry both books once for stale/skewed snapshots")
+	f.IntVar(&o.maxRefreshes, "max-refreshes", 20, "maximum market refreshes, 0..200; all count against request budget")
+	f.StringVar(&o.resumePath, "resume-from", "", "start at next_offset from a previous complete-set JSON report")
 	f.Int64Var(&o.quantity, "quantity", 100, "gross whole shares requested on each side, 1..1000000")
 	f.StringVar(&o.format, "format", "text", "text or json")
 	f.DurationVar(&o.timeout, "timeout", 60*time.Second, "overall read-only timeout")
@@ -99,8 +115,24 @@ func run(ctx context.Context, args []string, out, errOut io.Writer) error {
 		}
 		return e
 	}
-	if o.pages < 1 || o.pages > 10 || o.maxMarkets < 1 || o.maxMarkets > 200 || o.maxRequests < 1 || o.maxRequests > 500 || o.top < 1 || o.top > 200 || (o.id != "" && o.pages != 1) || f.NArg() != 0 || o.limit < 1 || o.limit > 20 || o.offset < 0 || o.offset > 1000000000 || o.quantity < 1 || o.quantity > 1000000 || o.timeout <= 0 || o.maxAge <= 0 || o.maxSkew <= 0 || (o.format != "text" && o.format != "json") || (o.id != "" && o.offset != 0) {
+	if o.maxAutoQuantity < 1 || o.maxAutoQuantity > 1000000 || o.maxRefreshes < 0 || o.maxRefreshes > 200 || o.pages < 1 || o.pages > 10 || o.maxMarkets < 1 || o.maxMarkets > 200 || o.maxRequests < 1 || o.maxRequests > 500 || o.top < 1 || o.top > 200 || (o.id != "" && o.pages != 1) || f.NArg() != 0 || o.limit < 1 || o.limit > 20 || o.offset < 0 || o.offset > 1000000000 || o.quantity < 1 || o.quantity > 1000000 || o.timeout <= 0 || o.maxAge <= 0 || o.maxSkew <= 0 || (o.format != "text" && o.format != "json") || (o.id != "" && o.offset != 0) {
 		return fmt.Errorf("invalid bounds, market selection, format or timeouts; see -help")
+	}
+	if o.resumePath != "" {
+		explicitOffset := false
+		f.Visit(func(v *flag.Flag) {
+			if v.Name == "offset" {
+				explicitOffset = true
+			}
+		})
+		if explicitOffset || o.id != "" {
+			return fmt.Errorf("resume-from cannot be combined with offset or market-id")
+		}
+		next, e := resumeOffset(o.resumePath)
+		if e != nil {
+			return e
+		}
+		o.offset = next
 	}
 	if o.id != "" {
 		if len(o.id) > 30 {
@@ -117,7 +149,7 @@ func run(ctx context.Context, args []string, out, errOut io.Writer) error {
 	return execute(ctx, polymarket.NewClient(), polymarket.NewBookClient(), o, out)
 }
 func execute(ctx context.Context, gamma gammaReader, books bookReader, o options, out io.Writer) error {
-	r := report{PageLimit: o.pages, MarketLimit: o.maxMarkets, RequestLimit: o.maxRequests, DisplayTop: o.top, SavedReport: o.reportPath, Mode: "read_only_same_condition_complete_set_cost_scan", Limit: o.limit, Offset: o.offset, Warnings: []string{}, Results: []completeset.Result{}, Counts: map[string]int{}, Note: "Conditional cost research only, not executable or verified arbitrage. One YES and one NO of the same condition form a nominal 1-collateral benchmark only if net balances and the applicable merge/redemption path support it. No orders, credentials, balances or position operations."}
+	r := report{AutomaticSizing: o.autoSize, MaximumAutoQuantity: o.maxAutoQuantity, RefreshEnabled: o.refreshStale, RefreshLimit: o.maxRefreshes, ResumedFrom: o.resumePath, PageLimit: o.pages, MarketLimit: o.maxMarkets, RequestLimit: o.maxRequests, DisplayTop: o.top, SavedReport: o.reportPath, Mode: "read_only_same_condition_complete_set_cost_scan", Limit: o.limit, Offset: o.offset, Warnings: []string{}, Results: []completeset.Result{}, Counts: map[string]int{}, Note: "Conditional cost research only, not executable or verified arbitrage. One YES and one NO of the same condition form a nominal 1-collateral benchmark only if net balances and the applicable merge/redemption path support it. No orders, credentials, balances or position operations."}
 
 	var markets []models.Market
 	failed := false
@@ -205,11 +237,6 @@ func execute(ctx context.Context, gamma gammaReader, books bookReader, o options
 		r.Warnings = append(r.Warnings, "Offsets count raw Gamma records, including filtered/invalid rows. Offset pagination can shift during a live scan; duplicates are omitted but coverage is not guaranteed.", "Next offset covers catalog reads only. Failed or budget-limited books must be retried by market ID. A bounded scan does not establish full-catalog absence of opportunities.")
 	}
 
-	type snapshot struct {
-		market         models.Market
-		y, n           models.TokenBook
-		status, reason string
-	}
 	captured := []snapshot{}
 	for _, m := range markets {
 		s := snapshot{market: m}
@@ -239,11 +266,49 @@ func execute(ctx context.Context, gamma gammaReader, books bookReader, o options
 		}
 		captured = append(captured, s)
 	}
+
+	// One optional retry per market, under the same request budget. A newer local
+	// receipt alone never makes an unchanged exchange timestamp fresh.
+	if o.refreshStale {
+		for i := range captured {
+			s := &captured[i]
+			if s.status != "" {
+				continue
+			}
+			value, _ := assessSnapshot(*s, o, time.Now().UTC())
+			if value.Status != "stale_or_invalid_snapshot" && value.Status != "snapshot_skew" {
+				continue
+			}
+			if r.RefreshAttempts >= o.maxRefreshes || ctx.Err() != nil {
+				break
+			}
+			if r.GammaRequests+r.BookRequests+2 > o.maxRequests {
+				r.RequestBudgetExhausted = true
+				break
+			}
+			s.beforeRefresh = value.Status
+			s.refreshes = 1
+			r.RefreshAttempts++
+			r.BookRequests += 2
+			y, n, _ := s.market.YesNoOutcomes()
+			var ey, en error
+			var wg sync.WaitGroup
+			wg.Add(2)
+			go func() { defer wg.Done(); s.y, ey = books.FetchOrderBook(ctx, y.TokenID) }()
+			go func() { defer wg.Done(); s.n, en = books.FetchOrderBook(ctx, n.TokenID) }()
+			wg.Wait()
+			if ey != nil || en != nil {
+				s.status = "book_unavailable"
+				s.reason = fmt.Sprintf("Refresh YES: %v; NO: %v", ey, en)
+				failed = true
+			}
+		}
+	}
 	r.CompletedAt = time.Now().UTC()
-	// All books are assessed at the same final time, so an early positive-looking
-	// result cannot silently age while later catalog requests are processed.
+	// Re-evaluate every row at the final time, including refreshed rows. Never
+	// carry forward an earlier positive result that aged during later requests.
 	for _, s := range captured {
-		value, e := completeset.Assess(s.market, s.y, s.n, o.quantity, r.CompletedAt, o.maxAge, o.maxSkew)
+		value, e := assessSnapshot(s, o, r.CompletedAt)
 		if e != nil {
 			value.Status, value.Reason = "invalid_quote", e.Error()
 			failed = true
@@ -251,12 +316,17 @@ func execute(ctx context.Context, gamma gammaReader, books bookReader, o options
 		if s.status != "" {
 			value.Status, value.Reason = s.status, s.reason
 		}
+		value.RefreshAttempts, value.StatusBeforeRefresh = s.refreshes, s.beforeRefresh
+		if s.refreshes > 0 && value.ConservativeDifference != "" {
+			r.RefreshedPriced++
+		}
 		r.Counts[value.Status]++
 		r.Results = append(r.Results, value)
 	}
+
 	rankAndSummarize(&r)
 	r.Incomplete = failed || r.InvalidRecords > 0 || r.RequestBudgetExhausted
-	r.Warnings = append(r.Warnings, "Gross quantity and available size refer to top-of-book shares; deeper liquidity is not consumed. Both CLOB size and Gamma minimum notional checks are enforced conservatively.", "Fees use explicit Gamma metadata, exponent 1 only, rounded upward per leg. Cash-fee and token-deduction treatments are estimates; actual fill-level rounding and net inventory must be verified.", "Rule flags only flag wording; absence is not proof that exceptions or clarifications do not exist. Complete-set merge eligibility and post-resolution payout rules are unverified.", "Quotes can move and either leg may fail to fill. Collateral parity, conversion, funding, transaction and redemption costs are excluded. No guaranteed profit.")
+	r.Warnings = append(r.Warnings, "Refreshes are bounded and preserve the exchange-age gate; refreshing local receipt does not establish freshness. Auto sizing chooses gross size, not verified net inventory. Ranked differences are normalized per gross pair when sizes vary.", "Gross quantity and available size refer to top-of-book shares; deeper liquidity is not consumed. Both CLOB size and Gamma minimum notional checks are enforced conservatively.", "Fees use explicit Gamma metadata, exponent 1 only, rounded upward per leg. Cash-fee and token-deduction treatments are estimates; actual fill-level rounding and net inventory must be verified.", "Rule flags only flag wording; absence is not proof that exceptions or clarifications do not exist. Complete-set merge eligibility and post-resolution payout rules are unverified.", "Quotes can move and either leg may fail to fill. Collateral parity, conversion, funding, transaction and redemption costs are excluded. No guaranteed profit.")
 	if o.reportPath != "" {
 		if e := saveReport(o.reportPath, r); e != nil {
 			return fmt.Errorf("save report: %w", e)
@@ -291,6 +361,15 @@ func render(out io.Writer, r report) error {
 	fmt.Fprintln(&b, "Polymarket YES + NO — read-only conditional cost scan")
 	fmt.Fprintln(&b, r.Note)
 	fmt.Fprintf(&b, "Summary: %d priced; %d skipped; %d unavailable; %d positive candidates (manual review required).\nRequests: %d Gamma + %d books / %d limit | pages: %d / %d | stop: %s\n", r.Summary.Priced, r.Summary.Skipped, r.Summary.Unavailable, r.Summary.Positive, r.GammaRequests, r.BookRequests, r.RequestLimit, r.PagesFetched, r.PageLimit, r.StopReason)
+	if r.AutomaticSizing {
+		fmt.Fprintf(&b, "Automatic sizing: smallest feasible whole-share quantity, cap %d per side.\n", r.MaximumAutoQuantity)
+	}
+	if r.RefreshEnabled {
+		fmt.Fprintf(&b, "Stale-book refreshes: %d / %d markets; %d priced after refresh.\n", r.RefreshAttempts, r.RefreshLimit, r.RefreshedPriced)
+	}
+	if r.ResumedFrom != "" {
+		fmt.Fprintf(&b, "Continued from offset %d using %s\n", r.Offset, clean(r.ResumedFrom))
+	}
 	if r.RequestBudgetExhausted {
 		fmt.Fprintln(&b, "Request budget exhausted; some catalog or outcome requests were withheld.")
 	}
@@ -309,6 +388,15 @@ func render(out io.Writer, r report) error {
 		if v.TotalEstimate != "" {
 			fmt.Fprintf(&b, "  Cash-fee estimate: %s | total estimate: %s\n  Conditional benchmark: %s | cash-fee difference: %s\n  Token-fee inventory estimate: %s balanced shares | difference: %s\n  Lower estimated difference: %s (NOT guaranteed profit)\n", v.FeeEstimate, v.TotalEstimate, v.ConditionalBenchmark, v.CashFeeDifference, v.NetBalancedShares, v.ShareFeeDifference, v.ConservativeDifference)
 		}
+		if v.DifferencePerGrossPair != "" {
+			fmt.Fprintln(&b, "  Estimated difference per gross pair:", v.DifferencePerGrossPair)
+		}
+		if v.Sizing != nil {
+			fmt.Fprintln(&b, "  Size selection:", clean(v.Sizing.Reason))
+		}
+		if v.RefreshAttempts > 0 {
+			fmt.Fprintf(&b, "  Refreshed once; previous status: %s\n", v.StatusBeforeRefresh)
+		}
 		if len(v.RuleFlags) > 0 {
 			fmt.Fprintln(&b, "  Exception wording needs review:", strings.Join(v.RuleFlags, ", "))
 		}
@@ -316,7 +404,7 @@ func render(out io.Writer, r report) error {
 	}
 	fmt.Fprintf(&b, "\n%d markets evaluated; %d invalid Gamma records skipped. No verified arbitrage conclusion.\n", len(r.Results), r.InvalidRecords)
 	if top < len(r.Results) {
-		fmt.Fprintf(&b, "Detailed rows shown: %d of %d, ranked by the lower estimated fee-treatment difference; JSON/report retains all rows.\n", top, len(r.Results))
+		fmt.Fprintf(&b, "Detailed rows shown: %d of %d, ranked by estimated difference per gross pair; JSON/report retains all rows.\n", top, len(r.Results))
 	}
 	if r.SavedReport != "" {
 		fmt.Fprintln(&b, "Saved JSON report:", clean(r.SavedReport))

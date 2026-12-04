@@ -1,0 +1,47 @@
+{
+  "mode": "read_only_coverage_comparison",
+  "baseline_report": "reports/complete-set-bounded-scan.json",
+  "baseline_summary": {
+    "priced": 10,
+    "skipped": 50,
+    "unavailable": 40,
+    "positive_candidates_need_review": 0
+  },
+  "same_starting_offset_rerun": {
+    "completed_at": "2026-12-04T01:07:26.809205Z",
+    "page_offset": 0,
+    "next_offset": 100,
+    "summary": {
+      "priced": 53,
+      "skipped": 2,
+      "unavailable": 45,
+      "positive_candidates_need_review": 0
+    },
+    "refresh_attempts": 20,
+    "refreshed_markets_priced": 0,
+    "gamma_requests": 5,
+    "order_book_requests": 240,
+    "incomplete": false
+  },
+  "continued_sample": {
+    "completed_at": "2026-12-04T01:08:28.04688Z",
+    "page_offset": 100,
+    "next_offset": 200,
+    "summary": {
+      "priced": 47,
+      "skipped": 21,
+      "unavailable": 32,
+      "positive_candidates_need_review": 0
+    },
+    "refresh_attempts": 12,
+    "refreshed_markets_priced": 0,
+    "gamma_requests": 5,
+    "order_book_requests": 224,
+    "incomplete": false
+  },
+  "notes": [
+    "This compares separate live runs; prices, liquidity and timestamps can change. It is not a controlled performance benchmark.",
+    "The first rerun uses the same catalog starting offset. The next sample starts at its saved next_offset; offset pagination cannot guarantee disjoint markets in a moving catalog.",
+    "All comparisons remain conditional; no orders, credentials, merges or verified arbitrage."
+  ]
+}

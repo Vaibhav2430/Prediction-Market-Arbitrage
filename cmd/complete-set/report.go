@@ -18,11 +18,25 @@ func rankAndSummarize(r *report) {
 		if aok != bok {
 			return aok
 		}
+		if aok {
+			if r.Results[i].Quantity > 0 {
+				a.Quo(a, big.NewRat(r.Results[i].Quantity, 1))
+			}
+			if r.Results[j].Quantity > 0 {
+				b.Quo(b, big.NewRat(r.Results[j].Quantity, 1))
+			}
+		}
 		if aok && a.Cmp(b) != 0 {
 			return a.Cmp(b) > 0
 		}
 		return r.Results[i].MarketID < r.Results[j].MarketID
 	})
+	for i := range r.Results {
+		v := &r.Results[i]
+		if n, ok := new(big.Rat).SetString(v.ConservativeDifference); ok && v.Quantity > 0 {
+			v.DifferencePerGrossPair = n.Quo(n, big.NewRat(v.Quantity, 1)).FloatString(12)
+		}
+	}
 	r.Summary = summary{}
 	for _, v := range r.Results {
 		if v.ConservativeDifference != "" {
