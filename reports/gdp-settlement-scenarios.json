@@ -1,0 +1,536 @@
+{
+  "mode": "manual_settlement_research_only",
+  "pair_id": "discovered-6390711-kxgdp-27jan28-t4.0",
+  "reviewed_at": "2026-12-04T00:26:30.303994Z",
+  "evidence_fingerprint": "47b32940a02155470e7738f981d2df5c56ad6db39379d87d8df907796009bbca",
+  "current_snapshot": {
+    "polymarket": {
+      "venue": "polymarket",
+      "id": "6390711",
+      "title": "Will US GDP growth in Q4 2026 be greater than 4.0%?",
+      "event": "",
+      "yes_label": "Yes",
+      "no_label": "No",
+      "deadline": "2027-01-29T04:59:00Z",
+      "deadline_kind": "Gamma endDate",
+      "rules_primary": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA."
+    },
+    "polymarket_condition_id": "0xd2b5700c63fc04639f33041c0e635a890ec32365502e2b7c3eef80383e622235",
+    "polymarket_outcomes": [
+      {
+        "name": "Yes",
+        "asset_id": "15791869181628167495650373808119172170254873042135197751375289086261352710412"
+      },
+      {
+        "name": "No",
+        "asset_id": "61817819083564633432519406822157514605890822896832442809352743912918629069519"
+      }
+    ],
+    "kalshi": {
+      "venue": "kalshi",
+      "id": "KXGDP-27JAN28-T4.0",
+      "title": "Will **real GDP** increase by more than 4.0% in Q4 2026?",
+      "event": "KXGDP-27JAN28",
+      "yes_label": "Above 4.0%",
+      "no_label": "Above 4.0%",
+      "deadline": "2027-01-28T13:29:00Z",
+      "deadline_kind": "trading close_time",
+      "expected_expiration": "2027-01-28T18:30:00Z",
+      "latest_expiration": "2027-04-29T15:00:00Z",
+      "rules_primary": "If real GDP (as measured by the BEA’s seasonally adjusted and annualized Advance Estimate) increases by more than 4.0, then the market resolves to Yes.",
+      "rules_secondary": "The market will close at 8:29 AM on the day of the expected release of the data. The market will expire at the first 10:00 AM following the release of the data for Q4 2026, or 3 months following that expected date of data release. Please note the Expiration Value is the one-decimal value published by the BEA."
+    },
+    "kalshi_sources": {
+      "event_ticker": "KXGDP-27JAN28",
+      "series_ticker": "KXGDP",
+      "terms_url": "https://assets.kalshi.com/contract_terms/GDP.pdf",
+      "event_sources": [
+        {
+          "name": "Bureau of Economic Analysis",
+          "url": "https://www.bea.gov/data/gdp/gross-domestic-product"
+        }
+      ],
+      "series_sources": [
+        {
+          "name": "Bureau of Economic Analysis",
+          "url": "https://www.bea.gov/data/gdp/gross-domestic-product"
+        }
+      ]
+    },
+    "terms_sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7"
+  },
+  "supplemental_event_extract_sha256": "9921c9271efa213859fd13b073d016b46b6f11e1a6c7a6b1301e9f4aabb662a4",
+  "reviewed_terms_text": "PAGE 1 GDP Scope: These rules shall apply to the contract referred to as “Will real GDP <increase/decrease> by more than <percent>?”. Underlying: The Underlying for this Contract is the seasonally adjusted annualized percent change in U.S. real gross domestic product (GDP) from the preceding quarter. Revisions to the Underlying made after Expiration will not be accounted for in determining the Expiration Value. Instructions: The data can be accessed at https://www.bea.gov/data/gdp/gross-domestic- product. The schedule for data releases can be found at https://www.bea.gov/news/schedule. These instructions on how to access the Underlying are provided for convenience only and are not part of the binding Terms and Conditions of the Contract. They may be clarified at any time. Source Agency: The Source Agency is the Bureau of Economic Analysis. Type: The type of Contract is a Binary Contract. Issuance: The Contract is intended to be issued four quarters in advance of <quarter> ending. The Exchange may list additional contracts with different <percent> levels for a given <quarter> according to changes in forecasts. Percent: Kalshi may list “Will real GDP <increase/decrease> by more than <percent>?” contracts with <percent> levels that fall within an inclusive range between a maximum value of 50% and a minimum value of 0% at consecutive increments of 0.1%. Due to the potential for variability in the Underlying, the Exchange may modify <percent> levels in response to suggestions by Members. Quarter: <quarter> refers to a quarter specified by Kalshi. Kalshi may list “Will real GDP <increase/decrease> by more than <percent>?” contracts corresponding to different statistical periods of <quarter>, ranging from Quarter 1 to Quarter 4. Payout Criterion: The Payout Criterion for contracts of the form “Will real GDP increase by more than <percent>?” encompasses the Expiration Values that are strictly greater than <percent>. The Payout Criterion for contracts of the form “Will real GDP decrease by more than <percent>?” encompasses the Expiration Values that are strictly less than negative <percent>. If no data is available on the Expiration Date at the Expiration time, then the market will pay out based on the previous quarter’s most recent estimate of GDP. PAGE 2 Minimum Tick: The Minimum Tick size for the referred Contract shall be $0.001. Position Accountability Level: The Position Accountability Level for the $1 referred Contract shall be $25,000 per Member. Last Trading Date: The Last Trading Date for the Contract will be the day of the scheduled data release for <quarter>. The Last Trading Time will be 8:29 AM ET. Settlement Date: The Settlement Date of the Contract shall be no later than the day after the Expiration Date, unless the Market Outcome is under review pursuant to Rule 7.1. Expiration Date: The latest Expiration Date of the Contract shall be three months after the scheduled data release for <quarter>. If the data is released, or the Source Agency announces that they will not release the Underlying data, expiration will be moved to an earlier date and time in accordance with Rule 7.2. Expiration time: The Expiration time of the Contract shall be 10:00 AM ET. Settlement Value: The Settlement Value for this Contract is $1.00. Expiration Value: The Expiration Value is the value of the Underlying for the statistical period of <quarter> as documented by the Source Agency on the Expiration Date at the Expiration time. Contingencies: Before Settlement, Kalshi may, at its sole discretion, initiate the Market Outcome Review Process pursuant to Rule 6.3(d) of the Rulebook. If an Expiration Value cannot be determined on the Expiration Date, Kalshi has the right to determine payouts pursuant to Rule 6.3(b) in the Rulebook.",
+  "pages_visually_reviewed": [
+    1,
+    2
+  ],
+  "sources": [
+    {
+      "id": "p-base",
+      "venue": "polymarket",
+      "field": "rules_primary",
+      "excerpt": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027."
+    },
+    {
+      "id": "p-boundary",
+      "venue": "polymarket",
+      "field": "rules_primary",
+      "excerpt": "If the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket."
+    },
+    {
+      "id": "p-first-official",
+      "venue": "polymarket",
+      "field": "rules_primary",
+      "excerpt": "If the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA."
+    },
+    {
+      "id": "p-fallback",
+      "venue": "polymarket",
+      "field": "rules_primary",
+      "excerpt": "If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA."
+    },
+    {
+      "id": "p-revisions",
+      "venue": "polymarket",
+      "field": "rules_primary",
+      "excerpt": "Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution."
+    },
+    {
+      "id": "k-predicate",
+      "venue": "kalshi",
+      "field": "rules_primary",
+      "excerpt": "If real GDP (as measured by the BEA’s seasonally adjusted and annualized Advance Estimate) increases by more than 4.0, then the market resolves to Yes."
+    },
+    {
+      "id": "k-expiration",
+      "venue": "kalshi",
+      "field": "terms",
+      "excerpt": "Expiration Date: The latest Expiration Date of the Contract shall be three months after the scheduled data release for <quarter>. If the data is released, or the Source Agency announces that they will not release the Underlying data, expiration will be moved to an earlier date and time in accordance with Rule 7.2.",
+      "document_sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7",
+      "page": 2
+    },
+    {
+      "id": "k-fallback",
+      "venue": "kalshi",
+      "field": "terms",
+      "excerpt": "If no data is available on the Expiration Date at the Expiration time, then the market will pay out based on the previous quarter’s most recent estimate of GDP.",
+      "document_sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7",
+      "page": 1
+    },
+    {
+      "id": "k-revisions",
+      "venue": "kalshi",
+      "field": "terms",
+      "excerpt": "Revisions to the Underlying made after Expiration will not be accounted for in determining the Expiration Value.",
+      "document_sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7",
+      "page": 1
+    },
+    {
+      "id": "k-review",
+      "venue": "kalshi",
+      "field": "terms",
+      "excerpt": "Contingencies: Before Settlement, Kalshi may, at its sole discretion, initiate the Market Outcome Review Process pursuant to Rule 6.3(d) of the Rulebook. If an Expiration Value cannot be determined on the Expiration Date, Kalshi has the right to determine payouts pursuant to Rule 6.3(b) in the Rulebook.",
+      "document_sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7",
+      "page": 2
+    },
+    {
+      "id": "p-event-label",
+      "venue": "polymarket",
+      "field": "event.markets[6390711].groupItemTitle",
+      "excerpt": "≥4.0%",
+      "event_extract_sha256": "9921c9271efa213859fd13b073d016b46b6f11e1a6c7a6b1301e9f4aabb662a4"
+    }
+  ],
+  "ordinary_yes_relation": "same_away_from_boundary_only",
+  "status": "blocked_settlement_conflict_and_unresolved_mapping",
+  "scenarios": [
+    {
+      "id": "ordinary-3.9",
+      "category": "ordinary_result",
+      "hypothetical_not_observed": true,
+      "conditions": "Unrevised, undisputed Q4 Advance Estimate reports 3.9%; released as scheduled; no exceptional rules triggered.",
+      "polymarket": {
+        "outcome": "no",
+        "payouts": {
+          "yes": "0.0000",
+          "no": "1.0000"
+        }
+      },
+      "kalshi": {
+        "outcome": "no",
+        "payouts": {
+          "yes": "0.0000",
+          "no": "1.0000"
+        }
+      },
+      "packages": [
+        {
+          "polymarket_leg": "YES",
+          "kalshi_leg": "NO",
+          "nominal_payout_per_one_unit_each": "1.0000"
+        },
+        {
+          "polymarket_leg": "NO",
+          "kalshi_leg": "YES",
+          "nominal_payout_per_one_unit_each": "1.0000"
+        }
+      ],
+      "status": "aligned_in_scenario",
+      "evidence_ids": [
+        "p-base",
+        "k-predicate"
+      ],
+      "reasoning": "Both the Polymarket > wording and ≥ display interpretation reject 3.9; Kalshi strict >4.0 is false."
+    },
+    {
+      "id": "ordinary-4.1",
+      "category": "ordinary_result",
+      "hypothetical_not_observed": true,
+      "conditions": "Unrevised, undisputed Q4 Advance Estimate reports 4.1%; released as scheduled; no exceptional rules triggered.",
+      "polymarket": {
+        "outcome": "yes",
+        "payouts": {
+          "yes": "1.0000",
+          "no": "0.0000"
+        }
+      },
+      "kalshi": {
+        "outcome": "yes",
+        "payouts": {
+          "yes": "1.0000",
+          "no": "0.0000"
+        }
+      },
+      "packages": [
+        {
+          "polymarket_leg": "YES",
+          "kalshi_leg": "NO",
+          "nominal_payout_per_one_unit_each": "1.0000"
+        },
+        {
+          "polymarket_leg": "NO",
+          "kalshi_leg": "YES",
+          "nominal_payout_per_one_unit_each": "1.0000"
+        }
+      ],
+      "status": "aligned_in_scenario",
+      "evidence_ids": [
+        "p-base",
+        "k-predicate"
+      ],
+      "reasoning": "Both possible Polymarket boundary interpretations and Kalshi strict >4.0 accept 4.1."
+    },
+    {
+      "id": "ordinary-exactly-4.0",
+      "category": "threshold_boundary",
+      "hypothetical_not_observed": true,
+      "conditions": "Unrevised, undisputed Q4 Advance Estimate reports exactly 4.0%.",
+      "polymarket": {
+        "outcome": "unknown",
+        "payouts": null
+      },
+      "kalshi": {
+        "outcome": "no",
+        "payouts": {
+          "yes": "0.0000",
+          "no": "1.0000"
+        }
+      },
+      "packages": [
+        {
+          "polymarket_leg": "YES",
+          "kalshi_leg": "NO",
+          "nominal_payout_per_one_unit_each": null
+        },
+        {
+          "polymarket_leg": "NO",
+          "kalshi_leg": "YES",
+          "nominal_payout_per_one_unit_each": null
+        }
+      ],
+      "status": "unresolved",
+      "evidence_ids": [
+        "p-boundary",
+        "p-event-label",
+        "k-predicate"
+      ],
+      "reasoning": "Kalshi strict >4.0 is false. Polymarket title, event label and higher-bracket rule are not silently reconciled; its exact-boundary payout remains unknown."
+    },
+    {
+      "id": "revision-after-kalshi-expiration",
+      "category": "revision",
+      "hypothetical_not_observed": true,
+      "conditions": "Advance Estimate reports 4.1%. It is revised to 3.9% only after Kalshi Expiration; no dispute, clarification or exceptional review.",
+      "polymarket": {
+        "outcome": "yes",
+        "payouts": {
+          "yes": "1.0000",
+          "no": "0.0000"
+        }
+      },
+      "kalshi": {
+        "outcome": "yes",
+        "payouts": {
+          "yes": "1.0000",
+          "no": "0.0000"
+        }
+      },
+      "packages": [
+        {
+          "polymarket_leg": "YES",
+          "kalshi_leg": "NO",
+          "nominal_payout_per_one_unit_each": "1.0000"
+        },
+        {
+          "polymarket_leg": "NO",
+          "kalshi_leg": "YES",
+          "nominal_payout_per_one_unit_each": "1.0000"
+        }
+      ],
+      "status": "aligned_in_scenario",
+      "evidence_ids": [
+        "p-revisions",
+        "k-revisions"
+      ],
+      "reasoning": "Polymarket excludes later revisions after the Advance Estimate; Kalshi excludes revisions after Expiration. This specific timing scenario aligns without establishing every revision case."
+    },
+    {
+      "id": "correction-before-kalshi-expiration",
+      "category": "revision",
+      "hypothetical_not_observed": true,
+      "conditions": "Advance Estimate reports 4.1%, then is corrected to 3.9% before Kalshi Expiration. Final correction treatment has not been clarified.",
+      "polymarket": {
+        "outcome": "yes",
+        "payouts": {
+          "yes": "1.0000",
+          "no": "0.0000"
+        }
+      },
+      "kalshi": {
+        "outcome": "unknown",
+        "payouts": null
+      },
+      "packages": [
+        {
+          "polymarket_leg": "YES",
+          "kalshi_leg": "NO",
+          "nominal_payout_per_one_unit_each": null
+        },
+        {
+          "polymarket_leg": "NO",
+          "kalshi_leg": "YES",
+          "nominal_payout_per_one_unit_each": null
+        }
+      ],
+      "status": "unresolved",
+      "evidence_ids": [
+        "p-revisions",
+        "k-revisions"
+      ],
+      "reasoning": "Polymarket explicitly ignores post-Advance-Estimate revisions; the Kalshi after-Expiration exclusion alone does not determine pre-Expiration correction treatment."
+    },
+    {
+      "id": "advance-missing-second-estimate",
+      "category": "missing_release",
+      "hypothetical_not_observed": true,
+      "conditions": "No Advance Estimate is issued. BEA first publishes an undisputed Q4 second estimate of 4.2% before Polymarket next-quarter fallback.",
+      "polymarket": {
+        "outcome": "yes",
+        "payouts": {
+          "yes": "1.0000",
+          "no": "0.0000"
+        }
+      },
+      "kalshi": {
+        "outcome": "unknown",
+        "payouts": null
+      },
+      "packages": [
+        {
+          "polymarket_leg": "YES",
+          "kalshi_leg": "NO",
+          "nominal_payout_per_one_unit_each": null
+        },
+        {
+          "polymarket_leg": "NO",
+          "kalshi_leg": "YES",
+          "nominal_payout_per_one_unit_each": null
+        }
+      ],
+      "status": "unresolved",
+      "evidence_ids": [
+        "p-first-official",
+        "k-predicate",
+        "k-expiration"
+      ],
+      "reasoning": "Polymarket explicitly accepts the first official Q4 figure. Kalshi Advance-Estimate predicate versus generic linked Underlying terms is not reconciled for a missing Advance Estimate."
+    },
+    {
+      "id": "no-q4-estimate-by-polymarket-cutoff",
+      "category": "late_release",
+      "hypothetical_not_observed": true,
+      "conditions": "No Q4 estimate exists by Polymarket next-quarter fallback. Its most recent previous figure is unambiguously 3.9%. Exact Kalshi expiration/review and its governing observation are not resolved.",
+      "polymarket": {
+        "outcome": "no",
+        "payouts": {
+          "yes": "0.0000",
+          "no": "1.0000"
+        }
+      },
+      "kalshi": {
+        "outcome": "unknown",
+        "payouts": null
+      },
+      "packages": [
+        {
+          "polymarket_leg": "YES",
+          "kalshi_leg": "NO",
+          "nominal_payout_per_one_unit_each": null
+        },
+        {
+          "polymarket_leg": "NO",
+          "kalshi_leg": "YES",
+          "nominal_payout_per_one_unit_each": null
+        }
+      ],
+      "status": "unresolved",
+      "evidence_ids": [
+        "p-fallback",
+        "k-expiration",
+        "k-fallback"
+      ],
+      "reasoning": "Given the explicit hypothetical previous figure, Polymarket resolves below either threshold interpretation. No Kalshi numeric payout is inferred from inconsistent timing fields."
+    },
+    {
+      "id": "permanently-canceled-both-fallbacks",
+      "category": "cancellation",
+      "hypothetical_not_observed": true,
+      "conditions": "BEA permanently cancels Q4 GDP data. Both platforms have passed all applicable default fallback cutoffs, use the same unambiguous previous-quarter figure of 3.9%, and invoke no discretionary review. No subsequent GDP figure is published.",
+      "polymarket": {
+        "outcome": "no",
+        "payouts": {
+          "yes": "0.0000",
+          "no": "1.0000"
+        }
+      },
+      "kalshi": {
+        "outcome": "no",
+        "payouts": {
+          "yes": "0.0000",
+          "no": "1.0000"
+        }
+      },
+      "packages": [
+        {
+          "polymarket_leg": "YES",
+          "kalshi_leg": "NO",
+          "nominal_payout_per_one_unit_each": "1.0000"
+        },
+        {
+          "polymarket_leg": "NO",
+          "kalshi_leg": "YES",
+          "nominal_payout_per_one_unit_each": "1.0000"
+        }
+      ],
+      "status": "aligned_in_scenario",
+      "evidence_ids": [
+        "p-fallback",
+        "k-fallback"
+      ],
+      "reasoning": "Under these restrictive hypothetical fallback observations, both compare a below-threshold prior-quarter value. This does not establish that the actual fallback times or chosen observations coincide."
+    },
+    {
+      "id": "release-between-possible-kalshi-cutoffs",
+      "category": "timing",
+      "hypothetical_not_observed": true,
+      "conditions": "A Q4 Advance Estimate of 4.1% appears on April 29 after a three-calendar-month January-28 cutoff but before the API latest_expiration time. It is within Polymarket next-quarter fallback date; date-only cutoff interpretation is unresolved.",
+      "polymarket": {
+        "outcome": "unknown",
+        "payouts": null
+      },
+      "kalshi": {
+        "outcome": "unknown",
+        "payouts": null
+      },
+      "packages": [
+        {
+          "polymarket_leg": "YES",
+          "kalshi_leg": "NO",
+          "nominal_payout_per_one_unit_each": null
+        },
+        {
+          "polymarket_leg": "NO",
+          "kalshi_leg": "YES",
+          "nominal_payout_per_one_unit_each": null
+        }
+      ],
+      "status": "unresolved",
+      "evidence_ids": [
+        "p-fallback",
+        "k-expiration"
+      ],
+      "reasoning": "The source timing inconsistency is not resolved by choosing the more convenient timestamp. Payouts remain withheld for this case."
+    },
+    {
+      "id": "disputed-or-indeterminate-value",
+      "category": "dispute",
+      "hypothetical_not_observed": true,
+      "conditions": "Conflicting BEA observations or exceptional review make the final governing value indeterminate before settlement.",
+      "polymarket": {
+        "outcome": "unknown",
+        "payouts": null
+      },
+      "kalshi": {
+        "outcome": "unknown",
+        "payouts": null
+      },
+      "packages": [
+        {
+          "polymarket_leg": "YES",
+          "kalshi_leg": "NO",
+          "nominal_payout_per_one_unit_each": null
+        },
+        {
+          "polymarket_leg": "NO",
+          "kalshi_leg": "YES",
+          "nominal_payout_per_one_unit_each": null
+        }
+      ],
+      "status": "unresolved",
+      "evidence_ids": [
+        "k-review",
+        "p-base"
+      ],
+      "reasoning": "Neither a dispute outcome nor a numeric discretionary settlement is supplied by this review."
+    }
+  ],
+  "scenario_counts": {
+    "aligned_in_scenario": 4,
+    "unresolved": 6
+  },
+  "conditional_boundary_branch": {
+    "condition": "If Polymarket applies its ≥4.0% event label and higher-bracket rule to an official 4.0% print, while Kalshi applies its explicit strict >4.0 predicate. This interpretation is not approved or established as the realized settlement.",
+    "polymarket_outcome": "yes",
+    "kalshi_outcome": "no",
+    "polymarket_yes_plus_kalshi_no": "2.0000",
+    "polymarket_no_plus_kalshi_yes": "0.0000",
+    "evidence_ids": [
+      "p-boundary",
+      "p-event-label",
+      "k-predicate"
+    ],
+    "hypothetical_not_observed": true,
+    "status": "conditional_conflict_not_verified_settlement"
+  },
+  "overall_payout_floor_known": false,
+  "approved": false,
+  "pricing_eligible": false,
+  "trading_performed": false,
+  "limitations": [
+    "Manual source-backed interpretation, not an executable settlement profile or exhaustive coverage.",
+    "Event bracket metadata and browser-observed text are separately archived and hashed; the standard shortlist fingerprint does not refresh those supplemental observations.",
+    "Additional Details/clarification completeness and legacy Rulebook references remain incompletely verified.",
+    "Nominal payouts assume the stated ordinary binary settlement; purchase prices, fees, collateral conversion and execution are not modeled."
+  ]
+}

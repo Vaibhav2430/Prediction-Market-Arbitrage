@@ -889,3 +889,43 @@ page bound, so the report is incomplete and cannot establish absence of matches.
 Series-selection provenance is saved in `reports/settlement-discovery-series.json`.
 The new economic families use generic structural recognition: unparsed period,
 measurement, source and threshold details must still be checked manually.
+
+
+### Q4 2026 GDP candidate review
+
+The discovery candidate Polymarket `6390711` / Kalshi `KXGDP-27JAN28-T4.0` is now
+tracked as `discovered-6390711-kxgdp-27jan28-t4.0`, preventing repeated inclusion
+in the new discovery queue. Its current evidence-backed shortlist review reports
+recognized fallback-policy conflict and leaves exact outcome mapping unresolved.
+No approval registry entry or price comparison was created.
+
+```sh
+go run ./cmd/shortlist -pair-id discovered-6390711-kxgdp-27jan28-t4.0
+```
+
+`reports/gdp-pair-review.json` records API rules, market-page observations and
+source limitations. `reports/gdp-settlement-scenarios.json` documents ten
+hypothetical cases: four aligned under their stated assumptions and six
+unresolved. These are manual research reports, not an executable settlement
+profile. Kalshi's two-page GDP terms PDF is archived in `reports/sources/`.
+The public Market Rules section was reviewed at Above 4.0%; its full-rules link
+was verified to have the same PDF digest as the series API link.
+
+Both contracts use the ordinary seasonally adjusted annualized BEA real GDP
+Advance Estimate for Q4 2026. Polymarket's title says greater than 4.0%, but its
+event bracket label is `≥4.0%` and its rule assigns a shared boundary to the
+higher bracket. Kalshi explicitly uses strict greater-than. The exact-4.0
+Polymarket payout remains unresolved. A separately labeled conditional branch
+shows $2/$0 package payouts if the inclusive Polymarket interpretation applies;
+it is not reported as a verified settlement or an actual loss.
+
+Polymarket explicitly permits a second/third estimate if the Advance Estimate is
+absent, then uses a next-quarter publication-date fallback. Kalshi has an
+Advance-Estimate predicate and an expiration-based previous-quarter fallback.
+Kalshi's three-month wording and API latest-expiration date are not silently
+reconciled; neither are pre-expiration correction treatment and legacy Rulebook
+references. No overall payout floor or equivalent-pair approval is asserted.
+Supplemental event bracket evidence is in `reports/gdp-event-boundary-evidence.json`;
+its extraction is separately hashed and is not automatically refreshed by the
+standard shortlist fingerprint. Future review must recheck it and market-page
+instructions. The earlier discovery scan is retained as historical evidence.

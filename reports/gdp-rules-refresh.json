@@ -1,0 +1,497 @@
+{
+  "mode": "read_only_rules_shortlist",
+  "scope": "Eight explicitly selected pairs: three December 2026 central-bank decisions, two November 2026 BLS releases, the pending 2028 Newsom nomination control, and two December 1, 2026 daily-temperature brackets (NYC and Chicago). Not a representative sample or full-catalog search. Also includes the explicitly reviewed Q4 2026 GDP discovery candidate. Selected 1 pair(s); family=\"\", pair-id=\"discovered-6390711-kxgdp-27jan28-t4.0\".",
+  "generated_at": "2026-12-04T00:30:57.243051Z",
+  "note": "Explicit bounded candidate list, not a full-catalog search. Rank measures documented review progress, not probability, equivalence or profit. All pairs require manual review; no prices, registry approval or trading.",
+  "reference_documents": [
+    {
+      "id": "polymarket-resolution",
+      "url": "https://docs.polymarket.com/concepts/resolution.md",
+      "note": "General process; does not determine every contract exception.",
+      "sha256": "d3f87f627f6ac6c05a19a75f51669294e84fe33b485456680a24083fac5699ab",
+      "bytes": 7196,
+      "text": "\u003e ## Documentation Index\n\u003e Fetch the complete documentation index at: https://docs.polymarket.com/llms.txt\n\u003e Use this file to discover all available pages before exploring further.\n\n# Resolution\n\n\u003e How markets are resolved and winning positions redeemed\n\nWhen the outcome of an event becomes known, the market is **resolved**. Resolution determines which outcome won, allowing holders of winning tokens to redeem them for \\$1 each. Losing tokens become worthless.\n\nPolymarket uses two **Resolution Sources**, UMA for prediction markets and Chainlink TWAP for up-down markets.\n\n## UMA-Resolved Markets\n\nPrediction markets use the **UMA Optimistic Oracle** for decentralized, permissionless resolution.\n\n![](https://mintcdn.com/polymarket-292d1b1b/FOMte3ewbG-LVy3k/images/core-concepts/resolution-lifecycle.png?fit=max\\\u0026auto=format\\\u0026n=FOMte3ewbG-LVy3k\\\u0026q=85\\\u0026s=6726569af3efd6f4fda54528c8eb0d0a)\n\n### Resolution Rules\n\nEvery market has pre-defined resolution rules that specify:\n\n* **Resolution source** — Where the outcome will be determined from (e.g., official announcements, specific websites)\n* **End date** — When the market is eligible for resolution\n* **Edge cases** — How ambiguous situations should be handled\n\n\u003e [!WARNING]\n\u003e\n\u003e Always read the resolution rules before trading. The market title describes\n\u003e the question, but the **rules** define how it resolves.\n\n**1. Proposal**\n\nAnyone can propose a resolution by:\n\n1. Selecting the winning outcome\n2. Posting a bond (typically \\$750 pUSD)\n3. Submitting the proposal to the UMA Oracle\n\nIf the proposal is correct and undisputed, the proposer receives their bond back plus a reward.\n\n\u003e [!WARNING]\n\u003e\n\u003e If you propose incorrectly or too early, you lose your entire bond. Only\n\u003e propose if you're confident in the outcome and understand the process.\n\n**2. Challenge Period**\n\nAfter a proposal, there's a **2-hour challenge period** where anyone can dispute the outcome.\n\n* **If no dispute**: The proposal is accepted and the market resolves\n* **If disputed**: A new proposal round begins. If the second proposal is also disputed, the resolution escalates to UMA's DVM (Data Verification Mechanism) for a token holder vote.\n\nThere are three possible resolution flows:\n\n1. **No dispute** — Propose then Resolve (fastest, \\~2 hours)\n2. **One dispute** — Propose, Challenge, second Propose, Resolve (second proposal accepted)\n3. **Two disputes** — Propose, Challenge, second Propose, second Challenge, Resolve via DVM vote\n\n**3. Dispute - If Challenged**\n\nTo dispute a proposal:\n\n1. Post a counter-bond (same amount as proposer, typically \\$750)\n2. The dispute triggers a new proposal round, or if already in the second round, a debate period\n\nDuring the **24-48 hour debate period**, evidence can be submitted in UMA's Discord channels (`#evidence-rationale` and `#voting-discussion`).\n\n**4. UMA Vote**\n\nAfter the debate period, UMA token holders vote on the correct outcome. The voting process takes approximately 48 hours.\n\n| Outcome | Result | Bond Distribution |\n| - | - | - |\n| **Proposer wins** | Original proposal accepted | Proposer gets bond back + half of disputer's bond |\n| **Disputer wins** | Proposal rejected, new proposal needed | Disputer gets bond back + half of proposer's bond |\n| **Too Early** | Event hasn't concluded yet | Disputer gets bond back + half of proposer's bond |\n| **Unknown/50-50** | Neither outcome applicable (rare) | Market resolves 50/50 — each token redeems for \\$0.50; disputer gets bond back + half of proposer's bond |\n\n### Last Fair Market Price\n\nSome markets' rules say that if the event cannot produce a result, such as a walkover, a cancellation or a postponement past the window in the rules, the market resolves at its **last fair market price** (LFMP) instead of Yes or No. Each token then redeems for that price, between \\$0.00 and \\$1.00. See [Last Fair Market Price](https://docs.polymarket.com/concepts/last-fair-market-price.md).\n\n### Clarifications\n\nIn rare cases, unforeseen circumstances require clarification of the rules after trading begins. Polymarket may issue an **\"Additional context\"** update that proposers and voters should consider during resolution.\n\nClarifications:\n\n* Cannot change the fundamental intent of the question\n* Are published onchain via the bulletin board contract\n* Should be considered by UMA voters when resolving disputes\n\nTo read a market's clarifications programmatically, see [Market\nClarifications](https://docs.polymarket.com/market-data/market-details.md#market-clarifications).\n\n\u003e [!TIP]\n\u003e\n\u003e If you believe a clarification is needed, request it in the [Polymarket\n\u003e Discord](https://discord.com/invite/polymarket) `#market-review` channel.\n\n### Resolution Timeline\n\n| Phase | Duration |\n| - | - |\n| Challenge period | 2 hours |\n| Debate period (if disputed) | 24-48 hours |\n| UMA voting (if disputed) | \\~48 hours |\n\n**Undisputed resolution**: \\~2 hours after proposal\n\n**Disputed resolution**: 4-6 days total\n\nSee [Resolution Contracts](https://docs.polymarket.com/resources/contracts.md#resolution-contracts) for UMA contract addresses.\n\n## Chainlink TWAP–Resolved Up-Down Markets\n\nEach market specifies an asset pair, a start time, and a duration. For example, a market may ask whether BTC/USD moves Up or Down during a specific one-hour window. The TWAP at the start sets the **price to beat**. When the duration ends, the TWAP at that time sets the **final price**. Both values come from the same **Chainlink TWAP stream**. A **time-weighted average price (TWAP)** represents an asset's average price over a defined lookback window.\n\n![](https://mintcdn.com/polymarket-292d1b1b/_aswwXEhQSghbFEe/images/core-concepts/chainlink-twap-resolution.png?fit=max\\\u0026auto=format\\\u0026n=_aswwXEhQSghbFEe\\\u0026q=85\\\u0026s=1a7a30851b1155e88dbf05322a395a41)\n\n### How Resolution Works\n\nThe market resolves **Up** when the final price is **equal to or greater** than the price to beat, and **Down** when it is **lower**. Because the inputs and comparison are fixed, the same observations always produce the same result without UMA's proposal-and-dispute process.\n\n## After Resolution\n\nOnce a market resolves:\n\n* **Trading stops** — You can no longer buy or sell tokens for this market\n* **Winning tokens** become redeemable for \\$1.00 each\n* **Losing tokens** become worthless (\\$0.00)\n* **Markets that resolve at a price** (50-50 or [last fair market price](https://docs.polymarket.com/concepts/last-fair-market-price.md)): each token redeems for that price\n\n## Resources\n\n* [UMA Oracle Portal](https://oracle.uma.xyz/) — View and interact with proposals\n* [UMA Documentation](https://docs.uma.xyz/) — Learn more about the Optimistic Oracle\n* [Chainlink TWAP Prices](https://docs.polymarket.com/market-data/chainlink-twap.md) — Learn how to access Chainlink-computed TWAP prices\n* [Chainlink TWAP Documentation](https://chain.link/article/twap-and-vwap-pricing-mechanisms) — Learn how time-weighted average pricing works\n* [Polymarket Discord](https://discord.com/invite/polymarket) — Discuss resolutions and request clarifications\n\n\nThis documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform."
+    },
+    {
+      "id": "kalshi-rulebook",
+      "url": "https://kalshi-public-docs.s3.amazonaws.com/regulatory/rulebook/Kalshi%20DCM%20Rulebook%20v.1.32.docx.pdf",
+      "note": "Explicit reference version 1.32, observed on official listing November 25, 2026. Recheck the current listing manually; successful retrieval does not prove latest version.",
+      "sha256": "707a90e23a59821cf53af76e80cab4d5a02408ab6db26599a16e36b13e603259",
+      "bytes": 1890515
+    }
+  ],
+  "results": [
+    {
+      "rank": 1,
+      "pair": {
+        "id": "discovered-6390711-kxgdp-27jan28-t4.0",
+        "family": "gdp_release",
+        "polymarket_id": "6390711",
+        "kalshi_ticker": "KXGDP-27JAN28-T4.0",
+        "assumed_yes_relation": "same",
+        "polymarket_event_ids": [
+          "1278505"
+        ],
+        "polymarket_question_id": "0xbd6997de99dc0adf2b5032c12100fb34e27c12f6ced98323ec2f08cc2fd39306",
+        "manual_review": {
+          "evidence_fingerprint": "47b32940a02155470e7738f981d2df5c56ad6db39379d87d8df907796009bbca",
+          "checks": [
+            {
+              "dimension": "event_definition",
+              "verdict": "aligned",
+              "reason": "Ordinary release identifies Q4 2026 US real GDP, seasonally adjusted annualized change from the preceding quarter, in the BEA Advance Estimate. Alignment here does not cover fallback estimates or exact-threshold classification.",
+              "evidence": [
+                {
+                  "venue": "polymarket",
+                  "field": "rules_primary",
+                  "excerpt": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027."
+                },
+                {
+                  "venue": "kalshi",
+                  "field": "rules_primary",
+                  "excerpt": "If real GDP (as measured by the BEA’s seasonally adjusted and annualized Advance Estimate) increases by more than 4.0, then the market resolves to Yes."
+                },
+                {
+                  "venue": "kalshi",
+                  "field": "rules_secondary",
+                  "excerpt": "The market will close at 8:29 AM on the day of the expected release of the data. The market will expire at the first 10:00 AM following the release of the data for Q4 2026, or 3 months following that expected date of data release. Please note the Expiration Value is the one-decimal value published by the BEA."
+                },
+                {
+                  "venue": "kalshi",
+                  "field": "terms",
+                  "excerpt": "Underlying: The Underlying for this Contract is the seasonally adjusted annualized percent change in U.S. real gross domestic product (GDP) from the preceding quarter.",
+                  "document_sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7"
+                }
+              ]
+            },
+            {
+              "dimension": "outcome_mapping",
+              "verdict": "unresolved",
+              "reason": "Polymarket title is strict \u003e4.0%, but the separately archived event groupItemTitle is ≥4.0% and the rule assigns shared boundaries to the higher bracket. Kalshi is explicitly strict \u003e4.0. The exact-4.0 outcome is not treated as a verified common predicate. Event metadata is separately hashed in the review report; it is not included in the standard shortlist fingerprint.",
+              "evidence": [
+                {
+                  "venue": "polymarket",
+                  "field": "title",
+                  "excerpt": "Will US GDP growth in Q4 2026 be greater than 4.0%?"
+                },
+                {
+                  "venue": "polymarket",
+                  "field": "rules_primary",
+                  "excerpt": "If the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket."
+                },
+                {
+                  "venue": "kalshi",
+                  "field": "rules_primary",
+                  "excerpt": "If real GDP (as measured by the BEA’s seasonally adjusted and annualized Advance Estimate) increases by more than 4.0, then the market resolves to Yes."
+                }
+              ]
+            },
+            {
+              "dimension": "resolution_source",
+              "verdict": "aligned",
+              "reason": "Both identify BEA GDP for the ordinary release. Source identity does not reconcile estimate vintage, cutoff or boundary behavior.",
+              "evidence": [
+                {
+                  "venue": "polymarket",
+                  "field": "rules_primary",
+                  "excerpt": "The GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product"
+                },
+                {
+                  "venue": "kalshi",
+                  "field": "terms",
+                  "excerpt": "Source Agency: The Source Agency is the Bureau of Economic Analysis.",
+                  "document_sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7"
+                }
+              ]
+            },
+            {
+              "dimension": "event_cutoff",
+              "verdict": "unresolved",
+              "reason": "Polymarket fallback is tied to the next quarter advance-estimate publication date. Kalshi text uses first 10:00 AM after release or three months after expected release, but latest_expiration metadata is April 29, 2027 15:00 UTC; that is not silently reconciled with January 28 plus three calendar months. The Polymarket day cutoff clock is not explicit. Do not infer a clean one-day delay counterexample from these unresolved details.",
+              "evidence": [
+                {
+                  "venue": "polymarket",
+                  "field": "rules_primary",
+                  "excerpt": "If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA."
+                },
+                {
+                  "venue": "kalshi",
+                  "field": "rules_secondary",
+                  "excerpt": "The market will close at 8:29 AM on the day of the expected release of the data. The market will expire at the first 10:00 AM following the release of the data for Q4 2026, or 3 months following that expected date of data release. Please note the Expiration Value is the one-decimal value published by the BEA."
+                },
+                {
+                  "venue": "kalshi",
+                  "field": "terms",
+                  "excerpt": "Expiration Date: The latest Expiration Date of the Contract shall be three months after the scheduled data release for \u003cquarter\u003e. If the data is released, or the Source Agency announces that they will not release the Underlying data, expiration will be moved to an earlier date and time in accordance with Rule 7.2.",
+                  "document_sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7"
+                }
+              ]
+            },
+            {
+              "dimension": "cancellation",
+              "verdict": "unresolved",
+              "reason": "Polymarket explicitly allows a second/third estimate if the advance estimate is absent. Kalshi accelerates expiration when BEA announces it will not release the Underlying. Whether cancellation of only the Advance Estimate triggers that provision, and how later estimates are treated, remains unresolved.",
+              "evidence": [
+                {
+                  "venue": "polymarket",
+                  "field": "rules_primary",
+                  "excerpt": "If the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA."
+                },
+                {
+                  "venue": "kalshi",
+                  "field": "terms",
+                  "excerpt": "Expiration Date: The latest Expiration Date of the Contract shall be three months after the scheduled data release for \u003cquarter\u003e. If the data is released, or the Source Agency announces that they will not release the Underlying data, expiration will be moved to an earlier date and time in accordance with Rule 7.2.",
+                  "document_sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7"
+                },
+                {
+                  "venue": "kalshi",
+                  "field": "terms",
+                  "excerpt": "If no data is available on the Expiration Date at the Expiration time, then the market will pay out based on the previous quarter’s most recent estimate of GDP.",
+                  "document_sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7"
+                }
+              ]
+            },
+            {
+              "dimension": "postponement",
+              "verdict": "conflict",
+              "reason": "Documented default fallback policies differ: Polymarket permits the first official Q4 figure and later falls back at the next-quarter release date; Kalshi selects the Advance Estimate in the market predicate and applies an expiration-based previous-quarter fallback. This is a recognized policy conflict for review, not a fully quantified actual payout mismatch; scope and exact timing remain unresolved.",
+              "evidence": [
+                {
+                  "venue": "polymarket",
+                  "field": "rules_primary",
+                  "excerpt": "If the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA."
+                },
+                {
+                  "venue": "polymarket",
+                  "field": "rules_primary",
+                  "excerpt": "If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA."
+                },
+                {
+                  "venue": "kalshi",
+                  "field": "rules_primary",
+                  "excerpt": "If real GDP (as measured by the BEA’s seasonally adjusted and annualized Advance Estimate) increases by more than 4.0, then the market resolves to Yes."
+                },
+                {
+                  "venue": "kalshi",
+                  "field": "terms",
+                  "excerpt": "If no data is available on the Expiration Date at the Expiration time, then the market will pay out based on the previous quarter’s most recent estimate of GDP.",
+                  "document_sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7"
+                },
+                {
+                  "venue": "kalshi",
+                  "field": "terms",
+                  "excerpt": "Expiration Date: The latest Expiration Date of the Contract shall be three months after the scheduled data release for \u003cquarter\u003e. If the data is released, or the Source Agency announces that they will not release the Underlying data, expiration will be moved to an earlier date and time in accordance with Rule 7.2.",
+                  "document_sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7"
+                }
+              ]
+            },
+            {
+              "dimension": "revisions",
+              "verdict": "unresolved",
+              "reason": "Polymarket expressly fixes the advance-estimate vintage. Kalshi excludes revisions after Expiration, which does not alone prove that a pre-Expiration correction changes settlement. No corrected-print payout is invented.",
+              "evidence": [
+                {
+                  "venue": "polymarket",
+                  "field": "rules_primary",
+                  "excerpt": "Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution."
+                },
+                {
+                  "venue": "kalshi",
+                  "field": "terms",
+                  "excerpt": "Revisions to the Underlying made after Expiration will not be accounted for in determining the Expiration Value.",
+                  "document_sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7"
+                }
+              ]
+            },
+            {
+              "dimension": "disputed_outcome",
+              "verdict": "unresolved",
+              "reason": "No common treatment for disputed or indeterminate observations has been verified. Linked Kalshi terms retain legacy Rule 6.3 references alongside a Rule 7.1 settlement exception; these references are recorded without asserting a current-rulebook reconciliation.",
+              "evidence": [
+                {
+                  "venue": "kalshi",
+                  "field": "terms",
+                  "excerpt": "Contingencies: Before Settlement, Kalshi may, at its sole discretion, initiate the Market Outcome Review Process pursuant to Rule 6.3(d) of the Rulebook. If an Expiration Value cannot be determined on the Expiration Date, Kalshi has the right to determine payouts pursuant to Rule 6.3(b) in the Rulebook.",
+                  "document_sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "status": "recognized_conflict",
+      "evidence_fingerprint": "47b32940a02155470e7738f981d2df5c56ad6db39379d87d8df907796009bbca",
+      "current_snapshot": {
+        "polymarket": {
+          "venue": "polymarket",
+          "id": "6390711",
+          "title": "Will US GDP growth in Q4 2026 be greater than 4.0%?",
+          "event": "",
+          "yes_label": "Yes",
+          "no_label": "No",
+          "deadline": "2027-01-29T04:59:00Z",
+          "deadline_kind": "Gamma endDate",
+          "rules_primary": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA."
+        },
+        "polymarket_condition_id": "0xd2b5700c63fc04639f33041c0e635a890ec32365502e2b7c3eef80383e622235",
+        "polymarket_outcomes": [
+          {
+            "name": "Yes",
+            "asset_id": "15791869181628167495650373808119172170254873042135197751375289086261352710412"
+          },
+          {
+            "name": "No",
+            "asset_id": "61817819083564633432519406822157514605890822896832442809352743912918629069519"
+          }
+        ],
+        "kalshi": {
+          "venue": "kalshi",
+          "id": "KXGDP-27JAN28-T4.0",
+          "title": "Will **real GDP** increase by more than 4.0% in Q4 2026?",
+          "event": "KXGDP-27JAN28",
+          "yes_label": "Above 4.0%",
+          "no_label": "Above 4.0%",
+          "deadline": "2027-01-28T13:29:00Z",
+          "deadline_kind": "trading close_time",
+          "expected_expiration": "2027-01-28T18:30:00Z",
+          "latest_expiration": "2027-04-29T15:00:00Z",
+          "rules_primary": "If real GDP (as measured by the BEA’s seasonally adjusted and annualized Advance Estimate) increases by more than 4.0, then the market resolves to Yes.",
+          "rules_secondary": "The market will close at 8:29 AM on the day of the expected release of the data. The market will expire at the first 10:00 AM following the release of the data for Q4 2026, or 3 months following that expected date of data release. Please note the Expiration Value is the one-decimal value published by the BEA."
+        },
+        "kalshi_sources": {
+          "event_ticker": "KXGDP-27JAN28",
+          "series_ticker": "KXGDP",
+          "terms_url": "https://assets.kalshi.com/contract_terms/GDP.pdf",
+          "event_sources": [
+            {
+              "name": "Bureau of Economic Analysis",
+              "url": "https://www.bea.gov/data/gdp/gross-domestic-product"
+            }
+          ],
+          "series_sources": [
+            {
+              "name": "Bureau of Economic Analysis",
+              "url": "https://www.bea.gov/data/gdp/gross-domestic-product"
+            }
+          ]
+        },
+        "terms_sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7"
+      },
+      "clarifications": [
+        {
+          "filter": "market_id",
+          "id": "6390711",
+          "offset": 0,
+          "records": [],
+          "has_more_possible": false
+        },
+        {
+          "filter": "event_id",
+          "id": "1278505",
+          "offset": 0,
+          "records": [],
+          "has_more_possible": false
+        },
+        {
+          "filter": "question_id",
+          "id": "0xbd6997de99dc0adf2b5032c12100fb34e27c12f6ced98323ec2f08cc2fd39306",
+          "offset": 0,
+          "records": [],
+          "has_more_possible": false
+        }
+      ],
+      "checks": [
+        {
+          "dimension": "event_definition",
+          "verdict": "aligned",
+          "reason": "Ordinary release identifies Q4 2026 US real GDP, seasonally adjusted annualized change from the preceding quarter, in the BEA Advance Estimate. Alignment here does not cover fallback estimates or exact-threshold classification.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027."
+            },
+            {
+              "venue": "kalshi",
+              "field": "rules_primary",
+              "excerpt": "If real GDP (as measured by the BEA’s seasonally adjusted and annualized Advance Estimate) increases by more than 4.0, then the market resolves to Yes."
+            },
+            {
+              "venue": "kalshi",
+              "field": "rules_secondary",
+              "excerpt": "The market will close at 8:29 AM on the day of the expected release of the data. The market will expire at the first 10:00 AM following the release of the data for Q4 2026, or 3 months following that expected date of data release. Please note the Expiration Value is the one-decimal value published by the BEA."
+            },
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "Underlying: The Underlying for this Contract is the seasonally adjusted annualized percent change in U.S. real gross domestic product (GDP) from the preceding quarter.",
+              "document_sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7"
+            }
+          ]
+        },
+        {
+          "dimension": "outcome_mapping",
+          "verdict": "unresolved",
+          "reason": "Polymarket title is strict \u003e4.0%, but the separately archived event groupItemTitle is ≥4.0% and the rule assigns shared boundaries to the higher bracket. Kalshi is explicitly strict \u003e4.0. The exact-4.0 outcome is not treated as a verified common predicate. Event metadata is separately hashed in the review report; it is not included in the standard shortlist fingerprint.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "title",
+              "excerpt": "Will US GDP growth in Q4 2026 be greater than 4.0%?"
+            },
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "If the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket."
+            },
+            {
+              "venue": "kalshi",
+              "field": "rules_primary",
+              "excerpt": "If real GDP (as measured by the BEA’s seasonally adjusted and annualized Advance Estimate) increases by more than 4.0, then the market resolves to Yes."
+            }
+          ]
+        },
+        {
+          "dimension": "resolution_source",
+          "verdict": "aligned",
+          "reason": "Both identify BEA GDP for the ordinary release. Source identity does not reconcile estimate vintage, cutoff or boundary behavior.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "The GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product"
+            },
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "Source Agency: The Source Agency is the Bureau of Economic Analysis.",
+              "document_sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7"
+            }
+          ]
+        },
+        {
+          "dimension": "event_cutoff",
+          "verdict": "unresolved",
+          "reason": "Polymarket fallback is tied to the next quarter advance-estimate publication date. Kalshi text uses first 10:00 AM after release or three months after expected release, but latest_expiration metadata is April 29, 2027 15:00 UTC; that is not silently reconciled with January 28 plus three calendar months. The Polymarket day cutoff clock is not explicit. Do not infer a clean one-day delay counterexample from these unresolved details.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA."
+            },
+            {
+              "venue": "kalshi",
+              "field": "rules_secondary",
+              "excerpt": "The market will close at 8:29 AM on the day of the expected release of the data. The market will expire at the first 10:00 AM following the release of the data for Q4 2026, or 3 months following that expected date of data release. Please note the Expiration Value is the one-decimal value published by the BEA."
+            },
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "Expiration Date: The latest Expiration Date of the Contract shall be three months after the scheduled data release for \u003cquarter\u003e. If the data is released, or the Source Agency announces that they will not release the Underlying data, expiration will be moved to an earlier date and time in accordance with Rule 7.2.",
+              "document_sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7"
+            }
+          ]
+        },
+        {
+          "dimension": "cancellation",
+          "verdict": "unresolved",
+          "reason": "Polymarket explicitly allows a second/third estimate if the advance estimate is absent. Kalshi accelerates expiration when BEA announces it will not release the Underlying. Whether cancellation of only the Advance Estimate triggers that provision, and how later estimates are treated, remains unresolved.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "If the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA."
+            },
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "Expiration Date: The latest Expiration Date of the Contract shall be three months after the scheduled data release for \u003cquarter\u003e. If the data is released, or the Source Agency announces that they will not release the Underlying data, expiration will be moved to an earlier date and time in accordance with Rule 7.2.",
+              "document_sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7"
+            },
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "If no data is available on the Expiration Date at the Expiration time, then the market will pay out based on the previous quarter’s most recent estimate of GDP.",
+              "document_sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7"
+            }
+          ]
+        },
+        {
+          "dimension": "postponement",
+          "verdict": "conflict",
+          "reason": "Documented default fallback policies differ: Polymarket permits the first official Q4 figure and later falls back at the next-quarter release date; Kalshi selects the Advance Estimate in the market predicate and applies an expiration-based previous-quarter fallback. This is a recognized policy conflict for review, not a fully quantified actual payout mismatch; scope and exact timing remain unresolved.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "If the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the ‘second’ or ‘third’ estimate, etc.), as reported by the BEA."
+            },
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA."
+            },
+            {
+              "venue": "kalshi",
+              "field": "rules_primary",
+              "excerpt": "If real GDP (as measured by the BEA’s seasonally adjusted and annualized Advance Estimate) increases by more than 4.0, then the market resolves to Yes."
+            },
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "If no data is available on the Expiration Date at the Expiration time, then the market will pay out based on the previous quarter’s most recent estimate of GDP.",
+              "document_sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7"
+            },
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "Expiration Date: The latest Expiration Date of the Contract shall be three months after the scheduled data release for \u003cquarter\u003e. If the data is released, or the Source Agency announces that they will not release the Underlying data, expiration will be moved to an earlier date and time in accordance with Rule 7.2.",
+              "document_sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7"
+            }
+          ]
+        },
+        {
+          "dimension": "revisions",
+          "verdict": "unresolved",
+          "reason": "Polymarket expressly fixes the advance-estimate vintage. Kalshi excludes revisions after Expiration, which does not alone prove that a pre-Expiration correction changes settlement. No corrected-print payout is invented.",
+          "evidence": [
+            {
+              "venue": "polymarket",
+              "field": "rules_primary",
+              "excerpt": "Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution."
+            },
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "Revisions to the Underlying made after Expiration will not be accounted for in determining the Expiration Value.",
+              "document_sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7"
+            }
+          ]
+        },
+        {
+          "dimension": "disputed_outcome",
+          "verdict": "unresolved",
+          "reason": "No common treatment for disputed or indeterminate observations has been verified. Linked Kalshi terms retain legacy Rule 6.3 references alongside a Rule 7.1 settlement exception; these references are recorded without asserting a current-rulebook reconciliation.",
+          "evidence": [
+            {
+              "venue": "kalshi",
+              "field": "terms",
+              "excerpt": "Contingencies: Before Settlement, Kalshi may, at its sole discretion, initiate the Market Outcome Review Process pursuant to Rule 6.3(d) of the Rulebook. If an Expiration Value cannot be determined on the Expiration Date, Kalshi has the right to determine payouts pursuant to Rule 6.3(b) in the Rulebook.",
+              "document_sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7"
+            }
+          ]
+        }
+      ],
+      "aligned_review_dimensions": 2,
+      "conflicting_review_dimensions": 1,
+      "unresolved_review_dimensions": 5,
+      "collection_errors": [],
+      "warnings": [
+        "YES relation is a supplied hypothesis; evidence excerpts are manual interpretations, not semantic proof.",
+        "Reference URLs are explicit selections; successful retrieval does not verify the latest rulebook version or completeness of public notices.",
+        "PDFs are identified by URL and hash; their excerpts require manual transcription review. Full binding terms are linked in the snapshot.",
+        "Kalshi Additional Details are not completely represented by API rules_secondary; inspect the market page separately."
+      ]
+    }
+  ]
+}
