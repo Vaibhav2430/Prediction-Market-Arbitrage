@@ -206,3 +206,16 @@ func TestCompleteSetMetadataIsPreserved(t *testing.T) {
 		t.Fatal(m)
 	}
 }
+
+func TestCatalogRawCountIncludesInactiveAndInvalidRows(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprint(w, `[{"id":"1","question":"Binary?","active":true,"closed":false,"outcomes":["Yes","No"]},{"id":"2","active":false,"closed":true},{"id":"3","question":"Invalid status","outcomes":["Yes","No"]}]`)
+	}))
+	defer server.Close()
+	c := NewClient()
+	c.baseURL = server.URL
+	r, e := c.FetchActiveMarkets(context.Background(), 3, 0)
+	if e != nil || r.RawRecords != 3 || len(r.Markets) != 1 || len(r.Warnings) != 1 {
+		t.Fatal(r, e)
+	}
+}

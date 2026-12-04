@@ -1,4 +1,4 @@
-// complete-set scans one bounded public Polymarket page without credentials.
+// complete-set scans bounded public Polymarket pages without credentials.
 package main
 
 import (
@@ -28,23 +28,44 @@ type bookReader interface {
 	FetchOrderBook(context.Context, string) (models.TokenBook, error)
 }
 type options struct {
-	id, format               string
-	limit, offset            int
-	quantity                 int64
-	timeout, maxAge, maxSkew time.Duration
+	pages, maxMarkets, maxRequests, top int
+	reportPath                          string
+	id, format                          string
+	limit, offset                       int
+	quantity                            int64
+	timeout, maxAge, maxSkew            time.Duration
+}
+type summary struct {
+	Priced      int `json:"priced"`
+	Skipped     int `json:"skipped"`
+	Unavailable int `json:"unavailable"`
+	Positive    int `json:"positive_candidates_need_review"`
 }
 type report struct {
-	Mode           string               `json:"mode"`
-	CompletedAt    time.Time            `json:"completed_at"`
-	Limit          int                  `json:"page_limit"`
-	Offset         int                  `json:"page_offset"`
-	NextOffset     *int                 `json:"next_offset,omitempty"`
-	Note           string               `json:"note"`
-	Warnings       []string             `json:"warnings"`
-	Results        []completeset.Result `json:"results"`
-	Counts         map[string]int       `json:"status_counts"`
-	InvalidRecords int                  `json:"invalid_records_skipped"`
-	Incomplete     bool                 `json:"incomplete"`
+	PagesFetched           int                  `json:"pages_fetched"`
+	RawRecords             int                  `json:"raw_records_seen"`
+	DuplicateMarkets       int                  `json:"duplicate_markets_omitted"`
+	GammaRequests          int                  `json:"gamma_requests"`
+	BookRequests           int                  `json:"order_book_requests"`
+	RequestLimit           int                  `json:"request_limit"`
+	MarketLimit            int                  `json:"market_limit"`
+	PageLimit              int                  `json:"maximum_pages"`
+	StopReason             string               `json:"catalog_stop_reason"`
+	RequestBudgetExhausted bool                 `json:"request_budget_exhausted"`
+	Summary                summary              `json:"summary"`
+	DisplayTop             int                  `json:"display_top"`
+	SavedReport            string               `json:"saved_report,omitempty"`
+	Mode                   string               `json:"mode"`
+	CompletedAt            time.Time            `json:"completed_at"`
+	Limit                  int                  `json:"page_limit"`
+	Offset                 int                  `json:"page_offset"`
+	NextOffset             *int                 `json:"next_offset,omitempty"`
+	Note                   string               `json:"note"`
+	Warnings               []string             `json:"warnings"`
+	Results                []completeset.Result `json:"results"`
+	Counts                 map[string]int       `json:"status_counts"`
+	InvalidRecords         int                  `json:"invalid_records_skipped"`
+	Incomplete             bool                 `json:"incomplete"`
 }
 
 func main() {
@@ -60,8 +81,13 @@ func run(ctx context.Context, args []string, out, errOut io.Writer) error {
 	f.SetOutput(errOut)
 	o := options{}
 	f.StringVar(&o.id, "market-id", "", "single active Gamma market ID instead of catalog page")
-	f.IntVar(&o.limit, "limit", 5, "one bounded catalog page, 1..20 records")
+	f.IntVar(&o.limit, "limit", 5, "catalog records per page, 1..20")
 	f.IntVar(&o.offset, "offset", 0, "Gamma record offset, 0..1000000000")
+	f.IntVar(&o.pages, "pages", 1, "maximum catalog pages, 1..10")
+	f.IntVar(&o.maxMarkets, "max-markets", 100, "maximum unique markets to evaluate, 1..200")
+	f.IntVar(&o.maxRequests, "max-requests", 250, "maximum Gamma plus individual book requests, 1..500")
+	f.IntVar(&o.top, "top", 10, "maximum detailed text rows, 1..200; JSON retains all")
+	f.StringVar(&o.reportPath, "report", "", "save the complete JSON report atomically to this path")
 	f.Int64Var(&o.quantity, "quantity", 100, "gross whole shares requested on each side, 1..1000000")
 	f.StringVar(&o.format, "format", "text", "text or json")
 	f.DurationVar(&o.timeout, "timeout", 60*time.Second, "overall read-only timeout")
@@ -73,7 +99,7 @@ func run(ctx context.Context, args []string, out, errOut io.Writer) error {
 		}
 		return e
 	}
-	if f.NArg() != 0 || o.limit < 1 || o.limit > 20 || o.offset < 0 || o.offset > 1000000000 || o.quantity < 1 || o.quantity > 1000000 || o.timeout <= 0 || o.maxAge <= 0 || o.maxSkew <= 0 || (o.format != "text" && o.format != "json") || (o.id != "" && o.offset != 0) {
+	if o.pages < 1 || o.pages > 10 || o.maxMarkets < 1 || o.maxMarkets > 200 || o.maxRequests < 1 || o.maxRequests > 500 || o.top < 1 || o.top > 200 || (o.id != "" && o.pages != 1) || f.NArg() != 0 || o.limit < 1 || o.limit > 20 || o.offset < 0 || o.offset > 1000000000 || o.quantity < 1 || o.quantity > 1000000 || o.timeout <= 0 || o.maxAge <= 0 || o.maxSkew <= 0 || (o.format != "text" && o.format != "json") || (o.id != "" && o.offset != 0) {
 		return fmt.Errorf("invalid bounds, market selection, format or timeouts; see -help")
 	}
 	if o.id != "" {
@@ -91,9 +117,12 @@ func run(ctx context.Context, args []string, out, errOut io.Writer) error {
 	return execute(ctx, polymarket.NewClient(), polymarket.NewBookClient(), o, out)
 }
 func execute(ctx context.Context, gamma gammaReader, books bookReader, o options, out io.Writer) error {
-	r := report{Mode: "read_only_same_condition_complete_set_cost_scan", Limit: o.limit, Offset: o.offset, Warnings: []string{}, Results: []completeset.Result{}, Counts: map[string]int{}, Note: "Conditional cost research only, not executable or verified arbitrage. One YES and one NO of the same condition form a nominal 1-collateral benchmark only if net balances and the applicable merge/redemption path support it. No orders, credentials, balances or position operations."}
+	r := report{PageLimit: o.pages, MarketLimit: o.maxMarkets, RequestLimit: o.maxRequests, DisplayTop: o.top, SavedReport: o.reportPath, Mode: "read_only_same_condition_complete_set_cost_scan", Limit: o.limit, Offset: o.offset, Warnings: []string{}, Results: []completeset.Result{}, Counts: map[string]int{}, Note: "Conditional cost research only, not executable or verified arbitrage. One YES and one NO of the same condition form a nominal 1-collateral benchmark only if net balances and the applicable merge/redemption path support it. No orders, credentials, balances or position operations."}
+
 	var markets []models.Market
+	failed := false
 	if o.id != "" {
+		r.GammaRequests++
 		m, e := gamma.FetchMarket(ctx, o.id)
 		if e != nil {
 			return e
@@ -102,35 +131,98 @@ func execute(ctx context.Context, gamma gammaReader, books bookReader, o options
 			return fmt.Errorf("Gamma identity mismatch")
 		}
 		markets = []models.Market{m}
+		r.RawRecords = 1
+		r.StopReason = "single_market"
 	} else {
-		page, e := gamma.FetchActiveMarkets(ctx, o.limit, o.offset)
-		if e != nil {
-			return e
+		seen := map[string]bool{}
+		offset := o.offset
+		r.StopReason = "page_limit"
+		for pageIndex := 0; pageIndex < o.pages; pageIndex++ {
+			if err := ctx.Err(); err != nil {
+				r.StopReason = "context_canceled"
+				r.Warnings = append(r.Warnings, err.Error())
+				failed = true
+				break
+			}
+			if len(markets) >= o.maxMarkets {
+				r.StopReason = "market_limit"
+				break
+			}
+			if r.GammaRequests+r.BookRequests >= o.maxRequests {
+				r.RequestBudgetExhausted = true
+				r.StopReason = "request_budget"
+				break
+			}
+			limit := o.limit
+			if remaining := o.maxMarkets - len(markets); remaining < limit {
+				limit = remaining
+			}
+			r.GammaRequests++
+			page, e := gamma.FetchActiveMarkets(ctx, limit, offset)
+			if e != nil {
+				r.StopReason = "catalog_request_failed"
+				r.Warnings = append(r.Warnings, "Gamma: "+e.Error())
+				failed = true
+				break
+			}
+			r.PagesFetched++
+			raw := page.RawRecords
+			// Fallback for injected readers written before RawRecords was introduced.
+			if minimum := len(page.Markets) + len(page.Warnings); raw < minimum {
+				raw = minimum
+			}
+			if raw > limit {
+				r.StopReason = "invalid_catalog_page"
+				r.Warnings = append(r.Warnings, "Gamma returned more records than requested; page withheld")
+				failed = true
+				break
+			}
+			r.RawRecords += raw
+			r.InvalidRecords += len(page.Warnings)
+			for _, w := range page.Warnings {
+				r.Warnings = append(r.Warnings, w.Error())
+			}
+			for _, m := range page.Markets {
+				if seen[m.ID] {
+					r.DuplicateMarkets++
+					continue
+				}
+				seen[m.ID] = true
+				markets = append(markets, m)
+			}
+			offset += raw
+			next := offset
+			r.NextOffset = &next
+			if raw < limit {
+				r.StopReason = "short_page"
+				break
+			}
+			if len(markets) >= o.maxMarkets {
+				r.StopReason = "market_limit"
+				break
+			}
 		}
-		markets = page.Markets
-		r.InvalidRecords = len(page.Warnings)
-		for _, w := range page.Warnings {
-			r.Warnings = append(r.Warnings, w.Error())
-		}
-		next := o.offset + o.limit
-		r.NextOffset = &next
-		r.Warnings = append(r.Warnings, "Next offset is a continuation hint, not proof more markets exist. This is a bounded page, not a full-catalog search.")
+		r.Warnings = append(r.Warnings, "Offsets count raw Gamma records, including filtered/invalid rows. Offset pagination can shift during a live scan; duplicates are omitted but coverage is not guaranteed.", "Next offset covers catalog reads only. Failed or budget-limited books must be retried by market ID. A bounded scan does not establish full-catalog absence of opportunities.")
 	}
+
 	type snapshot struct {
 		market         models.Market
 		y, n           models.TokenBook
 		status, reason string
 	}
 	captured := []snapshot{}
-	failed := false
 	for _, m := range markets {
 		s := snapshot{market: m}
 		s.status, s.reason = completeset.ValidateMarket(m)
 		if s.status == "" {
-			if e := ctx.Err(); e != nil {
+			if r.GammaRequests+r.BookRequests+2 > o.maxRequests {
+				s.status, s.reason = "request_budget_skipped", "Remaining request budget cannot cover both outcome books"
+				r.RequestBudgetExhausted = true
+			} else if e := ctx.Err(); e != nil {
 				s.status, s.reason = "book_unavailable", e.Error()
 				failed = true
 			} else {
+				r.BookRequests += 2
 				y, n, _ := m.YesNoOutcomes()
 				var ey, en error
 				var wg sync.WaitGroup
@@ -162,8 +254,14 @@ func execute(ctx context.Context, gamma gammaReader, books bookReader, o options
 		r.Counts[value.Status]++
 		r.Results = append(r.Results, value)
 	}
-	r.Incomplete = failed || r.InvalidRecords > 0
+	rankAndSummarize(&r)
+	r.Incomplete = failed || r.InvalidRecords > 0 || r.RequestBudgetExhausted
 	r.Warnings = append(r.Warnings, "Gross quantity and available size refer to top-of-book shares; deeper liquidity is not consumed. Both CLOB size and Gamma minimum notional checks are enforced conservatively.", "Fees use explicit Gamma metadata, exponent 1 only, rounded upward per leg. Cash-fee and token-deduction treatments are estimates; actual fill-level rounding and net inventory must be verified.", "Rule flags only flag wording; absence is not proof that exceptions or clarifications do not exist. Complete-set merge eligibility and post-resolution payout rules are unverified.", "Quotes can move and either leg may fail to fill. Collateral parity, conversion, funding, transaction and redemption costs are excluded. No guaranteed profit.")
+	if o.reportPath != "" {
+		if e := saveReport(o.reportPath, r); e != nil {
+			return fmt.Errorf("save report: %w", e)
+		}
+	}
 	var e error
 	if o.format == "json" {
 		enc := json.NewEncoder(out)
@@ -192,7 +290,15 @@ func render(out io.Writer, r report) error {
 	var b strings.Builder
 	fmt.Fprintln(&b, "Polymarket YES + NO — read-only conditional cost scan")
 	fmt.Fprintln(&b, r.Note)
-	for _, v := range r.Results {
+	fmt.Fprintf(&b, "Summary: %d priced; %d skipped; %d unavailable; %d positive candidates (manual review required).\nRequests: %d Gamma + %d books / %d limit | pages: %d / %d | stop: %s\n", r.Summary.Priced, r.Summary.Skipped, r.Summary.Unavailable, r.Summary.Positive, r.GammaRequests, r.BookRequests, r.RequestLimit, r.PagesFetched, r.PageLimit, r.StopReason)
+	if r.RequestBudgetExhausted {
+		fmt.Fprintln(&b, "Request budget exhausted; some catalog or outcome requests were withheld.")
+	}
+	top := r.DisplayTop
+	if top <= 0 || top > len(r.Results) {
+		top = len(r.Results)
+	}
+	for _, v := range r.Results[:top] {
 		fmt.Fprintf(&b, "\n%s [ID %s] — %s\n  Gross shares per side: %d | whole pairs at best asks: %d\n", clean(v.Question), clean(v.MarketID), v.Status, v.Quantity, v.Available)
 		if v.YesAsk != nil && v.NoAsk != nil {
 			fmt.Fprintf(&b, "  YES ask: %s x %s | NO ask: %s x %s\n", v.YesAsk.Price.String(), v.YesAsk.Size.String(), v.NoAsk.Price.String(), v.NoAsk.Size.String())
@@ -209,6 +315,12 @@ func render(out io.Writer, r report) error {
 		fmt.Fprintln(&b, "  Reason:", clean(v.Reason))
 	}
 	fmt.Fprintf(&b, "\n%d markets evaluated; %d invalid Gamma records skipped. No verified arbitrage conclusion.\n", len(r.Results), r.InvalidRecords)
+	if top < len(r.Results) {
+		fmt.Fprintf(&b, "Detailed rows shown: %d of %d, ranked by the lower estimated fee-treatment difference; JSON/report retains all rows.\n", top, len(r.Results))
+	}
+	if r.SavedReport != "" {
+		fmt.Fprintln(&b, "Saved JSON report:", clean(r.SavedReport))
+	}
 	if r.NextOffset != nil {
 		fmt.Fprintf(&b, "Next offset hint: %d\n", *r.NextOffset)
 	}

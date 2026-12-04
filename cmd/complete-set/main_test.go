@@ -40,7 +40,7 @@ func (b fakeBooks) FetchOrderBook(ctx context.Context, id string) (models.TokenB
 func cliFixture() (models.Market, options) {
 	yes, no := true, false
 	m := models.Market{ID: "1", Question: "Title\nwith controls", ProtocolVersion: "v1", ConditionID: "0x" + strings.Repeat("a", 64), AcceptingOrders: &yes, OrderBookEnabled: &yes, Archived: &no, NegativeRisk: &no, OrderMinNotional: json.RawMessage(`5`), FeesEnabled: &no, Outcomes: []models.Outcome{{Name: "Yes", TokenID: "11"}, {Name: "No", TokenID: "22"}}}
-	return m, options{limit: 1, quantity: 100, format: "json", maxAge: time.Minute, maxSkew: 3 * time.Second}
+	return m, options{pages: 1, maxMarkets: 100, maxRequests: 250, top: 10, limit: 1, quantity: 100, format: "json", maxAge: time.Minute, maxSkew: 3 * time.Second}
 }
 func TestCLIReportsCostWithoutApproval(t *testing.T) {
 	m, o := cliFixture()

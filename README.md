@@ -940,7 +940,8 @@ go run ./cmd/complete-set -market-id 559652 -quantity 100 -format json
 go run ./cmd/complete-set -limit 5 -offset 5 -quantity 100
 ```
 
-This command reads one Gamma page (1–20 records) or one market ID and the actual
+This command reads bounded Gamma pages (1–20 records each; one page by default)
+or one market ID and the actual
 YES and NO best asks. It never authenticates, submits orders, reads balances,
 merges positions or redeems collateral. It does not use Gamma indicative prices
 or infer an ask from the opposite bid. The default requested size is 100 gross
@@ -993,3 +994,51 @@ non-positive estimates and one market below the conservative order minimum.
 No positive candidate or verified arbitrage was found in this bounded sample.
 Funding, conversion, collateral depeg, transaction and redemption costs are
 excluded, and the two outcomes are separate snapshots with execution risk.
+
+
+### Bounded multi-page complete-set scan
+
+```sh
+go run ./cmd/complete-set -limit 20 -pages 5 -max-markets 100 -max-requests 250 -quantity 100 -top 10 -timeout 3m -report reports/complete-set-bounded-scan.json
+```
+
+The scanner supports 1–10 pages and up to 200 unique evaluated markets. Default
+behavior remains one five-record page. `-max-markets` defaults to 100;
+`-max-requests` defaults to 250 (maximum 500) and counts Gamma fetches plus each
+individual YES/NO book fetch. Both outcome requests must fit in the remaining
+budget before either starts. Pages and markets can also be capped independently.
+No credentials, orders, merge calls or price-guarantee behavior was added.
+
+Offsets advance by raw API rows, including filtered or invalid records; a page
+containing only filtered rows does not falsely terminate pagination. Duplicate
+market IDs are evaluated once. The final page is narrowed to the remaining
+market allowance, avoiding silent loss of an unprocessed page remainder. Offset
+pagination may still shift as the live catalog changes, so bounded coverage is
+not a full-catalog or stable-snapshot claim. The next-offset hint describes
+catalog progress only: failed or budget-skipped books need a retry by market ID.
+
+The report summarizes priced, skipped, unavailable and positive-candidate counts.
+Priced rows sort by the lower estimated fee-treatment difference, descending,
+using exact decimal arithmetic. Unpriced rows follow. `-top` limits detailed text
+output only; JSON and the saved report retain every evaluated market, including
+negative results and the reasons a comparison was withheld. A positive estimated
+difference still means manual review, fresh quotes and net-balance/merge-path
+verification are required; it never establishes executable arbitrage.
+
+`-report` writes a complete JSON report to the explicit path. The parent directory
+must exist. The write uses a private temporary file and atomic replacement so a
+failed write does not truncate the previous report. Successful partial results
+are saved even if a later catalog or book request fails; that run returns an
+error after printing its partial report. Intentional request-budget omissions are
+reported separately. The `incomplete` flag indicates failed requests/validation,
+invalid records or budget omissions; missing asks or stale exchange snapshots
+are separately counted as unavailable comparisons. Reaching an intentional page
+or market limit always leaves full-catalog coverage unproven.
+
+The saved 100-market run in `reports/complete-set-bounded-scan.json` used five
+Gamma requests and 200 book requests: 10 priced, 50 skipped and 40 unavailable,
+with zero positive candidates. The skipped rows were 48 below minimum and two
+with insufficient top liquidity; unavailable rows were 14 missing asks and 26
+stale/invalid snapshots. These observations describe this sample only. Original
+freshness, minimum-size and fee gates remain in force; no missing quote was
+turned into a zero-cost leg or a positive estimate.

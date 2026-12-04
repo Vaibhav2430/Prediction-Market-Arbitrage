@@ -34,8 +34,9 @@ func NewClient() *Client {
 
 // Result reports invalid records separately rather than hiding incomplete data.
 type Result struct {
-	Markets  []models.Market
-	Warnings []error
+	RawRecords int // API rows, including inactive/invalid records omitted from Markets.
+	Markets    []models.Market
+	Warnings   []error
 }
 
 // FetchActiveMarkets fetches one bounded page. Offset counts API records,
@@ -82,6 +83,7 @@ func (c *Client) FetchActiveMarkets(ctx context.Context, limit, offset int) (Res
 	if err := json.Unmarshal(body, &records); err != nil {
 		return result, fmt.Errorf("decode Gamma response: %w", err)
 	}
+	result.RawRecords = len(records)
 	for i, record := range records {
 		market, include, err := parseMarket(record)
 		if err != nil {
