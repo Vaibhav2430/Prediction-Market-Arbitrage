@@ -96,6 +96,11 @@ func (c *Client) FetchActiveMarkets(ctx context.Context, limit, offset int) (Res
 }
 
 type gammaMarket struct {
+	AcceptingOrders  *bool           `json:"acceptingOrders"`
+	OrderBookEnabled *bool           `json:"enableOrderBook"`
+	Archived         *bool           `json:"archived"`
+	NegativeRisk     *bool           `json:"negRisk"`
+	OrderMinNotional json.RawMessage `json:"orderMinSize"`
 	SportsMarketType string          `json:"sportsMarketType"`
 	ID               string          `json:"id"`
 	Question         string          `json:"question"`
@@ -114,8 +119,9 @@ type gammaMarket struct {
 	ResolutionSource string          `json:"resolutionSource"`
 	FeesEnabled      *bool           `json:"feesEnabled"`
 	FeeSchedule      *struct {
-		Rate     json.RawMessage `json:"rate"`
-		Exponent *int            `json:"exponent"`
+		Rate      json.RawMessage `json:"rate"`
+		TakerOnly *bool           `json:"takerOnly"`
+		Exponent  *int            `json:"exponent"`
 	} `json:"feeSchedule"`
 	Events []struct {
 		ID    json.RawMessage `json:"id"`
@@ -179,9 +185,13 @@ func parseMarket(record json.RawMessage) (models.Market, bool, error) {
 	if questionID.MatchString(wire.QuestionID) {
 		market.QuestionID = wire.QuestionID
 	}
+	market.ProtocolVersion = wire.Version
+	market.AcceptingOrders, market.OrderBookEnabled, market.Archived, market.NegativeRisk = wire.AcceptingOrders, wire.OrderBookEnabled, wire.Archived, wire.NegativeRisk
+	market.OrderMinNotional = wire.OrderMinNotional
 	market.FeesEnabled = wire.FeesEnabled
 	if wire.FeeSchedule != nil {
 		market.FeeRate = wire.FeeSchedule.Rate
+		market.FeeTakerOnly = wire.FeeSchedule.TakerOnly
 		market.FeeExponent = wire.FeeSchedule.Exponent
 	}
 	for _, event := range wire.Events {

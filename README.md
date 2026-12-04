@@ -929,3 +929,67 @@ Supplemental event bracket evidence is in `reports/gdp-event-boundary-evidence.j
 its extraction is separately hashed and is not automatically refreshed by the
 standard shortlist fingerprint. Future review must recheck it and market-page
 instructions. The earlier discovery scan is retained as historical evidence.
+
+### Read-only Polymarket YES/NO cost scanner
+
+```sh
+go run ./cmd/complete-set -limit 5 -quantity 100
+# One explicitly selected active market:
+go run ./cmd/complete-set -market-id 559652 -quantity 100 -format json
+# Continue a bounded catalog page:
+go run ./cmd/complete-set -limit 5 -offset 5 -quantity 100
+```
+
+This command reads one Gamma page (1–20 records) or one market ID and the actual
+YES and NO best asks. It never authenticates, submits orders, reads balances,
+merges positions or redeems collateral. It does not use Gamma indicative prices
+or infer an ask from the opposite bid. The default requested size is 100 gross
+shares per outcome; available size is the smaller whole-share capacity at the
+two best asks. Deeper levels are not consumed and fills are not guaranteed.
+
+Market readiness, explicit protocol version, condition ID, two distinct literal
+YES/NO assets and consistent negative-risk flags must be available. Standard and
+negative-risk conditions are both conditional research targets; the applicable
+adapter/Router route and actual merge eligibility are not individually verified.
+Both CLOB minimum-size fields and Gamma's documented minimum order notional are
+enforced conservatively. Each leg must pass both checks. A result below either
+minimum is withheld, rather than suggesting an order that may be rejected.
+
+Fee metadata comes from the selected market, never a category default. Fee-free
+markets need explicit `feesEnabled=false`; fee-enabled markets require an
+explicit rate, `exponent=1` and `takerOnly=true`. Missing/unsupported fees withhold
+the net comparison. The supported estimate follows the current
+[Polymarket fee formula](https://docs.polymarket.com/trading/fees.md); it rounds
+upward to five decimal places per leg. Actual fees may be split and rounded per
+fill, so this is an estimate rather than an execution-cost guarantee.
+
+The command shows the cash-fee cost estimate and separately haircuts inventory
+for a possible token-deducted buy fee. The latter benchmarks only the smaller
+estimated remaining YES/NO balance and rounds deductions up to six decimals.
+It reports the lower of these two conditional differences. This avoids assuming
+that two gross purchases necessarily leave equal net token balances. Neither
+fee treatment is asserted as verified fill accounting; unmatched residual tokens
+receive no value in the token-fee benchmark. Costs and benchmarks are denominated
+in nominal collateral units, not guaranteed redeemable USD.
+
+Polymarket documents balanced-set merges in its
+[position management guide](https://docs.polymarket.com/trading/positions/manage.md).
+The scanner uses that mechanism only as a conditional benchmark, not proof that
+each market's exceptional settlement pays $1 or that a merge can be executed.
+Cancellation, split, fair-price, void and similar wording is flagged for review;
+an absent flag does not verify the rules or the completeness of clarifications.
+No registry approval or guaranteed-arbitrage conclusion is produced, even when
+the lower estimated difference is positive (`positive_candidate_needs_review`).
+
+Both API timestamps and local receipts are checked at one final evaluation time
+after all book requests complete. Defaults are `-max-age 60s` and `-max-skew 3s`;
+missing/stale/future timestamps or excessive outcome-book skew withhold the
+comparison. Negative results, skipped markets and partial request failures remain
+visible. JSON retains original rules, fee inputs, identities and timestamped
+books. A next-offset hint is not evidence that further records exist.
+
+`reports/complete-set-scan.json` saves the five-market live smoke test: four
+non-positive estimates and one market below the conservative order minimum.
+No positive candidate or verified arbitrage was found in this bounded sample.
+Funding, conversion, collateral depeg, transaction and redemption costs are
+excluded, and the two outcomes are separate snapshots with execution risk.

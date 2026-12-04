@@ -1,0 +1,262 @@
+// Package completeset performs read-only, conditional top-of-book cost checks.
+// It does not verify token balances, merge eligibility or executable arbitrage.
+package completeset
+
+import (
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+	"math/big"
+	"strings"
+	"time"
+
+	"github.com/Vaibhav2430/Prediction-Market-Arbitrage/internal/models"
+)
+
+type Result struct {
+	NegativeRisk           *bool              `json:"negative_risk"`
+	MinimumNotional        json.RawMessage    `json:"gamma_minimum_notional"`
+	FeeTakerOnly           *bool              `json:"fee_taker_only"`
+	MarketID               string             `json:"market_id"`
+	Question               string             `json:"question"`
+	ConditionID            string             `json:"condition_id"`
+	Version                string             `json:"protocol_version"`
+	Rules                  string             `json:"rules"`
+	Status                 string             `json:"status"`
+	Reason                 string             `json:"reason"`
+	Quantity               int64              `json:"gross_shares_per_side"`
+	Available              int64              `json:"whole_pairs_at_top"`
+	YesAsk                 *models.TokenLevel `json:"yes_ask,omitempty"`
+	NoAsk                  *models.TokenLevel `json:"no_ask,omitempty"`
+	YesBook                models.TokenBook   `json:"yes_book"`
+	NoBook                 models.TokenBook   `json:"no_book"`
+	EvaluatedAt            time.Time          `json:"evaluated_at"`
+	Premium                string             `json:"gross_premium_collateral,omitempty"`
+	FeeEstimate            string             `json:"fee_estimate_collateral,omitempty"`
+	TotalEstimate          string             `json:"cash_fee_cost_estimate_collateral,omitempty"`
+	ConditionalBenchmark   string             `json:"conditional_balanced_set_benchmark,omitempty"`
+	CashFeeDifference      string             `json:"cash_fee_benchmark_minus_cost,omitempty"`
+	ShareFeeDifference     string             `json:"share_fee_benchmark_minus_cost,omitempty"`
+	ConservativeDifference string             `json:"lower_of_fee_treatment_differences,omitempty"`
+	NetBalancedShares      string             `json:"share_fee_balanced_inventory_estimate,omitempty"`
+	FeesEnabled            *bool              `json:"fees_enabled"`
+	FeeRate                json.RawMessage    `json:"fee_rate"`
+	FeeExponent            *int               `json:"fee_exponent"`
+	RuleFlags              []string           `json:"exception_wording_flags"`
+	VerifiedArbitrage      bool               `json:"verified_arbitrage"`
+}
+
+func decimal(raw json.RawMessage) (*big.Rat, error) {
+	s := strings.TrimSpace(string(raw))
+	if strings.HasPrefix(s, `"`) {
+		if err := json.Unmarshal(raw, &s); err != nil {
+			return nil, err
+		}
+	}
+	if len(s) == 0 || len(s) > 40 {
+		return nil, fmt.Errorf("missing/invalid decimal")
+	}
+	parts := strings.Split(s, ".")
+	if len(parts) > 2 || parts[0] == "" || (len(parts) == 2 && parts[1] == "") {
+		return nil, fmt.Errorf("invalid decimal")
+	}
+	if len(parts[0]) > 1 && parts[0][0] == '0' {
+		return nil, fmt.Errorf("ambiguous leading zero in decimal")
+	}
+	for _, c := range s {
+		if (c < '0' || c > '9') && c != '.' {
+			return nil, fmt.Errorf("invalid decimal")
+		}
+	}
+	v, ok := new(big.Rat).SetString(s)
+	if !ok {
+		return nil, fmt.Errorf("invalid decimal")
+	}
+	return v, nil
+}
+func feeRate(m models.Market) (*big.Rat, error) {
+	if m.FeesEnabled == nil {
+		return nil, fmt.Errorf("feesEnabled missing")
+	}
+	if !*m.FeesEnabled {
+		return new(big.Rat), nil
+	}
+	if m.FeeExponent == nil || *m.FeeExponent != 1 || m.FeeTakerOnly == nil || !*m.FeeTakerOnly {
+		return nil, fmt.Errorf("requires exponent=1 and takerOnly=true")
+	}
+	r, e := decimal(m.FeeRate)
+	if e != nil || r.Cmp(big.NewRat(1, 1)) > 0 {
+		return nil, fmt.Errorf("fee rate missing or unsupported")
+	}
+	return r, nil
+}
+func ceil(v *big.Rat, scale int64) *big.Rat {
+	x := new(big.Rat).Mul(v, big.NewRat(scale, 1))
+	n := new(big.Int).Quo(x.Num(), x.Denom())
+	if new(big.Int).Mod(x.Num(), x.Denom()).Sign() != 0 {
+		n.Add(n, big.NewInt(1))
+	}
+	return new(big.Rat).SetFrac(n, big.NewInt(scale))
+}
+func fee(q int64, p models.Price, r *big.Rat) *big.Rat {
+	x := big.NewRat(q*int64(p)*(10000-int64(p)), 100000000)
+	return ceil(x.Mul(x, r), 100000)
+}
+func validCondition(id, version string) bool {
+	if !strings.HasPrefix(id, "0x") {
+		return false
+	}
+	b, e := hex.DecodeString(id[2:])
+	if e != nil {
+		return false
+	}
+	return (version == "v1" && len(b) == 32) || (version == "v2" && len(b) == 31)
+}
+
+// Assess assumes the requested gross quantity fills at each best ask. It models
+// both collateral-fee and token-deducted buy-fee treatments and reports the lower
+// margin. Neither treatment proves actual post-fill inventory or rounding.
+func Assess(m models.Market, y, n models.TokenBook, q int64, now time.Time, maxAge, maxSkew time.Duration) (Result, error) {
+	r := Result{NegativeRisk: m.NegativeRisk, MinimumNotional: m.OrderMinNotional, FeeTakerOnly: m.FeeTakerOnly, MarketID: m.ID, Question: m.Question, ConditionID: m.ConditionID, Version: m.ProtocolVersion, Rules: m.Description, Status: "unavailable", Quantity: q, YesBook: y, NoBook: n, EvaluatedAt: now, FeesEnabled: m.FeesEnabled, FeeRate: m.FeeRate, FeeExponent: m.FeeExponent, RuleFlags: []string{}}
+	if q < 1 || q > 1000000 || now.IsZero() || maxAge <= 0 || maxSkew <= 0 {
+		return r, fmt.Errorf("invalid quantity or freshness bounds")
+	}
+	for _, word := range []string{"50-50", "50/50", "fair price", "fair market price", "cancel", "void", "refund", "abandon", "postpon"} {
+		if strings.Contains(strings.ToLower(m.Description), word) {
+			r.RuleFlags = append(r.RuleFlags, word)
+		}
+	}
+	if status, reason := ValidateMarket(m); status != "" {
+		r.Status, r.Reason = status, reason
+		return r, nil
+	}
+	yes, no, _ := m.YesNoOutcomes()
+	if y.NegativeRisk != *m.NegativeRisk || n.NegativeRisk != *m.NegativeRisk {
+		r.Status = "negative_risk_mismatch"
+		r.Reason = "Gamma and outcome books disagree about negative-risk metadata"
+		return r, nil
+	}
+
+	if y.AssetID != yes.TokenID || n.AssetID != no.TokenID || y.ConditionID != m.ConditionID || n.ConditionID != m.ConditionID {
+		r.Status = "identity_mismatch"
+		r.Reason = "Books do not match both assets of the same condition"
+		return r, nil
+	}
+	for _, b := range []models.TokenBook{y, n} {
+		if b.Timestamp.IsZero() || b.ReceivedAt.IsZero() || b.Hash == "" || now.Sub(b.Timestamp) > maxAge || now.Sub(b.ReceivedAt) > maxAge || b.Timestamp.After(now.Add(5*time.Second)) || b.ReceivedAt.After(now.Add(5*time.Second)) || b.Timestamp.After(b.ReceivedAt.Add(5*time.Second)) {
+			r.Status = "stale_or_invalid_snapshot"
+			r.Reason = "Snapshot/receipt timestamps are stale, missing or implausibly in the future"
+			return r, nil
+		}
+	}
+	skew := y.Timestamp.Sub(n.Timestamp)
+	if skew < 0 {
+		skew = -skew
+	}
+	receiptSkew := y.ReceivedAt.Sub(n.ReceivedAt)
+	if receiptSkew < 0 {
+		receiptSkew = -receiptSkew
+	}
+	if skew > maxSkew || receiptSkew > maxSkew {
+		r.Status = "snapshot_skew"
+		r.Reason = "YES/NO snapshots or local receipts are too far apart"
+		return r, nil
+	}
+	r.YesAsk, r.NoAsk = y.BestAsk(), n.BestAsk()
+	if r.YesAsk == nil || r.NoAsk == nil {
+		r.Status = "missing_ask"
+		r.Reason = "Both actual best asks are required; no price complements inferred"
+		return r, nil
+	}
+	a, b := r.YesAsk, r.NoAsk
+	for _, side := range []struct {
+		l    *models.TokenLevel
+		book models.TokenBook
+	}{{a, y}, {b, n}} {
+		if side.l.Price <= 0 || side.l.Price >= models.Dollar || side.l.Size <= 0 || side.book.TickSize <= 0 || side.book.MinOrderSize <= 0 || side.l.Price%side.book.TickSize != 0 {
+			return r, fmt.Errorf("invalid ask or trading constraint")
+		}
+	}
+	r.Available = int64(a.Size) / 1000000
+	if v := int64(b.Size) / 1000000; v < r.Available {
+		r.Available = v
+	}
+	if q > r.Available {
+		r.Status = "insufficient_top_liquidity"
+		r.Reason = "Requested gross size exceeds top-of-book capacity; deeper levels are not consumed"
+		return r, nil
+	}
+	if q*1000000 < int64(y.MinOrderSize) || q*1000000 < int64(n.MinOrderSize) {
+		r.Status = "below_minimum"
+		r.Reason = "Requested size below a CLOB minimum-size field"
+		return r, nil
+	}
+	minNotional, e := decimal(m.OrderMinNotional)
+	if e != nil || minNotional.Sign() <= 0 {
+		r.Status = "minimum_unknown"
+		r.Reason = "Gamma minimum order notional missing or unsupported"
+		return r, nil
+	}
+	yp, np := big.NewRat(q*int64(a.Price), 10000), big.NewRat(q*int64(b.Price), 10000)
+	if yp.Cmp(minNotional) < 0 || np.Cmp(minNotional) < 0 {
+		r.Status = "below_minimum"
+		r.Reason = "Each leg must also meet Gamma's documented minimum collateral notional; both interpretations of minimum-size fields are enforced conservatively"
+		return r, nil
+	}
+	premium := new(big.Rat).Add(yp, np)
+	r.Premium = premium.FloatString(5)
+	rate, e := feeRate(m)
+	if e != nil {
+		r.Status = "fees_unknown"
+		r.Reason = e.Error() + "; fee-adjusted comparison withheld"
+		return r, nil
+	}
+	yf, nf := fee(q, a.Price, rate), fee(q, b.Price, rate)
+	fees := new(big.Rat).Add(yf, nf)
+	total := new(big.Rat).Add(premium, fees)
+	benchmark := big.NewRat(q, 1)
+	cashDifference := new(big.Rat).Sub(benchmark, total)
+	// If buy fees are withheld as outcome units, round the estimated deduction up
+	// to a millionth and only benchmark the smaller remaining YES/NO balance.
+	ydeduct := ceil(new(big.Rat).Quo(yf, big.NewRat(int64(a.Price), 10000)), 1000000)
+	ndeduct := ceil(new(big.Rat).Quo(nf, big.NewRat(int64(b.Price), 10000)), 1000000)
+	net := new(big.Rat).Sub(benchmark, ydeduct)
+	other := new(big.Rat).Sub(benchmark, ndeduct)
+	if other.Cmp(net) < 0 {
+		net = other
+	}
+	if net.Sign() < 0 {
+		r.Status = "unsupported_fee_inventory"
+		r.Reason = "Estimated token fee exceeds bought size; comparison withheld"
+		return r, nil
+	}
+	shareDifference := new(big.Rat).Sub(net, premium)
+	lower := cashDifference
+	if shareDifference.Cmp(lower) < 0 {
+		lower = shareDifference
+	}
+	r.FeeEstimate, r.TotalEstimate = fees.FloatString(5), total.FloatString(5)
+	r.ConditionalBenchmark, r.NetBalancedShares = benchmark.FloatString(6), net.FloatString(6)
+	r.CashFeeDifference, r.ShareFeeDifference, r.ConservativeDifference = cashDifference.FloatString(6), shareDifference.FloatString(6), lower.FloatString(6)
+	r.Status = "non_positive_estimate"
+	if lower.Sign() > 0 {
+		r.Status = "positive_candidate_needs_review"
+	}
+	r.Reason = "Conditional complete-set benchmark only. Net balances, merge path and exceptional settlement are unverified; separate asks are not an atomic package. Fees rounded upward per leg; actual fill-level rounding can differ."
+	return r, nil
+}
+
+// ValidateMarket checks metadata before any order-book requests.
+func ValidateMarket(m models.Market) (string, string) {
+	yes, no, binary := m.YesNoOutcomes()
+	if !binary || yes.TokenID == "" || no.TokenID == "" || yes.TokenID == no.TokenID || !validCondition(m.ConditionID, m.ProtocolVersion) {
+		return "unsupported_identity", "Requires recognized protocol, valid condition ID and distinct literal YES/NO assets"
+	}
+	if m.AcceptingOrders == nil || !*m.AcceptingOrders || m.OrderBookEnabled == nil || !*m.OrderBookEnabled || m.Archived == nil || *m.Archived {
+		return "market_not_ready", "Order acceptance, enabled book or non-archived state is missing/false"
+	}
+	if m.NegativeRisk == nil {
+		return "negative_risk_unknown", "Negative-risk metadata is required to identify the applicable position route"
+	}
+	return "", ""
+}

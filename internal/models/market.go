@@ -17,6 +17,13 @@ type Outcome struct {
 }
 
 type Market struct {
+	ProtocolVersion  string
+	AcceptingOrders  *bool
+	OrderBookEnabled *bool
+	Archived         *bool
+	NegativeRisk     *bool
+	OrderMinNotional json.RawMessage
+	FeeTakerOnly     *bool
 	SportsMarketType string
 	ID               string
 	Question         string

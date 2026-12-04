@@ -194,3 +194,15 @@ func TestSettlementMetadataPreserved(t *testing.T) {
 		t.Fatalf("market=%+v err=%v", market, err)
 	}
 }
+
+func TestCompleteSetMetadataIsPreserved(t *testing.T) {
+	body := []byte(`{"id":"1","question":"Binary?","version":"v1","active":true,"closed":false,"acceptingOrders":true,"enableOrderBook":true,"archived":false,"negRisk":false,"orderMinSize":5,"outcomes":["No","Yes"],"clobTokenIds":["22","11"],"feesEnabled":true,"feeSchedule":{"rate":"0.01","exponent":1,"takerOnly":true}}`)
+	m, ok, err := parseMarket(body)
+	if err != nil || !ok || m.ProtocolVersion != "v1" || m.AcceptingOrders == nil || !*m.AcceptingOrders || m.OrderBookEnabled == nil || !*m.OrderBookEnabled || m.Archived == nil || *m.Archived || m.NegativeRisk == nil || *m.NegativeRisk || string(m.OrderMinNotional) != "5" || m.FeeTakerOnly == nil || !*m.FeeTakerOnly {
+		t.Fatal(m, err)
+	}
+	y, n, binary := m.YesNoOutcomes()
+	if !binary || y.TokenID != "11" || n.TokenID != "22" {
+		t.Fatal(m)
+	}
+}
