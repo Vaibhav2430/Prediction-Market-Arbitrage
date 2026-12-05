@@ -1254,12 +1254,13 @@ in several rounds. It uses Python 3.9+, `curl` with TLS verification enabled, an
 Go; no Python packages, credentials or trading connection are required.
 
 ```sh
-python3 scripts/observe_complete_sets.py --rounds 3 --interval-seconds 60 --per-family 2
+python3 scripts/observe_complete_sets.py --rounds 3 --interval-seconds 60 --per-family 2 --candidates-per-family 6
 python3 -m unittest discover -s scripts -p 'test_*.py'
 ```
 
 By default each of seven family queries inspects one search page and at most five
-events, selecting at most two markets per family. Selection requires active,
+events, forming a pool of at most six metadata candidates per family. It then
+checks both books and admits at most two markets per family. Selection requires active,
 open, order-accepting books with precise future reported deadlines and literal
 YES/NO outcomes. Weather must match tomorrow in the city's timezone, the city,
 an explicit year-bearing event slug and the question's month/day. An unknown or
@@ -1271,8 +1272,13 @@ Within each event, selection prefers Gamma's reported liquidity, then preserves
 API order for ties; it cycles across returned events. This is sampling metadata,
 not executable liquidity. No indicative prices enter selection or costs. A
 reported liquidity value cannot establish that either side currently has asks.
-Missing and stale books remain visible in every round and are not replaced by
-more favorable samples after seeing prices.
+Admission requires a fully priced, automatically sized scanner result with
+complete YES/NO depth records. The existing identity, fee, minimum-size,
+minimum-notional, exchange-age and skew gates remain unchanged. Both positive
+and negative estimates can be admitted: the sign of the margin is not a filter.
+Admitted liquidity is only a snapshot; it can disappear before the next check.
+Subsequent stale or missing books stay in the observations, with no replacement
+within a run.
 
 Defaults cap the sample at 14 markets and 42 observations over three rounds,
 with a 60-second minimum gap after each completed round. Each observation uses
@@ -1280,10 +1286,21 @@ with a 60-second minimum gap after each completed round. Each observation uses
 and at most five public requests including one paired-book refresh. Up to five
 positive markets receive an additional bounded check at their previously
 observed quantity. The default total public-request bound, including selection
-and those rechecks, is 242. `--rounds` accepts 2..5, `--interval-seconds` 30..300,
-and `--per-family` 1..3; the report records the resulting bounds.
+admission checks and those rechecks, is 452: seven searches, at most 42
+admission checks and 42 observations at five requests each, plus up to 25
+positive-recheck requests. `--rounds` accepts 2..5, `--interval-seconds` 30..300,
+`--per-family` 1..3 and `--candidates-per-family` 1..10 (at least `--per-family`);
+the report records the resulting bounds.
 
-Reports are saved after each selection and observation using atomic replacement
+Reports retain each metadata rejection, its ID/question and reason; bounded
+eligible markets not sampled are listed separately. Each admission attempt
+retains its complete scanner report or error, timestamps and exact rejection
+status. Candidates not checked because a family target was reached are labeled
+`not_screened`, not rejected for nonexistent quote evidence. Admission requests
+are counted separately from observation rounds and included in the total budget.
+The observer stops cleanly with zero rounds if no candidate qualifies.
+
+Reports are saved after each selection, admission and observation using atomic replacement
 in a new `reports/complete-set-observations-TIMESTAMP/` directory. An explicit
 `--output reports/NEW-DIRECTORY` is also supported; existing directories are
 refused. Failed checks are retained, positive values from failed/incomplete
@@ -1300,7 +1317,7 @@ Any positive recheck records identity/fee agreement and still withholds verified
 arbitrage: wallet balances, approvals, actual fills and merge-route eligibility
 remain unverified.
 
-The saved experiment retains both selections:
+The earlier experiment, before book admission filtering, retains both selections:
 
 - `reports/complete-set-observations/report.json`: initial API-order sample,
   12 markets checked three times; 12 priced observations versus nine at best asks.
@@ -1326,3 +1343,33 @@ The refined run archives its executed observer source alongside its report.
 The delivered helper additionally flags an unsuccessful positive recheck as an
 incomplete run; mocked end-to-end tests cover that path. No such recheck was
 needed in these saved live observations.
+
+### Book-admission experiment
+
+`reports/complete-set-observations-admitted/report.json` preserves the complete
+admission and observation run. Its bounded metadata pool contained 42 candidates.
+The observer checked 32, admitted ten, and rejected 22: 19 missing asks, one stale
+snapshot and two insufficient-depth results. Ten candidates were not screened
+because their family admission target had already been met. Another 203 metadata
+rejections and 150 eligible markets outside the candidate bounds are recorded
+individually; none are silently treated as usable quotes.
+
+All ten admitted markets remained priced in three rounds: 30 priced observations
+versus 15 at best asks from the same snapshots, with no positive estimated margin.
+The cohort included two Bitcoin, two GDP, two NYC weather, one Chicago weather,
+one NBA and two NHL markets. No NFL market qualified in its six-candidate pool;
+this does not establish absence across NFL markets. There were no replacements
+between rounds. Admission describes a snapshot and cannot guarantee liquidity
+at the next check or an actual fill.
+
+The run used 195 public requests against its 452-request cap, with at least
+60 seconds between completed rounds. Forty priced results (ten admission checks
+and 30 observations) were independently recomputed for full quantities, consumed
+ask levels, fees, minimums and final differences. No positive required a follow-up
+review, and merge eligibility remains unverified. The compact findings are in
+`reports/complete-set-admission-summary.json`.
+
+This sample is conditioned on usable quotes and supported fees. Its observation
+coverage cannot be compared causally with earlier runs using different selected
+markets and times, and a short negative run cannot establish that opportunities
+never occur.

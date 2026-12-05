@@ -127,7 +127,7 @@ def reported_liquidity(market):
 
 
 def select_markets(data, spec, now, cap, seen):
-    counts, buckets, inspected = Counter(), [], []
+    counts, buckets, inspected, rejected = Counter(), [], [], []
     events = data.get('events') or []
     for event in events[:5]:
         inspected.append({key: event.get(key) for key in ['id', 'title', 'slug']})
@@ -136,6 +136,7 @@ def select_markets(data, spec, now, cap, seen):
             reason = reject_reason(market, event, spec, now)
             if reason:
                 counts[reason] += 1
+                rejected.append(dict(market_id=market.get('id'), question=market.get('question'), event_id=event.get('id'), reason=reason))
             else:
                 bucket.append(dict(id=str(market['id']), question=market.get('question'),
                                    event_id=str(event.get('id', '')), event_slug=event.get('slug'),
@@ -153,13 +154,17 @@ def select_markets(data, spec, now, cap, seen):
                 market = bucket.pop(0)
                 if market['id'] in seen:
                     counts['duplicate'] += 1
+                    rejected.append(dict(market_id=market['id'], question=market['question'], event_id=market['event_id'], reason='duplicate'))
                     continue
                 seen.add(market['id'])
                 selected.append(market)
                 break
     return dict(specification=spec, selected=selected, omitted=dict(counts),
                 returned_events=len(events), inspected_events=inspected,
-                eligible_not_selected=sum(map(len, buckets)), pagination=data.get('pagination'))
+                eligible_not_selected=sum(map(len, buckets)),
+                metadata_rejections=rejected,
+                not_sampled=[dict(market, reason='candidate_pool_bound') for bucket in buckets for market in bucket],
+                pagination=data.get('pagination'))
 
 
 def search(spec):
@@ -216,7 +221,7 @@ def check_market(binary, market_id, quantity=None):
 
 def identity(row):
     values = tuple(row.get(key) for key in ['condition_id', 'protocol_version']) + tuple(
-        row.get(side, {}).get('AssetID', row.get(side, {}).get('asset_id'))
+        (row.get(side) or {}).get('AssetID', (row.get(side) or {}).get('asset_id'))
         for side in ['yes_book', 'no_book'])
     return values if all(values) else None
 
@@ -242,9 +247,63 @@ def observation_row(record):
     return rows[0] if len(rows) == 1 else None
 
 
+def admission_decision(record):
+    """Only fully priced scanner results establish usable *snapshot* liquidity.
+
+    The scanner enforces both book identities, age/skew, minimums, fees and
+    bounded-depth sizing. Both negative and positive estimates may be admitted;
+    this gate never selects by the sign of the estimated margin.
+    """
+    row = observation_row(record)
+    if row is None:
+        return False, 'check_failed', record.get('error', 'Scanner failed or returned an incomplete report')
+    status = row.get('status', 'unknown_status')
+    if status not in ['non_positive_estimate', 'positive_candidate_needs_review']:
+        return False, status, row.get('reason', 'No complete fee-adjusted depth estimate')
+    try:
+        difference = Decimal(row.get('documented_fee_benchmark_minus_cost', ''))
+        total = Decimal(row.get('cash_fee_cost_estimate_collateral', ''))
+        quantity = row['gross_shares_per_side']
+        sizing = row.get('automatic_sizing') or {}
+        valid = (difference.is_finite() and total.is_finite() and total >= 0 and
+                 isinstance(quantity, int) and not isinstance(quantity, bool) and 1 <= quantity <= 10000 and
+                 identity(row) is not None and sizing.get('status') == 'selected' and
+                 sizing.get('selected_gross_shares_per_side') == quantity and
+                 all((row.get(leg) or {}).get('hypothetical_fills') for leg in ['yes_depth_cost', 'no_depth_cost']))
+    except (InvalidOperation, KeyError, TypeError):
+        valid = False
+    if not valid:
+        return False, 'invalid_admission_evidence', 'Complete sizing, identity, cost and both depth-fill records required'
+    return True, 'admitted_at_snapshot', 'Fresh, fully sized YES/NO depth estimate passed the unchanged scanner gates; future liquidity is not guaranteed'
+
+
+def screen_candidates(binary, entry, target, state, save):
+    admitted = entry['selected']
+    entry['not_screened'] = []
+    for market in entry['candidates']:
+        if len(admitted) >= target:
+            entry['not_screened'].append(dict(market, reason='family_admission_target_reached'))
+            continue
+        record = dict(market_id=market['id'], family=market['family'], started_at=stamp())
+        try:
+            record['report'] = check_market(binary, market['id'])
+        except Exception as error:
+            record['error'] = str(error)
+        accepted, status, reason = admission_decision(record)
+        record.update(admitted=accepted, status=status, reason=reason, completed_at=stamp())
+        if status in ['check_failed', 'invalid_admission_evidence']:
+            state['incomplete'] = True
+        state['admission_checks'].append(record)
+        if accepted:
+            admitted.append(market)
+        save()
+        print('admission', market['family'], market['id'], status, flush=True)
+
+
 def summarize(observations, selected, rounds):
     observations_by_market = {m['id']: [] for m in selected}
-    totals, statuses = Counter(), Counter()
+    totals = Counter({key: 0 for key in ['priced_observations', 'unpriced_observations', 'positive_observations', 'best_ask_priced_observations', 'additional_depth_priced_observations', 'failed_observations']})
+    statuses = Counter()
     for record in observations:
         observations_by_market[record['market_id']].append(record)
         row = observation_row(record)
@@ -288,11 +347,12 @@ def options(args=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--rounds', type=int, default=3)
     p.add_argument('--interval-seconds', type=int, default=60, help='minimum gap after each completed round')
-    p.add_argument('--per-family', type=int, default=2)
+    p.add_argument('--per-family', type=int, default=2, help='maximum admitted markets per family')
+    p.add_argument('--candidates-per-family', type=int, default=6, help='bounded metadata candidate pool, 1..10 and at least per-family')
     p.add_argument('--output', type=Path, help='new directory; existing paths are refused')
     o = p.parse_args(args)
-    if not (2 <= o.rounds <= 5 and 30 <= o.interval_seconds <= 300 and 1 <= o.per_family <= 3):
-        p.error('rounds must be 2..5; interval 30..300 seconds; per-family 1..3')
+    if not (2 <= o.rounds <= 5 and 30 <= o.interval_seconds <= 300 and 1 <= o.per_family <= 3 and o.per_family <= o.candidates_per_family <= 10):
+        p.error('rounds must be 2..5; interval 30..300 seconds; per-family 1..3; candidates-per-family must be per-family..10')
     return o
 
 
@@ -315,13 +375,16 @@ def main(args=None):
                  scanner_source_sha256=source_fingerprint(repo),
                  observer_source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                  sampling_method='Round-robin across up to five events per query, descending reported Gamma liquidity within each event; ties preserve API order. No indicative prices used. Liquidity is metadata, not a verified executable quote.',
-                 selection=[], observations=[], positive_reviews=[], limitations=LIMITATIONS,
+                 selection=[], admission_checks=[], observations=[], positive_reviews=[], limitations=LIMITATIONS,
+                 admission_policy='Require a complete automatically sized estimate from both fresh books, including fees and unchanged minimum/depth gates. Margin sign is not an admission criterion. No replacement within observation rounds.',
                  planned_rounds=o.rounds, interval_seconds=o.interval_seconds, per_family=o.per_family,
+                 candidates_per_family=o.candidates_per_family,
                  search_requests=0, incomplete=False, completed_rounds=0,
                  bounds=dict(search_attempts=7, maximum_markets=7*o.per_family,
-                             market_checks=7*o.per_family*o.rounds, requests_per_check=5,
+                             admission_checks=7*o.candidates_per_family,
+                             observation_checks=7*o.per_family*o.rounds, requests_per_check=5,
                              positive_rechecks=5,
-                             total_public_request_attempts=7+7*o.per_family*o.rounds*5+25))
+                             total_public_request_attempts=7+7*o.candidates_per_family*5+7*o.per_family*o.rounds*5+25))
     path = output/'report.json'
     selected, seen = [], set()
     try:
@@ -332,20 +395,22 @@ def main(args=None):
                 state['search_requests'] += 1
                 try:
                     data, params = search(spec)
-                    entry = select_markets(data, spec, datetime.now(UTC), o.per_family, seen)
+                    entry = select_markets(data, spec, datetime.now(UTC), o.candidates_per_family, seen)
                     entry['endpoint'], entry['parameters'] = ENDPOINT, params
+                    entry['candidates'], entry['selected'] = entry.pop('selected'), []
                 except Exception as error:
-                    entry = dict(specification=spec, selected=[], error=str(error))
+                    entry = dict(specification=spec, candidates=[], selected=[], error=str(error))
                     state['incomplete'] = True
                 state['selection'].append(entry)
-                for market in entry['selected']:
+                for market in entry['candidates']:
                     market.update(family=spec['family'], category=spec['category'])
-                    selected.append(market)
+                screen_candidates(binary, entry, o.per_family, state, lambda: atomic_json(path, state))
+                selected.extend(entry['selected'])
                 atomic_json(path, state)
-                print(spec['family'], len(entry['selected']), 'selected', flush=True)
+                print(spec['family'], len(entry['selected']), 'admitted of', len(entry['candidates']), 'candidates', flush=True)
             if not selected:
-                raise RuntimeError('No markets selected; no checks performed')
-            for round_number in range(1, o.rounds+1):
+                state['stop_reason'] = 'no_candidates_passed_admission'
+            for round_number in (range(1, o.rounds+1) if selected else []):
                 for market in selected:
                     record = dict(market_id=market['id'], family=market['family'], round=round_number, started_at=stamp())
                     try:
@@ -395,7 +460,11 @@ def main(args=None):
     state['completed_at'] = stamp()
     state['summary'] = summarize(state['observations'], selected, o.rounds)
     state['scanner_requests'] = sum(r.get('report', {}).get('gamma_requests', 0)+r.get('report', {}).get('order_book_requests', 0)
-                                    for r in state['observations']+state['positive_reviews'])
+                                    for r in state['admission_checks']+state['observations']+state['positive_reviews'])
+    state['admission_summary'] = dict(checked=len(state['admission_checks']),
+                                      admitted=sum(r['admitted'] for r in state['admission_checks']),
+                                      rejected=sum(not r['admitted'] for r in state['admission_checks']),
+                                      status_counts=dict(Counter(r['status'] for r in state['admission_checks'])))
     state['total_accounted_public_requests'] = state['search_requests']+state['scanner_requests']
     state['request_accounting_note'] = 'If a scanner fails before valid JSON, its exact request count is unavailable; per-invocation five-request cap still applies.'
     atomic_json(path, state)

@@ -1,0 +1,64 @@
+{
+  "mode": "read_only_admission_research_summary",
+  "checkpoint_commit": "fbf322f",
+  "full_report": "reports/complete-set-observations-admitted/report.json",
+  "started_at": "2026-12-05T02:52:12.983841+00:00",
+  "completed_at": "2026-12-05T03:00:34.509544+00:00",
+  "admission": {
+    "checked": 32,
+    "admitted": 10,
+    "rejected": 22,
+    "status_counts": {
+      "insufficient_depth_liquidity": 2,
+      "admitted_at_snapshot": 10,
+      "stale_or_invalid_snapshot": 1,
+      "missing_ask": 19
+    }
+  },
+  "observations": {
+    "priced_observations": 30,
+    "unpriced_observations": 0,
+    "positive_observations": 0,
+    "best_ask_priced_observations": 15,
+    "additional_depth_priced_observations": 15,
+    "failed_observations": 0
+  },
+  "family_admitted_counts": {
+    "crypto-bitcoin": 2,
+    "economics-gdp": 2,
+    "weather-nyc": 2,
+    "weather-chicago": 1,
+    "sports-nba": 1,
+    "sports-nhl": 2,
+    "sports-nfl": 0
+  },
+  "candidates": 42,
+  "candidates_not_screened": 10,
+  "admitted_markets": 10,
+  "rounds": 3,
+  "total_public_requests": 195,
+  "request_cap": 452,
+  "metadata_rejections_recorded": 203,
+  "metadata_eligible_not_sampled": 150,
+  "verification": {
+    "priced_admission_and_observation_rows_independently_recomputed": 40,
+    "all_rejections_preserved": true,
+    "all_request_caps_respected": true,
+    "all_round_gaps_at_least_60_seconds": true,
+    "observer_source_matches_report": true
+  },
+  "conclusion": "All ten admitted markets priced in all three rounds. No positive estimated margins were found; no positive required a follow-up review. No verified arbitrage conclusion.",
+  "limitations": [
+    "Bounded topic convenience sample, not representative or full-catalog coverage.",
+    "Literal YES/NO only; team-labelled outcomes are excluded.",
+    "Weather dates come from explicit event slugs, not verified settlement rules; reported deadlines are metadata.",
+    "Each market has its own evaluation time. Best-ask comparison uses the same snapshots and time within that market.",
+    "Automatic quantities can differ between observations. Repeated positives do not prove continuous availability.",
+    "Fees remain estimates; actual fill-level rounding and separate-leg execution are unverified.",
+    "No orders, credentials, balances, approvals, merges or redemption operations. Merge eligibility remains unverified.",
+    "Admission conditions the sample on usable snapshots and supported fees. It is not representative coverage, and future liquidity is not guaranteed.",
+    "NFL had no admitted market in its bounded pool; this does not establish category-wide absence.",
+    "Different selections and times prevent a causal comparison with prior ungated runs."
+  ],
+  "verified_arbitrage": false
+}
