@@ -31,6 +31,7 @@ type options struct {
 	autoSize, refreshStale              bool
 	maxAutoQuantity                     int64
 	maxRefreshes                        int
+	depthLevels                         int
 	resumePath                          string
 	pages, maxMarkets, maxRequests, top int
 	reportPath                          string
@@ -46,6 +47,9 @@ type summary struct {
 	Positive    int `json:"positive_candidates_need_review"`
 }
 type report struct {
+	DepthLevels            int                  `json:"maximum_ask_levels_per_side"`
+	BestAskPriced          int                  `json:"same_snapshot_best_ask_priced"`
+	AdditionalDepthPriced  int                  `json:"additional_markets_priced_with_depth"`
 	PricingModel           string               `json:"pricing_model"`
 	AutomaticSizing        bool                 `json:"automatic_sizing"`
 	MaximumAutoQuantity    int64                `json:"maximum_auto_quantity"`
@@ -98,6 +102,7 @@ func run(ctx context.Context, args []string, out, errOut io.Writer) error {
 	f.IntVar(&o.pages, "pages", 1, "maximum catalog pages, 1..10")
 	f.IntVar(&o.maxMarkets, "max-markets", 100, "maximum unique markets to evaluate, 1..200")
 	f.IntVar(&o.maxRequests, "max-requests", 250, "maximum Gamma plus individual book requests, 1..500")
+	f.IntVar(&o.depthLevels, "depth-levels", 1, "maximum ask price levels per side, 1..1000; 1 preserves best-ask mode")
 	f.IntVar(&o.top, "top", 10, "maximum detailed text rows, 1..200; JSON retains all")
 	f.StringVar(&o.reportPath, "report", "", "save the complete JSON report atomically to this path")
 	f.BoolVar(&o.autoSize, "auto-size", false, "choose the smallest feasible gross size for each market")
@@ -116,7 +121,7 @@ func run(ctx context.Context, args []string, out, errOut io.Writer) error {
 		}
 		return e
 	}
-	if o.maxAutoQuantity < 1 || o.maxAutoQuantity > 1000000 || o.maxRefreshes < 0 || o.maxRefreshes > 200 || o.pages < 1 || o.pages > 10 || o.maxMarkets < 1 || o.maxMarkets > 200 || o.maxRequests < 1 || o.maxRequests > 500 || o.top < 1 || o.top > 200 || (o.id != "" && o.pages != 1) || f.NArg() != 0 || o.limit < 1 || o.limit > 20 || o.offset < 0 || o.offset > 1000000000 || o.quantity < 1 || o.quantity > 1000000 || o.timeout <= 0 || o.maxAge <= 0 || o.maxSkew <= 0 || (o.format != "text" && o.format != "json") || (o.id != "" && o.offset != 0) {
+	if o.depthLevels < 1 || o.depthLevels > 1000 || o.maxAutoQuantity < 1 || o.maxAutoQuantity > 1000000 || o.maxRefreshes < 0 || o.maxRefreshes > 200 || o.pages < 1 || o.pages > 10 || o.maxMarkets < 1 || o.maxMarkets > 200 || o.maxRequests < 1 || o.maxRequests > 500 || o.top < 1 || o.top > 200 || (o.id != "" && o.pages != 1) || f.NArg() != 0 || o.limit < 1 || o.limit > 20 || o.offset < 0 || o.offset > 1000000000 || o.quantity < 1 || o.quantity > 1000000 || o.timeout <= 0 || o.maxAge <= 0 || o.maxSkew <= 0 || (o.format != "text" && o.format != "json") || (o.id != "" && o.offset != 0) {
 		return fmt.Errorf("invalid bounds, market selection, format or timeouts; see -help")
 	}
 	if o.resumePath != "" {
@@ -150,7 +155,7 @@ func run(ctx context.Context, args []string, out, errOut io.Writer) error {
 	return execute(ctx, polymarket.NewClient(), polymarket.NewBookClient(), o, out)
 }
 func execute(ctx context.Context, gamma gammaReader, books bookReader, o options, out io.Writer) error {
-	r := report{PricingModel: "documented_collateral_fee_model_v2", AutomaticSizing: o.autoSize, MaximumAutoQuantity: o.maxAutoQuantity, RefreshEnabled: o.refreshStale, RefreshLimit: o.maxRefreshes, ResumedFrom: o.resumePath, PageLimit: o.pages, MarketLimit: o.maxMarkets, RequestLimit: o.maxRequests, DisplayTop: o.top, SavedReport: o.reportPath, Mode: "read_only_same_condition_complete_set_cost_scan", Limit: o.limit, Offset: o.offset, Warnings: []string{}, Results: []completeset.Result{}, Counts: map[string]int{}, Note: "Conditional cost research only, not executable or verified arbitrage. One YES and one NO of the same condition form a nominal 1-collateral benchmark only if net balances and the applicable merge/redemption path support it. No orders, credentials, balances or position operations."}
+	r := report{DepthLevels: selectedDepth(o), PricingModel: "documented_collateral_fee_model_v2", AutomaticSizing: o.autoSize, MaximumAutoQuantity: o.maxAutoQuantity, RefreshEnabled: o.refreshStale, RefreshLimit: o.maxRefreshes, ResumedFrom: o.resumePath, PageLimit: o.pages, MarketLimit: o.maxMarkets, RequestLimit: o.maxRequests, DisplayTop: o.top, SavedReport: o.reportPath, Mode: "read_only_same_condition_complete_set_cost_scan", Limit: o.limit, Offset: o.offset, Warnings: []string{}, Results: []completeset.Result{}, Counts: map[string]int{}, Note: "Conditional cost research only, not executable or verified arbitrage. One YES and one NO of the same condition form a nominal 1-collateral benchmark only if net balances and the applicable merge/redemption path support it. No orders, credentials, balances or position operations."}
 
 	var markets []models.Market
 	failed := false
@@ -317,6 +322,21 @@ func execute(ctx context.Context, gamma gammaReader, books bookReader, o options
 		if s.status != "" {
 			value.Status, value.Reason = s.status, s.reason
 		}
+		baselineOptions := o
+		baselineOptions.depthLevels = 1
+		baseline, baselineError := assessSnapshot(s, baselineOptions, r.CompletedAt)
+		if selectedDepth(o) > 1 {
+			value.BestAskStatus, value.BestAskQuantity, value.BestAskDifference = baseline.Status, baseline.Quantity, baseline.EstimatedDifference
+			if baselineError != nil {
+				value.BestAskStatus = "invalid_quote"
+			}
+		}
+		if baselineError == nil && baseline.EstimatedDifference != "" {
+			r.BestAskPriced++
+		}
+		if value.EstimatedDifference != "" && baseline.EstimatedDifference == "" {
+			r.AdditionalDepthPriced++
+		}
 		value.RefreshAttempts, value.StatusBeforeRefresh = s.refreshes, s.beforeRefresh
 		if s.refreshes > 0 && value.EstimatedDifference != "" {
 			r.RefreshedPriced++
@@ -327,7 +347,7 @@ func execute(ctx context.Context, gamma gammaReader, books bookReader, o options
 
 	rankAndSummarize(&r)
 	r.Incomplete = failed || r.InvalidRecords > 0 || r.RequestBudgetExhausted
-	r.Warnings = append(r.Warnings, "Refreshes are bounded and preserve the exchange-age gate; refreshing local receipt does not establish freshness. Auto sizing chooses gross size, not verified net inventory. Ranked differences use documented collateral fees and are normalized per gross pair when sizes vary. Legacy token-fee values are stress comparisons only.", "Gross quantity and available size refer to top-of-book shares; deeper liquidity is not consumed. Both CLOB size and Gamma minimum notional checks are enforced conservatively.", "Fees use explicit Gamma metadata, exponent 1 only, rounded upward per leg. Cash-fee and token-deduction treatments are estimates; actual fill-level rounding and net inventory must be verified.", "Rule flags only flag wording; absence is not proof that exceptions or clarifications do not exist. Complete-set merge eligibility and post-resolution payout rules are unverified.", "Quotes can move and either leg may fail to fill. Collateral parity, conversion, funding, transaction and redemption costs are excluded. No guaranteed profit.")
+	r.Warnings = append(r.Warnings, "Refreshes are bounded and preserve the exchange-age gate; refreshing local receipt does not establish freshness. Auto sizing chooses gross size, not verified net inventory. Ranked differences use documented collateral fees and are normalized per gross pair when sizes vary. Legacy token-fee values are stress comparisons only.", "Depth is bounded by maximum_ask_levels_per_side; default 1 uses only best asks. Same-snapshot best-ask coverage uses the same sizing settings and final evaluation time, with no extra requests. Both CLOB size and cumulative Gamma minimum notional checks are enforced conservatively.", "Fees use explicit Gamma metadata, exponent 1 only, rounded upward per consumed price level, which can contain multiple actual fills. Cash-fee and token-deduction treatments are estimates; actual fill-level rounding and net inventory must be verified.", "Rule flags only flag wording; absence is not proof that exceptions or clarifications do not exist. Complete-set merge eligibility and post-resolution payout rules are unverified.", "Quotes can move and either leg may fail to fill. Collateral parity, conversion, funding, transaction and redemption costs are excluded. No guaranteed profit.")
 	if o.reportPath != "" {
 		if e := saveReport(o.reportPath, r); e != nil {
 			return fmt.Errorf("save report: %w", e)
@@ -374,6 +394,7 @@ func render(out io.Writer, r report) error {
 	if r.RequestBudgetExhausted {
 		fmt.Fprintln(&b, "Request budget exhausted; some catalog or outcome requests were withheld.")
 	}
+	fmt.Fprintf(&b, "Ask-level bound per side: %d | same-snapshot best-ask priced: %d | additional depth-priced: %d\n", r.DepthLevels, r.BestAskPriced, r.AdditionalDepthPriced)
 	top := r.DisplayTop
 	if top <= 0 || top > len(r.Results) {
 		top = len(r.Results)
@@ -382,6 +403,12 @@ func render(out io.Writer, r report) error {
 		fmt.Fprintf(&b, "\n%s [ID %s] — %s\n  Gross shares per side: %d | whole pairs at best asks: %d\n", clean(v.Question), clean(v.MarketID), v.Status, v.Quantity, v.Available)
 		if v.YesAsk != nil && v.NoAsk != nil {
 			fmt.Fprintf(&b, "  YES ask: %s x %s | NO ask: %s x %s\n", v.YesAsk.Price.String(), v.YesAsk.Size.String(), v.NoAsk.Price.String(), v.NoAsk.Size.String())
+		}
+		if v.DepthLevels > 1 {
+			fmt.Fprintf(&b, "  Whole pairs within %d ask levels: %d\n", v.DepthLevels, v.DepthAvailable)
+			if v.YesDepth != nil && v.NoDepth != nil {
+				fmt.Fprintf(&b, "  Weighted average YES: %s (%d levels) | NO: %s (%d levels)\n", v.YesDepth.WeightedAverage, len(v.YesDepth.Fills), v.NoDepth.WeightedAverage, len(v.NoDepth.Fills))
+			}
 		}
 		if v.Premium != "" {
 			fmt.Fprintln(&b, "  Gross premium (collateral units):", v.Premium)

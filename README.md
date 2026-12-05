@@ -1150,3 +1150,49 @@ No positive candidate was found. Per-market fetch budgets were respected: 56
 Gamma/book fetches in total across the 18 checks, plus bounded selection queries.
 All failures to price remain visible; this is a narrow convenience sample and
 cannot establish category-wide opportunity absence or empirically verify fills.
+
+### Bounded ask-depth estimates
+
+The complete-set scanner can now price a hypothetical quantity across multiple
+ask price levels on each outcome. Best-ask mode remains the default. For example:
+
+```sh
+go run ./cmd/complete-set -depth-levels 50 -auto-size -max-auto-quantity 10000 -limit 20 -pages 3 -max-markets 50 -max-requests 125 -refresh-stale -max-refreshes 10 -timeout 90s -report reports/complete-set-depth-scan.json
+```
+
+`-depth-levels` accepts 1..1000 price levels per side. The share cap, request
+budget and final-time freshness checks still apply. This consumes the already
+fetched book locally; depth comparison adds no network calls. Automatic sizing
+chooses the smallest whole-share quantity meeting both CLOB share minimums and
+Gamma minimum collateral notional using cumulative premium on each leg. It does
+not optimize quantity for return. Capacity is capped at the supported maximum
+of 1,000,000 whole pairs; liquidity beyond the selected level bound is excluded.
+Insufficient depth withholds the complete-set cost rather than pricing a partial
+pair or assuming the best price applies to the remaining shares.
+
+Text shows weighted average prices and levels consumed; JSON preserves each
+hypothetical level fill, including fractional shares at the final level, its
+premium and its estimated fee. Exact rational arithmetic drives the calculations.
+The [documented taker fee formula](https://docs.polymarket.com/trading/fees.md)
+is applied at each consumed price and rounded upward to five decimal places per
+price level. A level can contain multiple actual matches; this is an estimate,
+not an upper bound on fees from unknown fill-level rounding. Legacy token-fee
+stress calculations also use each level's own price. They do not drive ranking.
+
+Reports compare depth coverage against best-ask coverage using the **same books,
+sizing configuration and final evaluation time**. With automatic sizing, the two
+modes may choose different quantities. `same_snapshot_best_ask_priced` counts
+priced baseline rows; `additional_markets_priced_with_depth` counts rows priced
+only by depth. Each depth row also records the baseline status, quantity and
+estimated difference, when available. Unavailable/stale books, unsupported metadata and fee uncertainty
+still prevent comparison. No orders, balances, approvals, merges or redemptions
+are requested, and a positive estimate remains a candidate for manual review.
+
+The saved `reports/complete-set-depth-scan.json` is a bounded 50-market scan with
+50 ask levels per side and a 10,000-share automatic-size cap. It priced 34
+markets versus 31 using best asks from those same snapshots, gaining three
+comparisons. No positive estimated margin was found. Fourteen markets lacked
+asks and two failed freshness checks. The scan used three Gamma requests and
+104 book requests, including two bounded refreshes; the request cap was 125.
+These observations describe that sample at its recorded times, not current
+liquidity or a full-catalog conclusion.

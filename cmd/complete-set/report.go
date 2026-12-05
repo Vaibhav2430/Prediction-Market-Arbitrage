@@ -47,7 +47,7 @@ func rankAndSummarize(r *report) {
 			continue
 		}
 		switch v.Status {
-		case "unsupported_identity", "market_not_ready", "negative_risk_unknown", "below_minimum", "insufficient_top_liquidity", "request_budget_skipped":
+		case "unsupported_identity", "market_not_ready", "negative_risk_unknown", "below_minimum", "insufficient_top_liquidity", "insufficient_depth_liquidity", "request_budget_skipped":
 			r.Summary.Skipped++
 		default:
 			r.Summary.Unavailable++

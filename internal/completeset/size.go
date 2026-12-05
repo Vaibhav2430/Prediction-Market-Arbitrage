@@ -9,12 +9,14 @@ import (
 )
 
 type Sizing struct {
-	Status    string `json:"status"`
-	Required  int64  `json:"minimum_whole_shares_per_side"`
-	Available int64  `json:"whole_pairs_at_top"`
-	Cap       int64  `json:"configured_share_cap"`
-	Selected  int64  `json:"selected_gross_shares_per_side"`
-	Reason    string `json:"reason"`
+	DepthLevels    int    `json:"maximum_ask_levels_per_side,omitempty"`
+	DepthAvailable int64  `json:"whole_pairs_within_depth,omitempty"`
+	Status         string `json:"status"`
+	Required       int64  `json:"minimum_whole_shares_per_side"`
+	Available      int64  `json:"whole_pairs_at_top"`
+	Cap            int64  `json:"configured_share_cap"`
+	Selected       int64  `json:"selected_gross_shares_per_side"`
+	Reason         string `json:"reason"`
 }
 
 // SelectQuantity picks the smallest gross whole-share amount satisfying both

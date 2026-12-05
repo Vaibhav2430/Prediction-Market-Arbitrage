@@ -1,4 +1,4 @@
-// Package completeset performs read-only, conditional top-of-book cost checks.
+// Package completeset performs read-only, conditional order-book cost checks.
 // It does not verify token balances, merge eligibility or executable arbitrage.
 package completeset
 
@@ -14,6 +14,13 @@ import (
 )
 
 type Result struct {
+	BestAskStatus          string             `json:"same_snapshot_best_ask_status,omitempty"`
+	BestAskQuantity        int64              `json:"same_snapshot_best_ask_quantity,omitempty"`
+	BestAskDifference      string             `json:"same_snapshot_best_ask_difference,omitempty"`
+	DepthLevels            int                `json:"maximum_ask_levels_per_side"`
+	DepthAvailable         int64              `json:"whole_pairs_within_depth"`
+	YesDepth               *LegCost           `json:"yes_depth_cost,omitempty"`
+	NoDepth                *LegCost           `json:"no_depth_cost,omitempty"`
 	PricingBasis           string             `json:"pricing_basis"`
 	EstimatedDifference    string             `json:"documented_fee_benchmark_minus_cost,omitempty"`
 	DifferencePerGrossPair string             `json:"estimated_difference_per_gross_pair,omitempty"`
@@ -104,10 +111,6 @@ func ceil(v *big.Rat, scale int64) *big.Rat {
 	}
 	return new(big.Rat).SetFrac(n, big.NewInt(scale))
 }
-func fee(q int64, p models.Price, r *big.Rat) *big.Rat {
-	x := big.NewRat(q*int64(p)*(10000-int64(p)), 100000000)
-	return ceil(x.Mul(x, r), 100000)
-}
 
 // canonicalCondition mirrors the SDK's bytes31 V2 Router representation.
 // Gamma/CLOB may publish the V2 ID with a final binary outcome byte. Only
@@ -172,8 +175,14 @@ func validV2Pair(condition, yes, no string) bool {
 // sources support collateral fees; legacy token-fee calculations are stress
 // comparisons only. Neither verifies actual balances or merge eligibility.
 func Assess(m models.Market, y, n models.TokenBook, q int64, now time.Time, maxAge, maxSkew time.Duration) (Result, error) {
-	r := Result{PricingBasis: "documented_collateral_fee_model_v2", NegativeRisk: m.NegativeRisk, MinimumNotional: m.OrderMinNotional, FeeTakerOnly: m.FeeTakerOnly, MarketID: m.ID, Question: m.Question, ConditionID: m.ConditionID, Version: m.ProtocolVersion, Rules: m.Description, Status: "unavailable", Quantity: q, YesBook: y, NoBook: n, EvaluatedAt: now, FeesEnabled: m.FeesEnabled, FeeRate: m.FeeRate, FeeExponent: m.FeeExponent, RuleFlags: []string{}}
-	if q < 1 || q > 1000000 || now.IsZero() || maxAge <= 0 || maxSkew <= 0 {
+	return AssessDepth(m, y, n, q, now, maxAge, maxSkew, 1)
+}
+
+// AssessDepth walks at most levels sorted asks per side, retaining the same
+// identity, freshness and minimum gates as the best-ask assessment.
+func AssessDepth(m models.Market, y, n models.TokenBook, q int64, now time.Time, maxAge, maxSkew time.Duration, levels int) (Result, error) {
+	r := Result{DepthLevels: levels, PricingBasis: "documented_collateral_fee_model_v2", NegativeRisk: m.NegativeRisk, MinimumNotional: m.OrderMinNotional, FeeTakerOnly: m.FeeTakerOnly, MarketID: m.ID, Question: m.Question, ConditionID: m.ConditionID, Version: m.ProtocolVersion, Rules: m.Description, Status: "unavailable", Quantity: q, YesBook: y, NoBook: n, EvaluatedAt: now, FeesEnabled: m.FeesEnabled, FeeRate: m.FeeRate, FeeExponent: m.FeeExponent, RuleFlags: []string{}}
+	if levels < 1 || levels > 1000 || q < 1 || q > 1000000 || now.IsZero() || maxAge <= 0 || maxSkew <= 0 {
 		return r, fmt.Errorf("invalid quantity or freshness bounds")
 	}
 	for _, word := range []string{"50-50", "50/50", "fair price", "fair market price", "cancel", "void", "refund", "abandon", "postpon"} {
@@ -236,9 +245,23 @@ func Assess(m models.Market, y, n models.TokenBook, q int64, now time.Time, maxA
 	if v := int64(b.Size) / 1000000; v < r.Available {
 		r.Available = v
 	}
-	if q > r.Available {
-		r.Status = "insufficient_top_liquidity"
-		r.Reason = "Requested gross size exceeds top-of-book capacity; deeper levels are not consumed"
+	yc, err := walkAsks(y, q, levels, new(big.Rat))
+	if err != nil {
+		return r, err
+	}
+	nc, err := walkAsks(n, q, levels, new(big.Rat))
+	if err != nil {
+		return r, err
+	}
+	r.DepthAvailable = yc.available
+	if nc.available < r.DepthAvailable {
+		r.DepthAvailable = nc.available
+	}
+	if !yc.complete || !nc.complete {
+		r.Status, r.Reason = "insufficient_depth_liquidity", "Requested size exceeds available asks within the configured depth bound; no partial cost comparison"
+		if levels == 1 {
+			r.Status, r.Reason = "insufficient_top_liquidity", "Requested gross size exceeds top-of-book capacity; deeper levels are not consumed"
+		}
 		return r, nil
 	}
 	if q*1000000 < int64(y.MinOrderSize) || q*1000000 < int64(n.MinOrderSize) {
@@ -252,7 +275,7 @@ func Assess(m models.Market, y, n models.TokenBook, q int64, now time.Time, maxA
 		r.Reason = "Gamma minimum order notional missing or unsupported"
 		return r, nil
 	}
-	yp, np := big.NewRat(q*int64(a.Price), 10000), big.NewRat(q*int64(b.Price), 10000)
+	yp, np := yc.premium, nc.premium
 	if yp.Cmp(minNotional) < 0 || np.Cmp(minNotional) < 0 {
 		r.Status = "below_minimum"
 		r.Reason = "Each leg must also meet Gamma's documented minimum collateral notional; both interpretations of minimum-size fields are enforced conservatively"
@@ -266,15 +289,17 @@ func Assess(m models.Market, y, n models.TokenBook, q int64, now time.Time, maxA
 		r.Reason = e.Error() + "; fee-adjusted comparison withheld"
 		return r, nil
 	}
-	yf, nf := fee(q, a.Price, rate), fee(q, b.Price, rate)
+	yc, _ = walkAsks(y, q, levels, rate)
+	nc, _ = walkAsks(n, q, levels, rate)
+	r.YesDepth, r.NoDepth = &yc.detail, &nc.detail
+	yf, nf := yc.fees, nc.fees
 	fees := new(big.Rat).Add(yf, nf)
 	total := new(big.Rat).Add(premium, fees)
 	benchmark := big.NewRat(q, 1)
 	cashDifference := new(big.Rat).Sub(benchmark, total)
 	// If buy fees are withheld as outcome units, round the estimated deduction up
 	// to a millionth and only benchmark the smaller remaining YES/NO balance.
-	ydeduct := ceil(new(big.Rat).Quo(yf, big.NewRat(int64(a.Price), 10000)), 1000000)
-	ndeduct := ceil(new(big.Rat).Quo(nf, big.NewRat(int64(b.Price), 10000)), 1000000)
+	ydeduct, ndeduct := yc.deduction, nc.deduction
 	net := new(big.Rat).Sub(benchmark, ydeduct)
 	other := new(big.Rat).Sub(benchmark, ndeduct)
 	if other.Cmp(net) < 0 {
@@ -298,7 +323,7 @@ func Assess(m models.Market, y, n models.TokenBook, q int64, now time.Time, maxA
 	if cashDifference.Sign() > 0 {
 		r.Status = "positive_candidate_needs_review"
 	}
-	r.Reason = "Primary estimate uses collateral fees supported by current official exchange source and SDK. Legacy token-fee values are a stress comparison, not the current pricing basis. Conditional complete-set benchmark only. Net balances, merge path and exceptional settlement are unverified; separate asks are not an atomic package. Fees rounded upward per leg; actual fill-level rounding can differ."
+	r.Reason = "Primary estimate uses collateral fees supported by current official exchange source and SDK. Legacy token-fee values are a stress comparison, not the current pricing basis. Conditional complete-set benchmark only. Net balances, merge path and exceptional settlement are unverified; separate asks are not an atomic package. Fees rounded upward per consumed price level; actual fill-level rounding can differ."
 	return r, nil
 }
 
