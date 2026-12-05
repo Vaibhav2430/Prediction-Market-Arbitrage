@@ -29,6 +29,12 @@ type walkCost struct {
 }
 
 func walkAsks(book models.TokenBook, q int64, levels int, rate *big.Rat) (walkCost, error) {
+	return walkBook(book, q, levels, rate, false)
+}
+func walkBids(book models.TokenBook, q int64, levels int, rate *big.Rat) (walkCost, error) {
+	return walkBook(book, q, levels, rate, true)
+}
+func walkBook(book models.TokenBook, q int64, levels int, rate *big.Rat, sell bool) (walkCost, error) {
 	r := walkCost{premium: new(big.Rat), fees: new(big.Rat), deduction: new(big.Rat)}
 	if q < 1 || q > 1000000 || levels < 1 || levels > 1000 || book.TickSize <= 0 || book.MinOrderSize <= 0 {
 		return r, fmt.Errorf("invalid depth constraints")
@@ -38,12 +44,16 @@ func walkAsks(book models.TokenBook, q int64, levels int, rate *big.Rat) (walkCo
 	// Capacity is capped at the maximum supported quantity, preventing overflow
 	// even for unusually large API sizes. Validate all levels in the chosen bound.
 	capacity := int64(0)
-	for i, level := range book.Asks {
+	quotes := book.Asks
+	if sell {
+		quotes = book.Bids
+	}
+	for i, level := range quotes {
 		if i >= levels {
 			break
 		}
-		if level.Price <= 0 || level.Price > models.Dollar || (i == 0 && level.Price == models.Dollar) || level.Size <= 0 || level.Price%book.TickSize != 0 || (i > 0 && level.Price <= previous) {
-			return r, fmt.Errorf("invalid, duplicate or unsorted ask within depth bound")
+		if level.Price <= 0 || level.Price > models.Dollar || (!sell && i == 0 && level.Price == models.Dollar) || level.Size <= 0 || level.Price%book.TickSize != 0 || (i > 0 && ((!sell && level.Price <= previous) || (sell && level.Price >= previous))) {
+			return r, fmt.Errorf("invalid, duplicate or unsorted quote within depth bound")
 		}
 		previous = level.Price
 		add := int64(level.Size)
@@ -66,7 +76,9 @@ func walkAsks(book models.TokenBook, q int64, levels int, rate *big.Rat) (walkCo
 		fee = ceil(fee, 100000)
 		r.premium.Add(r.premium, premium)
 		r.fees.Add(r.fees, fee)
-		r.deduction.Add(r.deduction, ceil(new(big.Rat).Quo(fee, price), 1000000))
+		if !sell {
+			r.deduction.Add(r.deduction, ceil(new(big.Rat).Quo(fee, price), 1000000))
+		}
 		r.detail.Fills = append(r.detail.Fills, LevelCost{level.Price, models.Shares(take), premium.FloatString(10), fee.FloatString(5)})
 		remaining -= take
 	}
@@ -80,15 +92,24 @@ func walkAsks(book models.TokenBook, q int64, levels int, rate *big.Rat) (walkCo
 
 // SelectDepthQuantity searches monotonically increasing cumulative notional,
 // choosing the smallest whole quantity satisfying both legs within a fixed cap.
-func SelectDepthQuantity(m models.Market, y, n models.TokenBook, cap int64, levels int) (r Sizing) {
+func SelectDepthQuantity(m models.Market, y, n models.TokenBook, cap int64, levels int) Sizing {
+	return selectDepthQuantity(m, y, n, cap, levels, false)
+}
+func bestQuote(book models.TokenBook, sell bool) *models.TokenLevel {
+	if sell {
+		return book.BestBid()
+	}
+	return book.BestAsk()
+}
+func selectDepthQuantity(m models.Market, y, n models.TokenBook, cap int64, levels int, sell bool) (r Sizing) {
 	r = Sizing{Status: "no_feasible_size", Cap: cap, DepthLevels: levels}
 	// Preserve the historical top-only field; report depth capacity separately.
 	defer func() {
 		r.DepthAvailable = r.Available
 		r.Available = 0
-		if y.BestAsk() != nil && n.BestAsk() != nil {
-			r.Available = int64(y.BestAsk().Size) / 1000000
-			if other := int64(n.BestAsk().Size) / 1000000; other < r.Available {
+		if bestQuote(y, sell) != nil && bestQuote(n, sell) != nil {
+			r.Available = int64(bestQuote(y, sell).Size) / 1000000
+			if other := int64(bestQuote(n, sell).Size) / 1000000; other < r.Available {
 				r.Available = other
 			}
 		}
@@ -104,7 +125,7 @@ func SelectDepthQuantity(m models.Market, y, n models.TokenBook, cap int64, leve
 	}
 	r.Required, r.Available = 1, 1000000
 	for _, book := range []models.TokenBook{y, n} {
-		capacity, err := walkAsks(book, cap, levels, new(big.Rat))
+		capacity, err := walkBook(book, cap, levels, new(big.Rat), sell)
 		if err != nil {
 			r.Status, r.Reason = "invalid_quote", err.Error()
 			return r
@@ -121,7 +142,7 @@ func SelectDepthQuantity(m models.Market, y, n models.TokenBook, cap int64, leve
 			return r
 		}
 		feasible := func(q int64) bool {
-			cost, err := walkAsks(book, q, levels, new(big.Rat))
+			cost, err := walkBook(book, q, levels, new(big.Rat), sell)
 			return err == nil && cost.complete && q*1000000 >= int64(book.MinOrderSize) && cost.premium.Cmp(minimum) >= 0
 		}
 		if !feasible(hi) {
@@ -145,6 +166,6 @@ func SelectDepthQuantity(m models.Market, y, n models.TokenBook, cap int64, leve
 		r.Reason = "Combined minima exceed depth capacity or share cap"
 		return r
 	}
-	r.Status, r.Selected, r.Reason = "selected", r.Required, "Smallest whole-share size meeting cumulative notional and CLOB minimum sizes within bounded asks"
+	r.Status, r.Selected, r.Reason = "selected", r.Required, "Smallest whole-share size meeting cumulative notional and CLOB minimum sizes within bounded quotes"
 	return r
 }

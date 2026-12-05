@@ -1373,3 +1373,74 @@ This sample is conditioned on usable quotes and supported fees. Its observation
 coverage cannot be compared causally with earlier runs using different selected
 markets and times, and a short negative run cannot establish that opportunities
 never occur.
+
+### Sell-side complete-set research
+
+`cmd/complete-set-sell` estimates proceeds from selling equal quantities of YES
+and NO into their actual bid books. It uses a separate command and JSON schema
+so sale proceeds cannot be confused with buy-side premiums or legacy token-fee
+stress calculations. The buy-side command and observer remain available.
+
+```sh
+go run ./cmd/complete-set-sell -auto-size -limit 5 -depth-levels 50 -refresh-stale
+go run ./cmd/complete-set-sell -market-id 559651 -quantity 100 -depth-levels 50 -format json
+```
+
+It fetches a single bounded Gamma page (`-limit` 1..20, `-offset`), or one explicit
+market ID. `-max-requests` defaults to 100 and covers metadata, both outcome books
+and optional one-time paired refreshes. Both requests must fit the remaining
+budget before a pair begins. `-report PATH` atomically saves the full JSON report;
+the destination parent must exist. Every fetched row is assessed at the final
+scan time. Failures and unavailable books are retained; partial responses with
+errors never provide proceeds estimates. Offsets count raw catalog records and
+are continuation hints, not evidence of full coverage or successful quotes.
+
+Bid depth is consumed in descending price order, including fractional fills at
+the final level. JSON includes per-level gross proceeds/fees, weighted bid prices,
+full timestamped books, required inventory, rules and fee/minimum metadata.
+Fixed quantities are whole shares per side, 1..1,000,000. `-auto-size` chooses the
+smallest whole-share quantity meeting both conservative minimum gates, within
+`-max-auto-quantity` (default 10,000) and the configured depth bound; it neither
+reads balances nor optimizes profit. Missing bids are never inferred from asks,
+complements or Gamma indicative prices. Insufficient depth withholds a full-pair
+comparison rather than substituting partial proceeds.
+
+Shared code enforces the same market readiness, protocol/position identity,
+negative-risk consistency, timestamps, receipt age, skew, tick and depth checks
+as the buy scanner. Fee metadata must be explicit and supported. The
+[documented fee formula](https://docs.polymarket.com/trading/fees.md) is applied
+per consumed bid level, rounded upward to five decimals as an estimate. SELL
+fees are deducted from collateral proceeds; each leg must cover its own estimated
+fees. Multiple actual matches at one level can round differently.
+`reports/complete-set-sell-cost-review.json` records the official documents and
+pinned exchange source inspected for the model.
+
+`net_proceeds_minus_benchmark` equals estimated gross sale proceeds minus fee
+estimates minus the nominal quantity of collateral for the balanced set. A
+positive value is labeled `positive_candidate_needs_inventory_review`, never
+verified arbitrage. It requires existing balances or an independently verified
+split route; no short selling is assumed. For existing positions, this nominal
+benchmark is not actual acquisition or opportunity cost. The
+[position documentation](https://docs.polymarket.com/trading/positions/manage.md)
+does not establish that a particular wallet can split or sell. Balances,
+approvals, operational eligibility, actual fills, split costs, gas, funding,
+conversion and collateral parity remain unverified or excluded. No orders,
+credentials, wallet queries, splits, merges or redemptions are performed.
+
+The Go tests cover descending bid depth and fractional fills, price-specific
+fees, automatic minima, insufficient/missing bids, metadata and freshness gates,
+request reservation, bounded refreshes and partial-response failures. Existing
+buy-side tests and the Python observer tests remain part of validation.
+
+The saved live sell-side sample checked 19 distinct markets: five from a bounded
+catalog page and 14 topic IDs (the first two metadata-ranked candidates per family
+from the prior pool, regardless of buy-side admission). Nine markets priced;
+eight lacked bids, one lacked sufficient bid depth and one remained stale after
+its bounded refresh. No positive net-proceeds-minus-benchmark estimate was found.
+All nine priced results were independently recomputed from consumed bid levels,
+quantities, fees and minimums. The runs used 55 public requests against their
+combined cap of 91. Full reports and retained unavailable outcomes are in
+`reports/complete-set-sell-catalog-scan.json` and
+`reports/complete-set-sell-topic-scan.json`; findings are summarized in
+`reports/complete-set-sell-summary.json`. No inventory or route was verified, and
+this bounded convenience sample does not establish absence of future opportunities.

@@ -1,0 +1,35 @@
+{
+  "mode": "read_only_sell_cost_model_review",
+  "checked_at": "2026-12-05T03:27:36.210095+00:00",
+  "documents": [
+    "https://docs.polymarket.com/trading/fees.md",
+    "https://docs.polymarket.com/trading/positions/manage.md"
+  ],
+  "source_files": [
+    {
+      "url": "https://github.com/Polymarket/ctf-exchange-v2/blob/ccc0596074f4dfd62c944fbca4de252893b82b4b/src/exchange/mixins/Trading.sol",
+      "sha256": "dd8d18fca897e664583a93944b379435e6f70e84f4190c39d669b2be62596012"
+    },
+    {
+      "url": "https://github.com/Polymarket/polymarket-v2-external/blob/741f8bbe88c3f29a1c55d1248a3dd411f622f111/src/exchange/Exchange.sol",
+      "sha256": "698f29ff5c659e7f54cb98bfe206bddd19d62e7dfbe9bddfe3f06e6d5cfadcd0"
+    }
+  ],
+  "model": "Each consumed bid-level proceeds equal shares times price. Fee estimate is shares times explicit Gamma rate times price times (1-price), exponent 1 only, rounded upward to five decimals per price level. Net proceeds subtract fees; comparison subtracts nominal q collateral for q balanced pairs.",
+  "source_findings": [
+    "Official fee documentation describes collateral fees; pinned exchange implementations deduct SELL taker fees from collateral proceeds.",
+    "Position documentation describes splitting collateral into a complete set. It does not verify any particular wallet, route availability or operational costs."
+  ],
+  "minimum_policy": "Conservatively retain both CLOB minimum share size and Gamma minimum collateral-notional gates. For sales the notional gate uses gross bid proceeds; actual order acceptance has not been tested.",
+  "unverified": [
+    "Actual fill-level rounding",
+    "Current wallet balances and permissions",
+    "Deployed bytecode equivalence to pinned source",
+    "Split route availability and actual acquisition cost",
+    "Both legs filling atomically",
+    "Funding, conversion, gas and other operational costs"
+  ],
+  "trading_performed": false,
+  "credentials_used": false,
+  "verified_arbitrage": false
+}

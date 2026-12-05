@@ -1,0 +1,30 @@
+{
+  "mode": "read_only_sell_side_research_summary",
+  "checkpoint_commit": "d9eef1a",
+  "catalog_report": "reports/complete-set-sell-catalog-scan.json",
+  "topic_report": "reports/complete-set-sell-topic-scan.json",
+  "catalog_markets": 5,
+  "topic_markets": 14,
+  "priced": 9,
+  "positive_candidates": 0,
+  "status_counts": {
+    "non_positive_estimate": 9,
+    "stale_or_invalid_snapshot": 1,
+    "insufficient_bid_liquidity": 1,
+    "missing_bid": 8
+  },
+  "public_requests": 55,
+  "request_cap": 91,
+  "source_model_review": "reports/complete-set-sell-cost-review.json",
+  "verification": {
+    "all_priced_rows_independently_recomputed": true,
+    "consumed_bid_levels_and_full_quantities_checked": true,
+    "fee_rounding_and_minimums_checked": true,
+    "exchange_and_receipt_freshness_checked": true,
+    "request_caps_respected": true
+  },
+  "conclusion": "Nine of nineteen bounded markets priced; none had positive net proceeds minus nominal collateral benchmark. No inventory, acquisition cost, approval, split-route eligibility or actual execution was verified.",
+  "selection_limitations": "Convenience sample only. Topic IDs were selected from metadata ranking independently of buy-side admission. Separate market snapshots are not simultaneous or atomic. No full-catalog or future-opportunity conclusion.",
+  "verified_arbitrage": false,
+  "trading_performed": false
+}
