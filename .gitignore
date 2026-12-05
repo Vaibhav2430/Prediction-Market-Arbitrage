@@ -47,3 +47,7 @@ secrets/
 # Local scanner build
 /scanner
 /bin/
+
+# Python research helper caches
+__pycache__/
+*.py[cod]

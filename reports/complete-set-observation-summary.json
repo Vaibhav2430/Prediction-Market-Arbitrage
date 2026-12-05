@@ -1,0 +1,80 @@
+{
+  "mode": "read_only_repeated_complete_set_research_summary",
+  "checkpoint_commit": "fcbb3c6",
+  "runs": [
+    {
+      "report": "reports/complete-set-observations/report.json",
+      "selected_markets": 12,
+      "completed_rounds": 3,
+      "observations": 36,
+      "totals": {
+        "priced_observations": 12,
+        "unpriced_observations": 24,
+        "positive_observations": 0,
+        "best_ask_priced_observations": 9,
+        "additional_depth_priced_observations": 3
+      },
+      "requests": 115,
+      "started_at": "2026-12-05T02:28:25.290242+00:00",
+      "completed_at": "2026-12-05T02:30:42.399215+00:00",
+      "family_selection_counts": {
+        "crypto-bitcoin": 2,
+        "economics-gdp": 2,
+        "weather-nyc": 2,
+        "weather-chicago": 2,
+        "sports-nba": 2,
+        "sports-nhl": 0,
+        "sports-nfl": 2
+      }
+    },
+    {
+      "report": "reports/complete-set-observations-refined/report.json",
+      "selected_markets": 14,
+      "completed_rounds": 3,
+      "observations": 42,
+      "totals": {
+        "priced_observations": 18,
+        "unpriced_observations": 24,
+        "positive_observations": 0,
+        "best_ask_priced_observations": 9,
+        "additional_depth_priced_observations": 9
+      },
+      "requests": 133,
+      "started_at": "2026-12-05T02:30:01.797961+00:00",
+      "completed_at": "2026-12-05T02:34:17.711625+00:00",
+      "family_selection_counts": {
+        "crypto-bitcoin": 2,
+        "economics-gdp": 2,
+        "weather-nyc": 2,
+        "weather-chicago": 2,
+        "sports-nba": 2,
+        "sports-nhl": 2,
+        "sports-nfl": 2
+      }
+    }
+  ],
+  "unique_markets_across_runs": 23,
+  "observations_across_runs": 78,
+  "additional_public_nhl_wording_inspection_requests": 1,
+  "total_accounted_public_requests": 249,
+  "positive_observations": 0,
+  "verified_arbitrage": false,
+  "sampling_change": "Initial sample used API order within each event and rejected the NHL be-named-champion wording. Refined sample ranks reported liquidity within each event and recognizes that NHL wording. Both complete runs are retained. No price-based substitutions occurred within a run.",
+  "verification": {
+    "complete_quantities_and_level_fees_independently_recomputed": 30,
+    "all_request_caps_respected": true,
+    "all_inter_round_gaps_at_least_60_seconds": true,
+    "refined_report_matches_archived_executed_observer_source": true
+  },
+  "post_run_fix": "The delivered observer also marks failed/incomplete positive rechecks as incomplete; tested with mocked end-to-end runs. This path was unused in the saved live scans.",
+  "conclusion": "No positive estimates observed in either short, bounded run. No positive required a follow-up merge review. Weather dates are upcoming metadata, but many books still lack asks. No absence-of-opportunities or executable-arbitrage conclusion.",
+  "limitations": [
+    "Bounded topic convenience sample, not representative or full-catalog coverage.",
+    "Literal YES/NO only; team-labelled outcomes are excluded.",
+    "Weather dates come from explicit event slugs, not verified settlement rules; reported deadlines are metadata.",
+    "Each market has its own evaluation time. Best-ask comparison uses the same snapshots and time within that market.",
+    "Automatic quantities can differ between observations. Repeated positives do not prove continuous availability.",
+    "Fees remain estimates; actual fill-level rounding and separate-leg execution are unverified.",
+    "No orders, credentials, balances, approvals, merges or redemption operations. Merge eligibility remains unverified."
+  ]
+}

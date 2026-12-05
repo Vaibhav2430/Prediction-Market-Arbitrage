@@ -1244,3 +1244,85 @@ Quotes and results can change. No positive candidate required further review in
 this sample. Any future positive estimate still requires current fee, freshness
 and merge-route review; fills, wallet balances, approvals and actual merge
 eligibility remain unverified. No orders or position operations were performed.
+
+### Upcoming samples and repeated observations
+
+A finite, read-only research helper selects upcoming NYC/Chicago weather and
+NBA Finals, NHL Stanley Cup and NFL championship winners, alongside Bitcoin and
+GDP markets. It runs the existing complete-set scanner for the same selected IDs
+in several rounds. It uses Python 3.9+, `curl` with TLS verification enabled, and
+Go; no Python packages, credentials or trading connection are required.
+
+```sh
+python3 scripts/observe_complete_sets.py --rounds 3 --interval-seconds 60 --per-family 2
+python3 -m unittest discover -s scripts -p 'test_*.py'
+```
+
+By default each of seven family queries inspects one search page and at most five
+events, selecting at most two markets per family. Selection requires active,
+open, order-accepting books with precise future reported deadlines and literal
+YES/NO outcomes. Weather must match tomorrow in the city's timezone, the city,
+an explicit year-bearing event slug and the question's month/day. An unknown or
+conflicting observation date is omitted. These metadata checks do not verify the
+market's settlement rules. Sports filters exclude ads, entertainment and
+conference winners from these specific championship samples.
+
+Within each event, selection prefers Gamma's reported liquidity, then preserves
+API order for ties; it cycles across returned events. This is sampling metadata,
+not executable liquidity. No indicative prices enter selection or costs. A
+reported liquidity value cannot establish that either side currently has asks.
+Missing and stale books remain visible in every round and are not replaced by
+more favorable samples after seeing prices.
+
+Defaults cap the sample at 14 markets and 42 observations over three rounds,
+with a 60-second minimum gap after each completed round. Each observation uses
+50 ask levels, a 10,000-share automatic-size cap, the existing age/skew gates,
+and at most five public requests including one paired-book refresh. Up to five
+positive markets receive an additional bounded check at their previously
+observed quantity. The default total public-request bound, including selection
+and those rechecks, is 242. `--rounds` accepts 2..5, `--interval-seconds` 30..300,
+and `--per-family` 1..3; the report records the resulting bounds.
+
+Reports are saved after each selection and observation using atomic replacement
+in a new `reports/complete-set-observations-TIMESTAMP/` directory. An explicit
+`--output reports/NEW-DIRECTORY` is also supported; existing directories are
+refused. Failed checks are retained, positive values from failed/incomplete
+reports are withheld, and interrupted runs save their partial results. No
+standing automation is created. No report or scanner result is auto-approved.
+
+The summary distinguishes positives at all observed rounds, intermittent or
+changed positives, identity changes, never-priced markets and markets with no
+observed positive estimate. Complete positive histories require the same
+identity and fee metadata in every planned round. This only describes discrete
+observations; it does not establish uninterrupted availability. Automatic sizes
+can change between rounds, and separate market checks are not simultaneous.
+Any positive recheck records identity/fee agreement and still withholds verified
+arbitrage: wallet balances, approvals, actual fills and merge-route eligibility
+remain unverified.
+
+The saved experiment retains both selections:
+
+- `reports/complete-set-observations/report.json`: initial API-order sample,
+  12 markets checked three times; 12 priced observations versus nine at best asks.
+- `reports/complete-set-observations-refined/report.json`: liquidity-ranked sample,
+  14 markets checked three times; 18 priced observations versus nine at best asks.
+  All seven families were represented, including NBA, NHL and NFL. Six markets
+  priced in each round, including one upcoming NYC weather market; the other
+  observations lacked sufficient depth or asks. No stale result was priced.
+
+Both runs used at least 60 seconds between completed rounds. Across them there
+were 78 observations of 23 distinct IDs and no positive estimated margin. This
+is a short observation window, not evidence that opportunities never occur.
+No positive required a follow-up fee/freshness/merge review. The initial sample
+and all unavailable outcomes are preserved; the follow-up is an explicit
+sampling change, not an improvement measured on identical market selections.
+`reports/complete-set-observation-summary.json` records the comparison and checks.
+Thirty priced observations were independently recomputed for complete quantities,
+actual consumed levels, per-level fees and final differences; all request caps
+and interval bounds were respected. The two runs plus one NHL wording inspection
+used 249 public requests. This total spans two separately bounded experiments.
+
+The refined run archives its executed observer source alongside its report.
+The delivered helper additionally flags an unsuccessful positive recheck as an
+incomplete run; mocked end-to-end tests cover that path. No such recheck was
+needed in these saved live observations.
