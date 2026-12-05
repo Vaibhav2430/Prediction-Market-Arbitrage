@@ -1196,3 +1196,51 @@ asks and two failed freshness checks. The scan used three Gamma requests and
 104 book requests, including two bounded refreshes; the request cap was 125.
 These observations describe that sample at its recorded times, not current
 liquidity or a full-catalog conclusion.
+
+
+### Four-category depth research sample
+
+`data/complete-set-depth-category-samples.json` records a fresh public-search
+selection of 40 distinct markets: ten each from Bitcoin, US GDP growth, daily
+high temperatures and NFL championship winners. These are topic convenience
+samples, not representative category coverage. One search page and at most five
+events were inspected per topic; eligible markets were selected round-robin in
+API order, with literal YES/NO outcomes only. Sports selection excludes ads,
+halftime entertainment and attendance markets. No indicative prices were used.
+
+| Topic | Selected | Priced with depth | Priced at best asks | Additional priced |
+| --- | ---: | ---: | ---: | ---: |
+| Crypto | 10 | 6 | 2 | 4 |
+| Economics | 10 | 7 | 5 | 2 |
+| Weather | 10 | 0 | 0 | 0 |
+| Sports: NFL championship | 10 | 7 | 4 | 3 |
+| Total | 40 | 20 | 11 | 9 |
+
+No positive estimated margins were found. Two markets lacked sufficient bounded
+depth, nine lacked asks, and nine had stale snapshots. All ten weather markets
+were unavailable; that is a coverage limitation, not evidence of no opportunity.
+The scan used 40 Gamma and 98 book requests, including nine one-time refreshes.
+Selection used four successful public searches; four initial Python TLS failures
+were followed by the system's certificate-verified HTTPS client. TLS verification
+was never disabled. All 40 checks returned reports within their five-request caps.
+
+Full reports, including unpriced outcomes, books, rules, fee metadata, timestamps
+and same-snapshot baseline comparisons, are saved in
+`reports/complete-set-depth-{crypto,economics,weather,sports}.json`.
+`reports/complete-set-depth-category-summary.json` records totals, sampling bounds
+and limitations. Each market has its own final evaluation time; categories are
+not simultaneous snapshots. The best-ask baseline within each market uses the
+same books, sizing configuration and evaluation time as the depth estimate.
+Twenty priced rows were independently checked with decimal arithmetic for level
+premiums, per-level fee rounding, complete quantities and final differences.
+
+To repeat one selected market, substitute an ID from the selection manifest:
+
+```sh
+go run ./cmd/complete-set -market-id 2467206 -depth-levels 50 -auto-size -max-auto-quantity 10000 -refresh-stale -max-refreshes 1 -max-requests 5 -timeout 25s -format json
+```
+
+Quotes and results can change. No positive candidate required further review in
+this sample. Any future positive estimate still requires current fee, freshness
+and merge-route review; fills, wallet balances, approvals and actual merge
+eligibility remain unverified. No orders or position operations were performed.

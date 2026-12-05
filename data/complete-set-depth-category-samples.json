@@ -1,0 +1,486 @@
+{
+  "mode": "read_only_category_depth_selection",
+  "selected_at": "2026-12-05T02:20:02.451660+00:00",
+  "method": "One public-search page per topic, at most five returned events inspected; round-robin among events in API order, at most ten distinct active literal YES/NO markets per category. No indicative prices used. Topic convenience sample, not representative or verified category taxonomy. Scanner revalidates metadata and identities.",
+  "bounds": {
+    "successful_search_request_cap": 4,
+    "initial_tls_failed_attempts": 4,
+    "maximum_search_attempts_including_initial_failures": 8,
+    "events_inspected_per_query": 5,
+    "selected_per_category": 10,
+    "maximum_total_markets": 40
+  },
+  "categories": [
+    {
+      "category": "crypto",
+      "query": "Bitcoin",
+      "endpoint": "https://gamma-api.polymarket.com/public-search",
+      "parameters": {
+        "q": "Bitcoin",
+        "events_status": "active",
+        "limit_per_type": 5,
+        "page": 1,
+        "search_tags": "false",
+        "search_profiles": "false",
+        "keep_closed_markets": 0
+      },
+      "selected": [
+        {
+          "id": "2467206",
+          "question": "Will Bitcoin reach $95,000 by December 31, 2026?",
+          "event_id": "89502",
+          "event_title": "What price will Bitcoin hit in 2026?",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "7468869",
+          "question": "Will Bitcoin reach $74,000 November 30-December 6?",
+          "event_id": "1482303",
+          "event_title": "What price will Bitcoin hit November 30-December 6?",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "7570209",
+          "question": "Will Bitcoin reach $59,000 on December 4?",
+          "event_id": "1504388",
+          "event_title": "What price will Bitcoin hit on December 4?",
+          "protocol_version_at_selection": "v2"
+        },
+        {
+          "id": "7494875",
+          "question": "Will Bitcoin reach $100,000 in December?",
+          "event_id": "1488034",
+          "event_title": "What price will Bitcoin hit in December?",
+          "protocol_version_at_selection": "v2"
+        },
+        {
+          "id": "1144471",
+          "question": "Will Satoshi move any Bitcoin in 2026?",
+          "event_id": "153719",
+          "event_title": "Will Satoshi move any Bitcoin by...?",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "701486",
+          "question": "Will Bitcoin reach $200,000 by December 31, 2026?",
+          "event_id": "89502",
+          "event_title": "What price will Bitcoin hit in 2026?",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "7468873",
+          "question": "Will Bitcoin reach $72,000 November 30-December 6?",
+          "event_id": "1482303",
+          "event_title": "What price will Bitcoin hit November 30-December 6?",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "7570210",
+          "question": "Will Bitcoin reach $58,000 on December 4?",
+          "event_id": "1504388",
+          "event_title": "What price will Bitcoin hit on December 4?",
+          "protocol_version_at_selection": "v2"
+        },
+        {
+          "id": "7494876",
+          "question": "Will Bitcoin reach $82,500 in December?",
+          "event_id": "1488034",
+          "event_title": "What price will Bitcoin hit in December?",
+          "protocol_version_at_selection": "v2"
+        },
+        {
+          "id": "7559110",
+          "question": "Will Satoshi move any Bitcoin by December 31, 2027?",
+          "event_id": "153719",
+          "event_title": "Will Satoshi move any Bitcoin by...?",
+          "protocol_version_at_selection": "v1"
+        }
+      ],
+      "omitted": {
+        "inactive_or_closed": 55
+      },
+      "returned_event_count": 5,
+      "pagination": {
+        "hasMore": true,
+        "totalResults": 838
+      },
+      "inspected_events": [
+        {
+          "id": "89502",
+          "title": "What price will Bitcoin hit in 2026?",
+          "markets_returned": 47
+        },
+        {
+          "id": "1482303",
+          "title": "What price will Bitcoin hit November 30-December 6?",
+          "markets_returned": 27
+        },
+        {
+          "id": "1504388",
+          "title": "What price will Bitcoin hit on December 4?",
+          "markets_returned": 16
+        },
+        {
+          "id": "1488034",
+          "title": "What price will Bitcoin hit in December?",
+          "markets_returned": 25
+        },
+        {
+          "id": "153719",
+          "title": "Will Satoshi move any Bitcoin by...?",
+          "markets_returned": 3
+        }
+      ],
+      "eligible_not_selected_in_inspected_events": 53
+    },
+    {
+      "category": "economics",
+      "query": "US GDP growth",
+      "endpoint": "https://gamma-api.polymarket.com/public-search",
+      "parameters": {
+        "q": "US GDP growth",
+        "events_status": "active",
+        "limit_per_type": 5,
+        "page": 1,
+        "search_tags": "false",
+        "search_profiles": "false",
+        "keep_closed_markets": 0
+      },
+      "selected": [
+        {
+          "id": "6390705",
+          "question": "Will US GDP growth in Q4 2026 be less than 1.5%?",
+          "event_id": "1278505",
+          "event_title": "US GDP growth in Q4 2026?",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "677164",
+          "question": "Will US GDP growth in 2026 be less than 0.5%?",
+          "event_id": "79137",
+          "event_title": "GDP growth in 2026",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "6390706",
+          "question": "Will US GDP growth in Q4 2026 be between 1.5% and 2.0%?",
+          "event_id": "1278505",
+          "event_title": "US GDP growth in Q4 2026?",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "677165",
+          "question": "Will US GDP growth in 2026 be between 0.5% and 1.0%?",
+          "event_id": "79137",
+          "event_title": "GDP growth in 2026",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "6390707",
+          "question": "Will US GDP growth in Q4 2026 be between 2.0% and 2.5%?",
+          "event_id": "1278505",
+          "event_title": "US GDP growth in Q4 2026?",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "677166",
+          "question": "Will US GDP growth in 2026 be between 1.0% and 1.5%?",
+          "event_id": "79137",
+          "event_title": "GDP growth in 2026",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "6390708",
+          "question": "Will US GDP growth in Q4 2026 be between 2.5% and 3.0%?",
+          "event_id": "1278505",
+          "event_title": "US GDP growth in Q4 2026?",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "677167",
+          "question": "Will US GDP growth in 2026 be between 1.5% and 2.0%?",
+          "event_id": "79137",
+          "event_title": "GDP growth in 2026",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "6390709",
+          "question": "Will US GDP growth in Q4 2026 be between 3.0% and 3.5%?",
+          "event_id": "1278505",
+          "event_title": "US GDP growth in Q4 2026?",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "677168",
+          "question": "Will US GDP growth in 2026 be between 2.0% and 2.5%?",
+          "event_id": "79137",
+          "event_title": "GDP growth in 2026",
+          "protocol_version_at_selection": "v1"
+        }
+      ],
+      "omitted": {},
+      "returned_event_count": 2,
+      "pagination": {
+        "hasMore": false,
+        "totalResults": 2
+      },
+      "inspected_events": [
+        {
+          "id": "1278505",
+          "title": "US GDP growth in Q4 2026?",
+          "markets_returned": 7
+        },
+        {
+          "id": "79137",
+          "title": "GDP growth in 2026",
+          "markets_returned": 6
+        }
+      ],
+      "eligible_not_selected_in_inspected_events": 3
+    },
+    {
+      "category": "weather",
+      "query": "highest temperature",
+      "endpoint": "https://gamma-api.polymarket.com/public-search",
+      "parameters": {
+        "q": "highest temperature",
+        "events_status": "active",
+        "limit_per_type": 5,
+        "page": 1,
+        "search_tags": "false",
+        "search_profiles": "false",
+        "keep_closed_markets": 0
+      },
+      "selected": [
+        {
+          "id": "7527647",
+          "question": "Will the highest temperature in New York City be 47\u00b0F or below on December 4?",
+          "event_id": "1493914",
+          "event_title": "Highest temperature in NYC on December 4?",
+          "protocol_version_at_selection": "v2"
+        },
+        {
+          "id": "7525794",
+          "question": "Will the highest temperature in Hong Kong be 19\u00b0C or below on December 4?",
+          "event_id": "1493482",
+          "event_title": "Highest temperature in Hong Kong on December 4?",
+          "protocol_version_at_selection": "v2"
+        },
+        {
+          "id": "7529135",
+          "question": "Will the highest temperature in Buenos Aires be 24\u00b0C or below on December 4?",
+          "event_id": "1494391",
+          "event_title": "Highest temperature in Buenos Aires on December 4?",
+          "protocol_version_at_selection": "v2"
+        },
+        {
+          "id": "7552499",
+          "question": "Will the highest temperature in Paris be 2\u00b0C or below on December 5?",
+          "event_id": "1498971",
+          "event_title": "Highest temperature in Paris on December 5?",
+          "protocol_version_at_selection": "v2"
+        },
+        {
+          "id": "7552877",
+          "question": "Will the highest temperature in Qingdao be 11\u00b0C or below on December 5?",
+          "event_id": "1499036",
+          "event_title": "Highest temperature in Qingdao on December 5?",
+          "protocol_version_at_selection": "v2"
+        },
+        {
+          "id": "7527648",
+          "question": "Will the highest temperature in New York City be between 48-49\u00b0F on December 4?",
+          "event_id": "1493914",
+          "event_title": "Highest temperature in NYC on December 4?",
+          "protocol_version_at_selection": "v2"
+        },
+        {
+          "id": "7525795",
+          "question": "Will the highest temperature in Hong Kong be 20\u00b0C on December 4?",
+          "event_id": "1493482",
+          "event_title": "Highest temperature in Hong Kong on December 4?",
+          "protocol_version_at_selection": "v2"
+        },
+        {
+          "id": "7529136",
+          "question": "Will the highest temperature in Buenos Aires be 25\u00b0C on December 4?",
+          "event_id": "1494391",
+          "event_title": "Highest temperature in Buenos Aires on December 4?",
+          "protocol_version_at_selection": "v2"
+        },
+        {
+          "id": "7552500",
+          "question": "Will the highest temperature in Paris be 3\u00b0C on December 5?",
+          "event_id": "1498971",
+          "event_title": "Highest temperature in Paris on December 5?",
+          "protocol_version_at_selection": "v2"
+        },
+        {
+          "id": "7552879",
+          "question": "Will the highest temperature in Qingdao be 12\u00b0C on December 5?",
+          "event_id": "1499036",
+          "event_title": "Highest temperature in Qingdao on December 5?",
+          "protocol_version_at_selection": "v2"
+        }
+      ],
+      "omitted": {},
+      "returned_event_count": 5,
+      "pagination": {
+        "hasMore": true,
+        "totalResults": 146
+      },
+      "inspected_events": [
+        {
+          "id": "1493914",
+          "title": "Highest temperature in NYC on December 4?",
+          "markets_returned": 11
+        },
+        {
+          "id": "1493482",
+          "title": "Highest temperature in Hong Kong on December 4?",
+          "markets_returned": 11
+        },
+        {
+          "id": "1494391",
+          "title": "Highest temperature in Buenos Aires on December 4?",
+          "markets_returned": 11
+        },
+        {
+          "id": "1498971",
+          "title": "Highest temperature in Paris on December 5?",
+          "markets_returned": 11
+        },
+        {
+          "id": "1499036",
+          "title": "Highest temperature in Qingdao on December 5?",
+          "markets_returned": 11
+        }
+      ],
+      "eligible_not_selected_in_inspected_events": 45
+    },
+    {
+      "category": "sports",
+      "query": "Super Bowl",
+      "endpoint": "https://gamma-api.polymarket.com/public-search",
+      "parameters": {
+        "q": "Super Bowl",
+        "events_status": "active",
+        "limit_per_type": 5,
+        "page": 1,
+        "search_tags": "false",
+        "search_profiles": "false",
+        "keep_closed_markets": 0
+      },
+      "selected": [
+        {
+          "id": "1357371",
+          "question": "Will the Arizona Cardinals win the 2027 NFL league championship?",
+          "event_id": "202857",
+          "event_title": "Pro Football: 2027 Champion",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "1357372",
+          "question": "Will the Atlanta Falcons win the 2027 NFL league championship?",
+          "event_id": "202857",
+          "event_title": "Pro Football: 2027 Champion",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "1357373",
+          "question": "Will the Baltimore Ravens win the 2027 NFL league championship?",
+          "event_id": "202857",
+          "event_title": "Pro Football: 2027 Champion",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "1357374",
+          "question": "Will the Buffalo Bills win the 2027 NFL league championship?",
+          "event_id": "202857",
+          "event_title": "Pro Football: 2027 Champion",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "1357375",
+          "question": "Will the Carolina Panthers win the 2027 NFL league championship?",
+          "event_id": "202857",
+          "event_title": "Pro Football: 2027 Champion",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "1357376",
+          "question": "Will the Chicago Bears win the 2027 NFL league championship?",
+          "event_id": "202857",
+          "event_title": "Pro Football: 2027 Champion",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "1357377",
+          "question": "Will the Cincinnati Bengals win the 2027 NFL league championship?",
+          "event_id": "202857",
+          "event_title": "Pro Football: 2027 Champion",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "1357378",
+          "question": "Will the Cleveland Browns win the 2027 NFL league championship?",
+          "event_id": "202857",
+          "event_title": "Pro Football: 2027 Champion",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "1357379",
+          "question": "Will the Dallas Cowboys win the 2027 NFL league championship?",
+          "event_id": "202857",
+          "event_title": "Pro Football: 2027 Champion",
+          "protocol_version_at_selection": "v1"
+        },
+        {
+          "id": "1357380",
+          "question": "Will the Denver Broncos win the 2027 NFL league championship?",
+          "event_id": "202857",
+          "event_title": "Pro Football: 2027 Champion",
+          "protocol_version_at_selection": "v1"
+        }
+      ],
+      "omitted": {
+        "not_nfl_championship_winner": 71,
+        "inactive_or_closed": 1
+      },
+      "returned_event_count": 5,
+      "pagination": {
+        "hasMore": true,
+        "totalResults": 20
+      },
+      "inspected_events": [
+        {
+          "id": "1353477",
+          "title": "Big Game: Gatorade Shower Color",
+          "markets_returned": 7
+        },
+        {
+          "id": "1353457",
+          "title": "Which companies will run ads during the 2027 Big Game?",
+          "markets_returned": 15
+        },
+        {
+          "id": "1353480",
+          "title": "Who will attend the 2027 Big Game?",
+          "markets_returned": 24
+        },
+        {
+          "id": "202857",
+          "title": "Pro Football: 2027 Champion",
+          "markets_returned": 33
+        },
+        {
+          "id": "1353468",
+          "title": "What songs will be played at the 2027 Big Game halftime show?",
+          "markets_returned": 25
+        }
+      ],
+      "eligible_not_selected_in_inspected_events": 22,
+      "additional_topic_filter": "Question must ask whether a team will win the NFL league championship; ads, halftime and attendance excluded."
+    }
+  ]
+}

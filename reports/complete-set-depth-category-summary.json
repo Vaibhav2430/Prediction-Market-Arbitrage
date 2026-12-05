@@ -1,0 +1,167 @@
+{
+  "mode": "read_only_category_depth_research_summary",
+  "scanner_commit": "722d3e0",
+  "started_at": "2026-12-05T02:20:32.836862+00:00",
+  "selection_manifest": "data/complete-set-depth-category-samples.json",
+  "method": "One public-search page per topic, at most five returned events inspected; round-robin among events in API order, at most ten distinct active literal YES/NO markets per category. No indicative prices used. Topic convenience sample, not representative or verified category taxonomy. Scanner revalidates metadata and identities.",
+  "per_market_parameters": [
+    "-depth-levels",
+    "50",
+    "-auto-size",
+    "-max-auto-quantity",
+    "10000",
+    "-refresh-stale",
+    "-max-refreshes",
+    "1",
+    "-max-requests",
+    "5",
+    "-timeout",
+    "25s",
+    "-format",
+    "json"
+  ],
+  "evaluation_timing": "Each market assessed at its own report completion time. Best-ask and depth comparisons within a market share books and evaluation time; markets and categories are not simultaneous.",
+  "bounds": {
+    "maximum_markets": 40,
+    "maximum_market_metadata_and_book_requests": 200,
+    "selection_successful_search_requests": 4,
+    "selection_initial_tls_failed_attempts": 4,
+    "maximum_total_http_attempts_including_selection_tls_failures": 208
+  },
+  "categories": [
+    {
+      "category": "crypto",
+      "selected": 10,
+      "reports_returned": 10,
+      "summary": {
+        "priced": 6,
+        "skipped": 1,
+        "unavailable": 3,
+        "positive_candidates_need_review": 0,
+        "same_snapshot_best_ask_priced": 2,
+        "additional_markets_priced_with_depth": 4,
+        "gamma_requests": 10,
+        "order_book_requests": 22,
+        "refresh_attempts": 1
+      },
+      "status_counts": {
+        "non_positive_estimate": 6,
+        "insufficient_depth_liquidity": 1,
+        "missing_ask": 2,
+        "stale_or_invalid_snapshot": 1
+      },
+      "runner_errors": [],
+      "incomplete_reports": 0,
+      "report": "reports/complete-set-depth-crypto.json"
+    },
+    {
+      "category": "economics",
+      "selected": 10,
+      "reports_returned": 10,
+      "summary": {
+        "priced": 7,
+        "skipped": 1,
+        "unavailable": 2,
+        "positive_candidates_need_review": 0,
+        "same_snapshot_best_ask_priced": 5,
+        "additional_markets_priced_with_depth": 2,
+        "gamma_requests": 10,
+        "order_book_requests": 24,
+        "refresh_attempts": 2
+      },
+      "status_counts": {
+        "non_positive_estimate": 7,
+        "insufficient_depth_liquidity": 1,
+        "stale_or_invalid_snapshot": 2
+      },
+      "runner_errors": [],
+      "incomplete_reports": 0,
+      "report": "reports/complete-set-depth-economics.json"
+    },
+    {
+      "category": "weather",
+      "selected": 10,
+      "reports_returned": 10,
+      "summary": {
+        "priced": 0,
+        "skipped": 0,
+        "unavailable": 10,
+        "positive_candidates_need_review": 0,
+        "same_snapshot_best_ask_priced": 0,
+        "additional_markets_priced_with_depth": 0,
+        "gamma_requests": 10,
+        "order_book_requests": 32,
+        "refresh_attempts": 6
+      },
+      "status_counts": {
+        "missing_ask": 4,
+        "stale_or_invalid_snapshot": 6
+      },
+      "runner_errors": [],
+      "incomplete_reports": 0,
+      "report": "reports/complete-set-depth-weather.json"
+    },
+    {
+      "category": "sports",
+      "selected": 10,
+      "reports_returned": 10,
+      "summary": {
+        "priced": 7,
+        "skipped": 0,
+        "unavailable": 3,
+        "positive_candidates_need_review": 0,
+        "same_snapshot_best_ask_priced": 4,
+        "additional_markets_priced_with_depth": 3,
+        "gamma_requests": 10,
+        "order_book_requests": 20,
+        "refresh_attempts": 0
+      },
+      "status_counts": {
+        "missing_ask": 3,
+        "non_positive_estimate": 7
+      },
+      "runner_errors": [],
+      "incomplete_reports": 0,
+      "report": "reports/complete-set-depth-sports.json"
+    }
+  ],
+  "positive_candidates": [],
+  "verified_arbitrage": false,
+  "completed_at": "2026-12-05T02:20:46.260086+00:00",
+  "totals": {
+    "priced": 20,
+    "skipped": 2,
+    "unavailable": 18,
+    "positive_candidates_need_review": 0,
+    "same_snapshot_best_ask_priced": 11,
+    "additional_markets_priced_with_depth": 9,
+    "gamma_requests": 40,
+    "order_book_requests": 98,
+    "refresh_attempts": 9
+  },
+  "status_counts": {
+    "non_positive_estimate": 20,
+    "insufficient_depth_liquidity": 2,
+    "missing_ask": 9,
+    "stale_or_invalid_snapshot": 9
+  },
+  "actual_successful_public_requests": 142,
+  "actual_public_http_attempts_including_initial_selection_tls_failures": 146,
+  "verification": {
+    "all_selected_markets_returned": true,
+    "unique_market_ids": 40,
+    "all_per_market_request_caps_respected": true,
+    "priced_rows_independently_recomputed_with_decimal_arithmetic": 20,
+    "fees_recomputed_per_price_level": true,
+    "no_verified_arbitrage_claims": true
+  },
+  "review_conclusion": "No positive estimates in this bounded sample; no positive candidate required follow-up fee/freshness/merge review. Read-only metadata and quoted costs do not verify actual fills, balances, approvals, route availability or merge eligibility.",
+  "limitations": [
+    "Topic convenience samples, not representative category coverage; sports limited to NFL championship winners.",
+    "Literal YES/NO only; team-labelled outcomes excluded.",
+    "No searches beyond the first five events per query; eligible markets beyond ten per category omitted.",
+    "Weather results were stale or missing asks and do not establish absence of opportunities.",
+    "Prices are separate snapshots; fee rounding per level estimates unknown actual match-level rounding.",
+    "No orders, credentials, balances, merges, position operations or cross-platform equivalence claims."
+  ]
+}
