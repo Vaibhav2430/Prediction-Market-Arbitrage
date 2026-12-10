@@ -40,3 +40,16 @@ func TestSettlementCountersRemainSeparateFromUnknowns(t *testing.T) {
 		}
 	}
 }
+
+func TestRuleReportExplainsUnknownsWithoutLexicalClaims(t *testing.T) {
+	var out bytes.Buffer
+	r := discovery.Report{ExactRules: true, Samples: []discovery.Sample{{Filters: matching.FilterStats{RuleCompared: 9, RuleConflicts: 5, RuleUnresolved: 3, RuleSurvivors: 1}}}, Queue: []discovery.Candidate{{Comparison: matching.Candidate{Rules: &matching.RuleComparison{Status: "ordinary_terms_match_needs_rule_review", Matches: 8, Unknown: 4}}}}}
+	if err := printReport(&out, r, true); err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"9 compared; 5 known conflicts; 3 unresolved ordinary pairs; 1 ordinary matches", "8 documented matches, 4 unresolved fields", "never pricing eligible"} {
+		if !strings.Contains(out.String(), want) {
+			t.Fatal("missing rule explanation", want)
+		}
+	}
+}

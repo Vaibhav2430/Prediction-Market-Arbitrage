@@ -34,12 +34,13 @@ func run(ctx context.Context, args []string, out, errOut io.Writer) error {
 	format := f.String("format", "text", "text or json")
 	scanOnly := f.Bool("scan-only", false, "skip detailed evidence collection for queued candidates")
 	o := discovery.Options{}
+	f.BoolVar(&o.ExactRules, "rules-exact", true, "match documented ordinary rule fields without text similarity; unknowns never imply agreement")
 	f.IntVar(&o.Pages, "pages", 1, "pages per search/series (1..3)")
 	f.IntVar(&o.PageSize, "page-size", 100, "Kalshi records per page (1..100)")
 	f.IntVar(&o.Events, "events", 5, "Polymarket events per page (1..10)")
 	f.IntVar(&o.MaxMarkets, "max-markets", 200, "retained markets per venue/profile (1..500)")
 	f.IntVar(&o.Top, "top", 5, "new candidates to collect (1..10)")
-	f.Float64Var(&o.Threshold, "min-score", .45, "text overlap threshold, not confidence")
+	f.Float64Var(&o.Threshold, "min-score", .45, "text overlap threshold in legacy -rules-exact=false mode, not confidence")
 	f.DurationVar(&o.Horizon, "horizon", 30*24*time.Hour, "upcoming reported-deadline window (maximum 2160h)")
 	timeout := f.Duration("timeout", 3*time.Minute, "overall discovery and evidence timeout")
 	if e := f.Parse(args); e != nil {
@@ -133,10 +134,15 @@ func printReport(out io.Writer, r discovery.Report, scanOnly bool) error {
 		if _, e := fmt.Fprintf(out, "\n%s [%s]: %d Polymarket / %d Kalshi markets\n  %d cross-pairs screened; %d recognized conflicts; %d already tracked; %d survivors\n", s.Profile.ID, s.Profile.Family, s.PolymarketMarkets, s.KalshiMarkets, s.Filters.ComparedPairs, s.Filters.RejectedPairs, s.Filters.TrackedPairs, s.SurvivingPairs); e != nil {
 			return e
 		}
+		if r.ExactRules {
+			if _, e := fmt.Fprintf(out, "  Rule fields: %d compared; %d known conflicts; %d unresolved ordinary pairs; %d ordinary matches requiring manual rule review.\n", s.Filters.RuleCompared, s.Filters.RuleConflicts, s.Filters.RuleUnresolved, s.Filters.RuleSurvivors); e != nil {
+				return e
+			}
+		}
 		if _, e := fmt.Fprintf(out, "  Omitted: %d non-YES/NO markets; %d unsupported family markets; %d missing or outside the reported-deadline window\n", s.NonYesNo, s.Unsupported, s.OutsideWindow); e != nil {
 			return e
 		}
-		if _, e := fmt.Fprintf(out, "  Settlement (text/structure survivors): %d screened; %d known conflicts excluded; %d retained with unresolved rules.\n", s.Filters.SettlementScreened, s.Filters.SettlementConflicts, s.Filters.SettlementUnresolved); e != nil {
+		if _, e := fmt.Fprintf(out, "  Settlement (retained candidates): %d screened; %d known conflicts excluded; %d retained with unresolved rules.\n", s.Filters.SettlementScreened, s.Filters.SettlementConflicts, s.Filters.SettlementUnresolved); e != nil {
 			return e
 		}
 		if s.Profile.Family == "sports_game" {
@@ -164,6 +170,11 @@ func printReport(out io.Writer, r discovery.Report, scanOnly bool) error {
 		}
 	}
 	for _, c := range r.Queue {
+		if rule := c.Comparison.Rules; rule != nil {
+			if _, e := fmt.Fprintf(out, "   Rule fields: %s | %d documented matches, %d unresolved fields | never pricing eligible.\n", rule.Status, rule.Matches, rule.Unknown); e != nil {
+				return e
+			}
+		}
 		if screen := c.Comparison.Settlement; screen != nil {
 			if _, e := fmt.Fprintf(out, "   Settlement: %s | %d documented matches, %d unresolved dimensions | pricing blocked pending full manual review.\n", screen.Status, screen.Matches, screen.Unknown); e != nil {
 				return e

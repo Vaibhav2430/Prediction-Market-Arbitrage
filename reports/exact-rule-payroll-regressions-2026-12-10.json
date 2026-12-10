@@ -1,0 +1,868 @@
+{
+  "Mode": "offline_archived_rule_regressions",
+  "Source": "reports/payroll-shortlist-2026-12-10.json",
+  "SourceSHA256": "3af6b031970c1fdccfb1d805e12f3bf767791f2c9d44b995fcc6f752998537a7",
+  "Scope": "Same-YES rule-field comparison of archived evidence, not fresh quotes or an inverted-relation search; manual settlement review remains required",
+  "Comparisons": [
+    {
+      "polymarket": {
+        "venue": "polymarket",
+        "id": "7578675",
+        "scope": "Narrow API wording and explicit titles only; linked terms and clarifications are not automatically interpreted. Evidence excerpts capped at 512 characters.",
+        "fields": {
+          "cancellation": {
+            "status": "unresolved",
+            "evidence": []
+          },
+          "comparator": {
+            "value": "gte",
+            "status": "documented",
+            "evidence": [
+              "Will the US add at least 125k jobs in December?"
+            ]
+          },
+          "event": {
+            "value": "us_nonfarm_payroll_change",
+            "status": "documented",
+            "evidence": [
+              "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+            ]
+          },
+          "lower_threshold": {
+            "value": "125000",
+            "status": "documented",
+            "evidence": [
+              "Will the US add at least 125k jobs in December?"
+            ]
+          },
+          "measurement": {
+            "value": "reported_total_nonfarm_payroll_employment_change",
+            "status": "documented",
+            "evidence": [
+              "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+            ]
+          },
+          "missing_data_deadline": {
+            "value": "next_month_scheduled_release:last_available_month",
+            "status": "documented",
+            "evidence": [
+              "If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month."
+            ]
+          },
+          "observation_event": {
+            "value": "target_month_employment_report",
+            "status": "documented",
+            "evidence": [
+              "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+            ]
+          },
+          "observation_time": {
+            "value": "08:30 ET",
+            "status": "documented",
+            "evidence": [
+              "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+            ]
+          },
+          "outcome_kind": {
+            "value": "threshold",
+            "status": "documented",
+            "evidence": [
+              "Will the US add at least 125k jobs in December?"
+            ]
+          },
+          "reference_period": {
+            "value": "2026-12",
+            "status": "documented",
+            "evidence": [
+              "Will the US add at least 125k jobs in December?",
+              "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+            ]
+          },
+          "resolution_source": {
+            "value": "bls_employment_situation",
+            "status": "documented",
+            "evidence": [
+              "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+            ]
+          },
+          "revisions": {
+            "status": "unresolved",
+            "evidence": []
+          },
+          "seasonal_adjustment": {
+            "status": "unresolved",
+            "evidence": []
+          },
+          "settlement_cutoff": {
+            "status": "unresolved",
+            "evidence": []
+          },
+          "unit": {
+            "value": "jobs",
+            "status": "documented",
+            "evidence": [
+              "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+            ]
+          },
+          "upper_threshold": {
+            "status": "unresolved",
+            "evidence": [
+              "Will the US add at least 125k jobs in December?"
+            ]
+          }
+        },
+        "required_ordinary_fields": [
+          "event",
+          "reference_period",
+          "measurement",
+          "unit",
+          "outcome_kind",
+          "comparator",
+          "lower_threshold",
+          "resolution_source",
+          "observation_event",
+          "seasonal_adjustment"
+        ]
+      },
+      "kalshi": {
+        "venue": "kalshi",
+        "id": "KXPAYROLLS-26DEC-T125000",
+        "scope": "Narrow API wording and explicit titles only; linked terms and clarifications are not automatically interpreted. Evidence excerpts capped at 512 characters.",
+        "fields": {
+          "cancellation": {
+            "status": "unresolved",
+            "evidence": []
+          },
+          "comparator": {
+            "value": "gt",
+            "status": "documented",
+            "evidence": [
+              "If the increase in total non-farm payroll employment is above 125,000 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes.",
+              "Will above 125,000 jobs be added in December 2026?",
+              "Above 125,000"
+            ]
+          },
+          "event": {
+            "value": "us_nonfarm_payroll_change",
+            "status": "documented",
+            "evidence": [
+              "If the increase in total non-farm payroll employment is above 125,000 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes."
+            ]
+          },
+          "lower_threshold": {
+            "value": "125000",
+            "status": "documented",
+            "evidence": [
+              "If the increase in total non-farm payroll employment is above 125,000 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes.",
+              "Will above 125,000 jobs be added in December 2026?",
+              "Above 125,000"
+            ]
+          },
+          "measurement": {
+            "value": "reported_total_nonfarm_payroll_employment_change",
+            "status": "documented",
+            "evidence": [
+              "If the increase in total non-farm payroll employment is above 125,000 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes."
+            ]
+          },
+          "missing_data_deadline": {
+            "status": "unresolved",
+            "evidence": []
+          },
+          "observation_event": {
+            "value": "target_month_employment_report",
+            "status": "documented",
+            "evidence": [
+              "If the increase in total non-farm payroll employment is above 125,000 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes."
+            ]
+          },
+          "observation_time": {
+            "status": "unresolved",
+            "evidence": []
+          },
+          "outcome_kind": {
+            "value": "threshold",
+            "status": "documented",
+            "evidence": [
+              "If the increase in total non-farm payroll employment is above 125,000 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes.",
+              "Will above 125,000 jobs be added in December 2026?",
+              "Above 125,000"
+            ]
+          },
+          "reference_period": {
+            "value": "2026-12",
+            "status": "documented",
+            "evidence": [
+              "Will above 125,000 jobs be added in December 2026?",
+              "If the increase in total non-farm payroll employment is above 125,000 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes."
+            ]
+          },
+          "resolution_source": {
+            "value": "bls_employment_situation",
+            "status": "documented",
+            "evidence": [
+              "If the increase in total non-farm payroll employment is above 125,000 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes."
+            ]
+          },
+          "revisions": {
+            "status": "unresolved",
+            "evidence": []
+          },
+          "seasonal_adjustment": {
+            "status": "unresolved",
+            "evidence": []
+          },
+          "settlement_cutoff": {
+            "status": "unresolved",
+            "evidence": []
+          },
+          "unit": {
+            "value": "jobs",
+            "status": "documented",
+            "evidence": [
+              "If the increase in total non-farm payroll employment is above 125,000 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes."
+            ]
+          },
+          "upper_threshold": {
+            "status": "unresolved",
+            "evidence": [
+              "If the increase in total non-farm payroll employment is above 125,000 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes.",
+              "Will above 125,000 jobs be added in December 2026?",
+              "Above 125,000"
+            ]
+          }
+        },
+        "required_ordinary_fields": [
+          "event",
+          "reference_period",
+          "measurement",
+          "unit",
+          "outcome_kind",
+          "comparator",
+          "lower_threshold",
+          "resolution_source",
+          "observation_event",
+          "seasonal_adjustment"
+        ]
+      },
+      "status": "known_conflict",
+      "documented_matches": 8,
+      "known_conflicts": 1,
+      "unresolved_fields": 7,
+      "unresolved_ordinary_fields": 1,
+      "checks": [
+        {
+          "dimension": "cancellation",
+          "status": "unresolved",
+          "polymarket_evidence": [],
+          "kalshi_evidence": [],
+          "reason": "Missing or unsupported evidence is not agreement"
+        },
+        {
+          "dimension": "comparator",
+          "status": "known_conflict",
+          "polymarket_value": "gte",
+          "kalshi_value": "gt",
+          "polymarket_evidence": [
+            "Will the US add at least 125k jobs in December?"
+          ],
+          "kalshi_evidence": [
+            "If the increase in total non-farm payroll employment is above 125,000 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes.",
+            "Will above 125,000 jobs be added in December 2026?",
+            "Above 125,000"
+          ],
+          "reason": "Documented field values differ"
+        },
+        {
+          "dimension": "event",
+          "status": "documented_match",
+          "polymarket_value": "us_nonfarm_payroll_change",
+          "kalshi_value": "us_nonfarm_payroll_change",
+          "polymarket_evidence": [
+            "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+          ],
+          "kalshi_evidence": [
+            "If the increase in total non-farm payroll employment is above 125,000 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes."
+          ],
+          "reason": "Same explicitly extracted field; full applicability still requires manual review"
+        },
+        {
+          "dimension": "lower_threshold",
+          "status": "documented_match",
+          "polymarket_value": "125000",
+          "kalshi_value": "125000",
+          "polymarket_evidence": [
+            "Will the US add at least 125k jobs in December?"
+          ],
+          "kalshi_evidence": [
+            "If the increase in total non-farm payroll employment is above 125,000 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes.",
+            "Will above 125,000 jobs be added in December 2026?",
+            "Above 125,000"
+          ],
+          "reason": "Same explicitly extracted field; full applicability still requires manual review"
+        },
+        {
+          "dimension": "measurement",
+          "status": "documented_match",
+          "polymarket_value": "reported_total_nonfarm_payroll_employment_change",
+          "kalshi_value": "reported_total_nonfarm_payroll_employment_change",
+          "polymarket_evidence": [
+            "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+          ],
+          "kalshi_evidence": [
+            "If the increase in total non-farm payroll employment is above 125,000 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes."
+          ],
+          "reason": "Same explicitly extracted field; full applicability still requires manual review"
+        },
+        {
+          "dimension": "missing_data_deadline",
+          "status": "unresolved",
+          "polymarket_value": "next_month_scheduled_release:last_available_month",
+          "polymarket_evidence": [
+            "If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month."
+          ],
+          "kalshi_evidence": [],
+          "reason": "Missing or unsupported evidence is not agreement"
+        },
+        {
+          "dimension": "observation_event",
+          "status": "documented_match",
+          "polymarket_value": "target_month_employment_report",
+          "kalshi_value": "target_month_employment_report",
+          "polymarket_evidence": [
+            "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+          ],
+          "kalshi_evidence": [
+            "If the increase in total non-farm payroll employment is above 125,000 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes."
+          ],
+          "reason": "Same explicitly extracted field; full applicability still requires manual review"
+        },
+        {
+          "dimension": "observation_time",
+          "status": "unresolved",
+          "polymarket_value": "08:30 ET",
+          "polymarket_evidence": [
+            "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+          ],
+          "kalshi_evidence": [],
+          "reason": "Missing or unsupported evidence is not agreement"
+        },
+        {
+          "dimension": "outcome_kind",
+          "status": "documented_match",
+          "polymarket_value": "threshold",
+          "kalshi_value": "threshold",
+          "polymarket_evidence": [
+            "Will the US add at least 125k jobs in December?"
+          ],
+          "kalshi_evidence": [
+            "If the increase in total non-farm payroll employment is above 125,000 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes.",
+            "Will above 125,000 jobs be added in December 2026?",
+            "Above 125,000"
+          ],
+          "reason": "Same explicitly extracted field; full applicability still requires manual review"
+        },
+        {
+          "dimension": "reference_period",
+          "status": "documented_match",
+          "polymarket_value": "2026-12",
+          "kalshi_value": "2026-12",
+          "polymarket_evidence": [
+            "Will the US add at least 125k jobs in December?",
+            "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+          ],
+          "kalshi_evidence": [
+            "Will above 125,000 jobs be added in December 2026?",
+            "If the increase in total non-farm payroll employment is above 125,000 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes."
+          ],
+          "reason": "Same explicitly extracted field; full applicability still requires manual review"
+        },
+        {
+          "dimension": "resolution_source",
+          "status": "documented_match",
+          "polymarket_value": "bls_employment_situation",
+          "kalshi_value": "bls_employment_situation",
+          "polymarket_evidence": [
+            "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+          ],
+          "kalshi_evidence": [
+            "If the increase in total non-farm payroll employment is above 125,000 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes."
+          ],
+          "reason": "Same explicitly extracted field; full applicability still requires manual review"
+        },
+        {
+          "dimension": "revisions",
+          "status": "unresolved",
+          "polymarket_evidence": [],
+          "kalshi_evidence": [],
+          "reason": "Missing or unsupported evidence is not agreement"
+        },
+        {
+          "dimension": "seasonal_adjustment",
+          "status": "unresolved",
+          "polymarket_evidence": [],
+          "kalshi_evidence": [],
+          "reason": "Missing or unsupported evidence is not agreement"
+        },
+        {
+          "dimension": "settlement_cutoff",
+          "status": "unresolved",
+          "polymarket_evidence": [],
+          "kalshi_evidence": [],
+          "reason": "Missing or unsupported evidence is not agreement"
+        },
+        {
+          "dimension": "unit",
+          "status": "documented_match",
+          "polymarket_value": "jobs",
+          "kalshi_value": "jobs",
+          "polymarket_evidence": [
+            "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+          ],
+          "kalshi_evidence": [
+            "If the increase in total non-farm payroll employment is above 125,000 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes."
+          ],
+          "reason": "Same explicitly extracted field; full applicability still requires manual review"
+        },
+        {
+          "dimension": "full_settlement_review",
+          "status": "unresolved",
+          "polymarket_evidence": null,
+          "kalshi_evidence": null,
+          "reason": "Linked terms, clarifications, outcome direction and exceptional payout scenarios require manual review"
+        }
+      ],
+      "pricing_eligible": false
+    },
+    {
+      "polymarket": {
+        "venue": "polymarket",
+        "id": "7578669",
+        "scope": "Narrow API wording and explicit titles only; linked terms and clarifications are not automatically interpreted. Evidence excerpts capped at 512 characters.",
+        "fields": {
+          "cancellation": {
+            "status": "unresolved",
+            "evidence": []
+          },
+          "comparator": {
+            "value": "lt",
+            "status": "documented",
+            "evidence": [
+              "Will the US lose jobs in December?"
+            ]
+          },
+          "event": {
+            "value": "us_nonfarm_payroll_change",
+            "status": "documented",
+            "evidence": [
+              "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+            ]
+          },
+          "lower_threshold": {
+            "value": "0",
+            "status": "documented",
+            "evidence": [
+              "Will the US lose jobs in December?"
+            ]
+          },
+          "measurement": {
+            "value": "reported_total_nonfarm_payroll_employment_change",
+            "status": "documented",
+            "evidence": [
+              "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+            ]
+          },
+          "missing_data_deadline": {
+            "value": "next_month_scheduled_release:last_available_month",
+            "status": "documented",
+            "evidence": [
+              "If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month."
+            ]
+          },
+          "observation_event": {
+            "value": "target_month_employment_report",
+            "status": "documented",
+            "evidence": [
+              "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+            ]
+          },
+          "observation_time": {
+            "value": "08:30 ET",
+            "status": "documented",
+            "evidence": [
+              "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+            ]
+          },
+          "outcome_kind": {
+            "value": "threshold",
+            "status": "documented",
+            "evidence": [
+              "Will the US lose jobs in December?"
+            ]
+          },
+          "reference_period": {
+            "value": "2026-12",
+            "status": "documented",
+            "evidence": [
+              "Will the US lose jobs in December?",
+              "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+            ]
+          },
+          "resolution_source": {
+            "value": "bls_employment_situation",
+            "status": "documented",
+            "evidence": [
+              "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+            ]
+          },
+          "revisions": {
+            "status": "unresolved",
+            "evidence": []
+          },
+          "seasonal_adjustment": {
+            "status": "unresolved",
+            "evidence": []
+          },
+          "settlement_cutoff": {
+            "status": "unresolved",
+            "evidence": []
+          },
+          "unit": {
+            "value": "jobs",
+            "status": "documented",
+            "evidence": [
+              "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+            ]
+          },
+          "upper_threshold": {
+            "status": "unresolved",
+            "evidence": [
+              "Will the US lose jobs in December?"
+            ]
+          }
+        },
+        "required_ordinary_fields": [
+          "event",
+          "reference_period",
+          "measurement",
+          "unit",
+          "outcome_kind",
+          "comparator",
+          "lower_threshold",
+          "resolution_source",
+          "observation_event",
+          "seasonal_adjustment"
+        ]
+      },
+      "kalshi": {
+        "venue": "kalshi",
+        "id": "KXPAYROLLS-26DEC-T0",
+        "scope": "Narrow API wording and explicit titles only; linked terms and clarifications are not automatically interpreted. Evidence excerpts capped at 512 characters.",
+        "fields": {
+          "cancellation": {
+            "status": "unresolved",
+            "evidence": []
+          },
+          "comparator": {
+            "value": "gt",
+            "status": "documented",
+            "evidence": [
+              "If the increase in total non-farm payroll employment is above 0 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes.",
+              "Will above 0 jobs be added in December 2026?",
+              "Above 0"
+            ]
+          },
+          "event": {
+            "value": "us_nonfarm_payroll_change",
+            "status": "documented",
+            "evidence": [
+              "If the increase in total non-farm payroll employment is above 0 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes."
+            ]
+          },
+          "lower_threshold": {
+            "value": "0",
+            "status": "documented",
+            "evidence": [
+              "If the increase in total non-farm payroll employment is above 0 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes.",
+              "Will above 0 jobs be added in December 2026?",
+              "Above 0"
+            ]
+          },
+          "measurement": {
+            "value": "reported_total_nonfarm_payroll_employment_change",
+            "status": "documented",
+            "evidence": [
+              "If the increase in total non-farm payroll employment is above 0 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes."
+            ]
+          },
+          "missing_data_deadline": {
+            "status": "unresolved",
+            "evidence": []
+          },
+          "observation_event": {
+            "value": "target_month_employment_report",
+            "status": "documented",
+            "evidence": [
+              "If the increase in total non-farm payroll employment is above 0 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes."
+            ]
+          },
+          "observation_time": {
+            "status": "unresolved",
+            "evidence": []
+          },
+          "outcome_kind": {
+            "value": "threshold",
+            "status": "documented",
+            "evidence": [
+              "If the increase in total non-farm payroll employment is above 0 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes.",
+              "Will above 0 jobs be added in December 2026?",
+              "Above 0"
+            ]
+          },
+          "reference_period": {
+            "value": "2026-12",
+            "status": "documented",
+            "evidence": [
+              "Will above 0 jobs be added in December 2026?",
+              "If the increase in total non-farm payroll employment is above 0 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes."
+            ]
+          },
+          "resolution_source": {
+            "value": "bls_employment_situation",
+            "status": "documented",
+            "evidence": [
+              "If the increase in total non-farm payroll employment is above 0 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes."
+            ]
+          },
+          "revisions": {
+            "status": "unresolved",
+            "evidence": []
+          },
+          "seasonal_adjustment": {
+            "status": "unresolved",
+            "evidence": []
+          },
+          "settlement_cutoff": {
+            "status": "unresolved",
+            "evidence": []
+          },
+          "unit": {
+            "value": "jobs",
+            "status": "documented",
+            "evidence": [
+              "If the increase in total non-farm payroll employment is above 0 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes."
+            ]
+          },
+          "upper_threshold": {
+            "status": "unresolved",
+            "evidence": [
+              "If the increase in total non-farm payroll employment is above 0 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes.",
+              "Will above 0 jobs be added in December 2026?",
+              "Above 0"
+            ]
+          }
+        },
+        "required_ordinary_fields": [
+          "event",
+          "reference_period",
+          "measurement",
+          "unit",
+          "outcome_kind",
+          "comparator",
+          "lower_threshold",
+          "resolution_source",
+          "observation_event",
+          "seasonal_adjustment"
+        ]
+      },
+      "status": "known_conflict",
+      "documented_matches": 8,
+      "known_conflicts": 1,
+      "unresolved_fields": 7,
+      "unresolved_ordinary_fields": 1,
+      "checks": [
+        {
+          "dimension": "cancellation",
+          "status": "unresolved",
+          "polymarket_evidence": [],
+          "kalshi_evidence": [],
+          "reason": "Missing or unsupported evidence is not agreement"
+        },
+        {
+          "dimension": "comparator",
+          "status": "known_conflict",
+          "polymarket_value": "lt",
+          "kalshi_value": "gt",
+          "polymarket_evidence": [
+            "Will the US lose jobs in December?"
+          ],
+          "kalshi_evidence": [
+            "If the increase in total non-farm payroll employment is above 0 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes.",
+            "Will above 0 jobs be added in December 2026?",
+            "Above 0"
+          ],
+          "reason": "Documented field values differ"
+        },
+        {
+          "dimension": "event",
+          "status": "documented_match",
+          "polymarket_value": "us_nonfarm_payroll_change",
+          "kalshi_value": "us_nonfarm_payroll_change",
+          "polymarket_evidence": [
+            "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+          ],
+          "kalshi_evidence": [
+            "If the increase in total non-farm payroll employment is above 0 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes."
+          ],
+          "reason": "Same explicitly extracted field; full applicability still requires manual review"
+        },
+        {
+          "dimension": "lower_threshold",
+          "status": "documented_match",
+          "polymarket_value": "0",
+          "kalshi_value": "0",
+          "polymarket_evidence": [
+            "Will the US lose jobs in December?"
+          ],
+          "kalshi_evidence": [
+            "If the increase in total non-farm payroll employment is above 0 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes.",
+            "Will above 0 jobs be added in December 2026?",
+            "Above 0"
+          ],
+          "reason": "Same explicitly extracted field; full applicability still requires manual review"
+        },
+        {
+          "dimension": "measurement",
+          "status": "documented_match",
+          "polymarket_value": "reported_total_nonfarm_payroll_employment_change",
+          "kalshi_value": "reported_total_nonfarm_payroll_employment_change",
+          "polymarket_evidence": [
+            "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+          ],
+          "kalshi_evidence": [
+            "If the increase in total non-farm payroll employment is above 0 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes."
+          ],
+          "reason": "Same explicitly extracted field; full applicability still requires manual review"
+        },
+        {
+          "dimension": "missing_data_deadline",
+          "status": "unresolved",
+          "polymarket_value": "next_month_scheduled_release:last_available_month",
+          "polymarket_evidence": [
+            "If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month."
+          ],
+          "kalshi_evidence": [],
+          "reason": "Missing or unsupported evidence is not agreement"
+        },
+        {
+          "dimension": "observation_event",
+          "status": "documented_match",
+          "polymarket_value": "target_month_employment_report",
+          "kalshi_value": "target_month_employment_report",
+          "polymarket_evidence": [
+            "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+          ],
+          "kalshi_evidence": [
+            "If the increase in total non-farm payroll employment is above 0 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes."
+          ],
+          "reason": "Same explicitly extracted field; full applicability still requires manual review"
+        },
+        {
+          "dimension": "observation_time",
+          "status": "unresolved",
+          "polymarket_value": "08:30 ET",
+          "polymarket_evidence": [
+            "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+          ],
+          "kalshi_evidence": [],
+          "reason": "Missing or unsupported evidence is not agreement"
+        },
+        {
+          "dimension": "outcome_kind",
+          "status": "documented_match",
+          "polymarket_value": "threshold",
+          "kalshi_value": "threshold",
+          "polymarket_evidence": [
+            "Will the US lose jobs in December?"
+          ],
+          "kalshi_evidence": [
+            "If the increase in total non-farm payroll employment is above 0 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes.",
+            "Will above 0 jobs be added in December 2026?",
+            "Above 0"
+          ],
+          "reason": "Same explicitly extracted field; full applicability still requires manual review"
+        },
+        {
+          "dimension": "reference_period",
+          "status": "documented_match",
+          "polymarket_value": "2026-12",
+          "kalshi_value": "2026-12",
+          "polymarket_evidence": [
+            "Will the US lose jobs in December?",
+            "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+          ],
+          "kalshi_evidence": [
+            "Will above 0 jobs be added in December 2026?",
+            "If the increase in total non-farm payroll employment is above 0 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes."
+          ],
+          "reason": "Same explicitly extracted field; full applicability still requires manual review"
+        },
+        {
+          "dimension": "resolution_source",
+          "status": "documented_match",
+          "polymarket_value": "bls_employment_situation",
+          "kalshi_value": "bls_employment_situation",
+          "polymarket_evidence": [
+            "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+          ],
+          "kalshi_evidence": [
+            "If the increase in total non-farm payroll employment is above 0 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes."
+          ],
+          "reason": "Same explicitly extracted field; full applicability still requires manual review"
+        },
+        {
+          "dimension": "revisions",
+          "status": "unresolved",
+          "polymarket_evidence": [],
+          "kalshi_evidence": [],
+          "reason": "Missing or unsupported evidence is not agreement"
+        },
+        {
+          "dimension": "seasonal_adjustment",
+          "status": "unresolved",
+          "polymarket_evidence": [],
+          "kalshi_evidence": [],
+          "reason": "Missing or unsupported evidence is not agreement"
+        },
+        {
+          "dimension": "settlement_cutoff",
+          "status": "unresolved",
+          "polymarket_evidence": [],
+          "kalshi_evidence": [],
+          "reason": "Missing or unsupported evidence is not agreement"
+        },
+        {
+          "dimension": "unit",
+          "status": "documented_match",
+          "polymarket_value": "jobs",
+          "kalshi_value": "jobs",
+          "polymarket_evidence": [
+            "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET."
+          ],
+          "kalshi_evidence": [
+            "If the increase in total non-farm payroll employment is above 0 as reported by the Bureau of Labor Statistics Monthly Employment Situation Report for the month of December 2026, then the market resolves to Yes."
+          ],
+          "reason": "Same explicitly extracted field; full applicability still requires manual review"
+        },
+        {
+          "dimension": "full_settlement_review",
+          "status": "unresolved",
+          "polymarket_evidence": null,
+          "kalshi_evidence": null,
+          "reason": "Linked terms, clarifications, outcome direction and exceptional payout scenarios require manual review"
+        }
+      ],
+      "pricing_eligible": false
+    }
+  ]
+}

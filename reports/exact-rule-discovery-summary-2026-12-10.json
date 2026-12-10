@@ -1,0 +1,95 @@
+{
+  "mode": "read_only_exact_rule_discovery_summary",
+  "live_report": "reports/exact-rule-discovery-2026-12-10.json",
+  "generated_at": "2026-12-10T22:21:01.836143Z",
+  "counts": {
+    "all_cross_pairs": 273,
+    "tracked": 3,
+    "compared": 270,
+    "conflicts": 154,
+    "unresolved_ordinary": 116,
+    "ordinary_survivors": 0
+  },
+  "profiles": [
+    {
+      "profile": "gdp-releases",
+      "polymarket_records": 13,
+      "kalshi_records": 9,
+      "counts": {
+        "all_cross_pairs": 117,
+        "tracked": 1,
+        "compared": 116,
+        "conflicts": 0,
+        "unresolved_ordinary": 116,
+        "ordinary_survivors": 0
+      },
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": "payroll-releases",
+      "polymarket_records": 12,
+      "kalshi_records": 13,
+      "counts": {
+        "all_cross_pairs": 156,
+        "tracked": 2,
+        "compared": 154,
+        "conflicts": 154,
+        "unresolved_ordinary": 0,
+        "ordinary_survivors": 0
+      },
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "profile": "retail-sales",
+      "polymarket_records": 5,
+      "kalshi_records": 0,
+      "counts": {
+        "all_cross_pairs": 0,
+        "tracked": 0,
+        "compared": 0,
+        "conflicts": 0,
+        "unresolved_ordinary": 0,
+        "ordinary_survivors": 0
+      },
+      "warnings": [
+        "Page bounds reached with more results possible; continuation is reported, not fetched automatically."
+      ],
+      "errors": []
+    }
+  ],
+  "new_review_queue": 0,
+  "offline_regressions": "reports/exact-rule-payroll-regressions-2026-12-10.json",
+  "verification": {
+    "counters_reconciled": true,
+    "unknown_fields_never_treated_as_matches": true,
+    "diagnostic_examples_bounded_to_20_per_class": true,
+    "archived_payroll_boundary_regressions_passed": true,
+    "full_go_tests_and_vet": "passed",
+    "python_observer_tests": "16 passed"
+  },
+  "implementation_sha256": {
+    "internal/matching/rule_spec.go": "e38214cfdf49bd004227a757fd33492463863aaf8e3991bbf3e55cff77dcdfc5",
+    "internal/matching/rule_find.go": "b7f6b5a6db6fbb9af4ae29149e41ad470e152e2ec16f51ff3043ea710bc4ef0c",
+    "internal/matching/matcher.go": "787f3d4d76fc2ef42b73ac211b15302a2f4f604d66fa63538bd3f047fd68e96f",
+    "internal/discovery/discovery.go": "2295d4678f406462eaa6c930b95f6d2811d16d9ccbe99b79d6e63d58d7c7f03d",
+    "cmd/discover/main.go": "23d67967fea0ce99da4afbd3a65c3d5dcdcd3e29b1dcca2ce6c915f3069294a6"
+  },
+  "limitations": [
+    "Narrow API/title patterns, not a general natural-language or legal equivalence engine. Monthly nonfarm payroll rules have dedicated measure, signed-threshold and reference-period recognition; unsupported facts in other families remain unresolved.",
+    "No inverted mapping, domain-granularity rewrites or one-way payoff guarantees are inferred.",
+    "Source-name agreement does not verify every linked source URL or additional notice. Linked PDFs and clarifications still need manual review.",
+    "Retail-sales sampling reached its page bound and had no Kalshi markets in this sample. No full-catalog absence conclusion.",
+    "Text similarity is not a gate or ranking score in this mode. Current known-mismatch and unknown counts describe this bounded sample, not all available pairs."
+  ],
+  "pricing_eligible": false,
+  "approved_pairs": 0,
+  "price_comparisons": 0,
+  "registry_changed": false,
+  "trading_performed": false,
+  "notes": [
+    "The final unsupported-primary-predicate guard conservatively leaves GDP comparisons unresolved rather than taking a simpler title as binding.",
+    "The live report is marked incomplete for retail-sales page-bound coverage, not a transport failure."
+  ]
+}

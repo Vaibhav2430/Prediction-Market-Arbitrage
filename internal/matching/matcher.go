@@ -51,6 +51,7 @@ func FromKalshi(m kalshi.Market) Contract {
 }
 
 type Candidate struct {
+	Rules           *RuleComparison   `json:"rule_comparison,omitempty"`
 	Settlement      *SettlementScreen `json:"settlement_screen,omitempty"`
 	Status          string            `json:"status"`
 	Similarity      float64           `json:"text_similarity"`
@@ -63,9 +64,10 @@ type Candidate struct {
 }
 
 type Options struct {
-	Threshold float64
-	Top       int
-	Query     string
+	ExactRules bool
+	Threshold  float64
+	Top        int
+	Query      string
 	// Already tracked pairs are omitted from the new-review queue, not declared equivalent or currently conflicting.
 	TrackedPairs    map[string]bool
 	RulesFirst      bool
@@ -97,18 +99,24 @@ type SettlementRejection struct {
 	Screen       SettlementScreen `json:"settlement_screen"`
 }
 type FilterStats struct {
-	SettlementScreened    int                   `json:"settlement_screened_pairs"`
-	SettlementConflicts   int                   `json:"settlement_conflict_pairs"`
-	SettlementUnresolved  int                   `json:"settlement_unresolved_pairs"`
-	SettlementExamples    []SettlementRejection `json:"settlement_rejection_examples,omitempty"`
-	NBAIdentityPairs      int                   `json:"nba_same_game_pairs,omitempty"`
-	NBAIdentityRejections []Rejection           `json:"nba_same_game_rejections,omitempty"`
-	ComparedPairs         int                   `json:"compared_pairs"`
-	TrackedPairs          int                   `json:"already_tracked_pairs"`
-	RejectionExamples     []Rejection           `json:"rejection_examples"`
-	TextCandidates        int                   `json:"text_candidates"`
-	RejectedPairs         int                   `json:"rejected_pairs"`
-	RejectionReasons      map[string]int        `json:"rejection_reasons"`
+	RuleCompared           int                   `json:"rule_pairs_compared,omitempty"`
+	RuleConflicts          int                   `json:"rule_conflict_pairs,omitempty"`
+	RuleUnresolved         int                   `json:"rule_unresolved_ordinary_pairs,omitempty"`
+	RuleSurvivors          int                   `json:"rule_ordinary_survivors,omitempty"`
+	RuleExamples           []RuleComparison      `json:"rule_conflict_examples,omitempty"`
+	RuleUnresolvedExamples []RuleComparison      `json:"rule_unresolved_examples,omitempty"`
+	SettlementScreened     int                   `json:"settlement_screened_pairs"`
+	SettlementConflicts    int                   `json:"settlement_conflict_pairs"`
+	SettlementUnresolved   int                   `json:"settlement_unresolved_pairs"`
+	SettlementExamples     []SettlementRejection `json:"settlement_rejection_examples,omitempty"`
+	NBAIdentityPairs       int                   `json:"nba_same_game_pairs,omitempty"`
+	NBAIdentityRejections  []Rejection           `json:"nba_same_game_rejections,omitempty"`
+	ComparedPairs          int                   `json:"compared_pairs"`
+	TrackedPairs           int                   `json:"already_tracked_pairs"`
+	RejectionExamples      []Rejection           `json:"rejection_examples"`
+	TextCandidates         int                   `json:"text_candidates"`
+	RejectedPairs          int                   `json:"rejected_pairs"`
+	RejectionReasons       map[string]int        `json:"rejection_reasons"`
 }
 
 func Find(ctx context.Context, poly, kal []Contract, options Options) ([]Candidate, int, error) {
@@ -120,6 +128,9 @@ func FindDetailed(ctx context.Context, poly, kal []Contract, options Options) ([
 	stats := FilterStats{RejectionReasons: map[string]int{}, RejectionExamples: []Rejection{}}
 	if math.IsNaN(options.Threshold) || math.IsInf(options.Threshold, 0) || options.Threshold <= 0 || options.Threshold > 1 || options.Top < 1 || options.Top > 50 {
 		return nil, 0, stats, fmt.Errorf("threshold must be in (0,1] and top must be 1..50")
+	}
+	if options.ExactRules {
+		return findRules(ctx, poly, kal, options)
 	}
 	prepare := func(contracts []Contract) []prepared {
 		result := make([]prepared, 0, len(contracts))
@@ -247,6 +258,14 @@ func FindDetailed(ctx context.Context, poly, kal []Contract, options Options) ([
 }
 
 func better(a, b Candidate) bool {
+	if a.Rules != nil && b.Rules != nil {
+		if a.Rules.Matches != b.Rules.Matches {
+			return a.Rules.Matches > b.Rules.Matches
+		}
+		if a.Rules.Unknown != b.Rules.Unknown {
+			return a.Rules.Unknown < b.Rules.Unknown
+		}
+	}
 	if a.Settlement != nil && b.Settlement != nil {
 		if a.Settlement.Matches != b.Settlement.Matches {
 			return a.Settlement.Matches > b.Settlement.Matches

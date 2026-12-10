@@ -1444,3 +1444,145 @@ combined cap of 91. Full reports and retained unavailable outcomes are in
 `reports/complete-set-sell-topic-scan.json`; findings are summarized in
 `reports/complete-set-sell-summary.json`. No inventory or route was verified, and
 this bounded convenience sample does not establish absence of future opportunities.
+
+
+### Fresh payroll cross-platform review (December 10, 2026)
+
+A bounded payroll-family discovery run sampled 12 Polymarket and 13 Kalshi search
+records and screened 156 cross-pairs. The keyword search included annual
+unemployment outcomes; these counts are not twelve verified payroll contracts.
+Ninety-nine cross-pairs had recognized structural conflicts, and 13 survived
+wording/structure screening with unresolved settlement facts. The top three
+were captured as unapproved research candidates. Raw results are in
+`reports/payroll-discovery-2026-12-10.json`; no order books were requested.
+
+Manual review narrowed to two comparisons around the December 2026 BLS payroll
+release, which the official schedule currently places on January 8, 2027:
+
+| Comparison | Proposed mapping | Finding |
+| --- | --- | --- |
+| Polymarket 7578669: lose jobs; Kalshi KXPAYROLLS-26DEC-T0: above zero | Inverted YES | At zero both YES outcomes are false, so inversion fails. |
+| Polymarket 7578675: at least 125k; Kalshi KXPAYROLLS-26DEC-T125000: above 125,000 | Same YES | At exactly 125,000, the inclusive and strict predicates disagree. |
+
+These are ordinary-value counterexamples, not forecasts or actual resolutions.
+Each can make one putative complementary package pay zero under the stated
+mapping; this does not claim every possible package fails. Six explicit cases
+are retained in `reports/payroll-settlement-counterexamples-2026-12-10.json`.
+
+Delayed releases also prevent a documented equivalence finding. Polymarket falls
+back to the last available month at the next scheduled monthly release date;
+Kalshi ties fallback to Expiration and allows a longer wait or earlier expiration
+after a non-release announcement. Kalshi's generic three-month wording and API
+April 9 latest expiration were retained without silently reconciling exact dates.
+The API source URLs point to PPI despite the primary rules and terms identifying
+employment; this discrepancy remains unresolved. Correction, cancellation and
+dispute handling were not proven identical. Neither a common agency name nor a
+similar trading-close timestamp establishes equivalent payouts.
+
+Both pairs are now tracked in `data/shortlist-pairs.json` with current evidence
+fingerprints. Revalidation reports one aligned, three conflicting and four
+unresolved review dimensions for each pair. The captured API/clarification
+snapshots and interpretations are in `reports/payroll-shortlist-2026-12-10.json`;
+findings and source limitations are in `reports/payroll-pair-review-2026-12-10.json`.
+The two-page linked Kalshi terms PDF and supplemental event bracket metadata are
+archived under `reports/sources/`. Supplemental event labels are separately hashed
+and must be rechecked; they are not bound by the standard shortlist fingerprint.
+The BLS schedule was inspected on the official web page, but direct download
+returned HTTP 403; the saved schedule file is an explicitly labeled factual
+extraction, not an archived HTML body.
+
+```sh
+go run ./cmd/shortlist -pair-id december-payroll-loss-vs-above-zero
+go run ./cmd/shortlist -pair-id december-payroll-at-least-125k
+```
+
+No approval registry entry was added or modified, no pair passed review, and no
+cross-platform price comparison or trading was performed. API metadata may
+contain prices, but those fields were not used to compare costs. Question-level
+clarifications, all strike-specific Additional Details and the latest governing
+rulebook listing remain unverified; the two conflicts do not constitute an
+exhaustive settlement model. Changes to bound evidence invalidate the saved
+interpretations rather than silently retaining them as current.
+
+### Structured rule-field discovery
+
+`cmd/discover` now defaults to `-rules-exact=true`. It compares documented
+contract fields rather than requiring shared wording. This changes discovery's
+candidate admission, not the approval registry or price-comparison gate.
+The earlier historical discovery reports used the wording-based path, which is
+still available with `-rules-exact=false`. `-min-score` only affects that legacy
+path; it is not a confidence score or a gate/ranking signal in exact-rule mode.
+`cmd/matcher` remains the separate wording-based research tool.
+
+```sh
+# Bounded rules-first payroll scan; no books, pricing or approvals:
+go run ./cmd/discover -rules-exact -profiles data/discovery-additional-families.json -family payroll-releases -pages 2 -events 3 -max-markets 100 -horizon 1440h -scan-only
+# Full structured diagnostics across the three additional economic profiles:
+go run ./cmd/discover -rules-exact -profiles data/discovery-additional-families.json -pages 2 -events 3 -max-markets 100 -horizon 1440h -scan-only -format json
+```
+
+Each venue gets an evidence-backed `RuleSpec`: event, reference period,
+measurement, units, outcome kind, comparator, threshold(s), source,
+observation event/time, and narrow cancellation, missing-data and revision
+policies. Each field is documented, unresolved or internally conflicting.
+Numbers are normalized without floats; `125k` equals `125,000`, while `>` and
+`>=` remain different. Signed thresholds retain their sign. Monthly US payroll
+loss is recognized as `<0` only when the primary rules identify the BLS payroll
+measure and an explicit matching month/year. A display title contradicting the
+primary predicate is never resolved by choosing the convenient interpretation.
+Unsupported or compound primary comparisons remain unresolved rather than being
+rescued by a simpler title.
+
+The initial dedicated monthly-payroll parser recognizes the measure, BLS report,
+reference period and explicit seasonal adjustment. Existing typed crypto,
+weather and Fed facts contribute when supported, but missing instrument identity,
+measurement, range endpoint inclusion or period details remain unresolved. This
+is a finite pattern set, not a general natural-language contract interpreter.
+Unsupported facts are not assertions that the contract itself lacks those facts.
+Unknown year/month values are never filled from trading-close metadata, and
+fallback dates are not substituted for the target observation period. Different
+time-zone expressions stay unresolved until a verified instant can be established.
+A settlement cutoff remains unresolved rather than being inferred from an API
+expiration field. Source-name agreement does not verify all linked source URLs.
+
+The search separates known field conflicts from unresolved mandatory ordinary
+facts. Neither reaches the new candidate queue. All mandatory ordinary fields
+must be documented and equal, with no recognized policy conflict, to become a
+manual-review candidate. Missing policies remain explicit unknowns on that
+candidate; matching expiration-based language cannot establish the same cutoff
+instant without further evidence. Revision exclusions after different cutoffs
+are not treated as proof of conflicting earlier corrections. Full linked terms,
+clarifications and exceptional payout scenarios remain mandatory manual review.
+Every rule comparison reports `pricing_eligible: false`, including a match of
+all supported fields. No field match approves a registry entry.
+
+Ranking uses documented field matches and unresolved-field counts, not wording
+similarity. At most 50 candidates per profile and the configured final `-top`
+are retained. Known-conflict and unresolved diagnostics each retain at most
+20 examples per profile while their counters cover all sampled comparisons.
+Tracked pairs stay out of the new queue. Existing page, event, market, timeout
+and reported-deadline-window bounds still apply. These are bounded same-YES
+comparisons: inverted mappings, discrete-domain boundary rewrites and one-way
+payout guarantees are not automatically inferred. Evidence excerpts are capped
+at 512 characters; full candidate contracts remain available for manual review.
+
+The saved live run in `reports/exact-rule-discovery-2026-12-10.json` sampled
+13/9 GDP, 12/13 payroll and 5/0 retail-sales Polymarket/Kalshi records. Of 273
+cross-pairs, three were already tracked. Among 270 untracked comparisons, 154
+had known field conflicts and 116 had unresolved ordinary facts; none entered
+the review queue. All 154 untracked payroll comparisons were excluded, removing
+the prior loss/gain wording suggestions. The 116 unresolved comparisons were
+in GDP and require more extraction or manual research; they are not declared
+incompatible. Retail-sales search reached its page bound, so the run is marked
+incomplete and cannot establish full-catalog absence of equivalent contracts.
+
+`reports/exact-rule-payroll-regressions-2026-12-10.json` separately replays the
+two archived payroll comparisons through same-YES field matching; it is an
+offline regression, not fresh quotes or an inverted-relation proof. The existing
+manual counterexamples retain the inverted-zero and inclusive-125k findings.
+`reports/exact-rule-discovery-summary-2026-12-10.json` records reconciled counters,
+implementation hashes, limitations and verification. Tests cover a genuine
+supported-field match with unrelated titles, all-unknown records, contradictory
+predicates, negative/malformed amounts, required fields, temporal uncertainty,
+policy differences, tracking, cancellation and diagnostic bounds. No approval,
+order books, cross-platform price comparisons or trading were performed.

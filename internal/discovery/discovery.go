@@ -77,6 +77,7 @@ type Kalshi interface {
 	FetchOpenMarkets(context.Context, int, string, string) (kalshi.MarketPage, error)
 }
 type Options struct {
+	ExactRules                               bool
 	Pages, PageSize, Events, MaxMarkets, Top int
 	Threshold                                float64
 	Now                                      time.Time
@@ -117,6 +118,7 @@ type Candidate struct {
 	Comparison     matching.Candidate `json:"comparison"`
 }
 type Report struct {
+	ExactRules  bool              `json:"exact_rule_matching"`
 	Mode        string            `json:"mode"`
 	GeneratedAt time.Time         `json:"generated_at"`
 	WindowStart time.Time         `json:"reported_deadline_from"`
@@ -137,6 +139,11 @@ func Discover(ctx context.Context, cfg Config, tracked shortlist.Config, gamma G
 	r := Report{Mode: "read_only_bounded_discovery", GeneratedAt: o.Now.UTC(), WindowStart: o.Now.UTC(), WindowEnd: o.Now.Add(o.Horizon).UTC(), Note: "Pattern-based same-direction screening (NBA uses explicit team-outcome mapping), not equivalence or a full-catalog search. Date window filters platform-reported deadlines, not proven event cutoffs. Narrow API settlement clauses are screened before ranking: known conflicts are excluded; documented matches get review priority. Full settlement review is always required before pricing. Unknown facts remain unresolved; inverted equivalents and lower-ranked/unsampled markets may be missed. No pricing, approval, registry changes or trading.", Samples: []Sample{}, Queue: []Candidate{}}
 	if e := o.Validate(); e != nil {
 		return r, e
+	}
+	r.ExactRules = o.ExactRules
+	if o.ExactRules {
+		r.Mode = "read_only_bounded_rule_discovery"
+		r.Note = "Exact documented rule-field screening, independent of text similarity. Unknown ordinary facts remain unresolved and cannot enter the candidate queue. Known boundary/policy conflicts are excluded. Matching ordinary fields with unresolved settlement rules remain manual research only. Narrow API patterns do not interpret all linked terms or notice scopes. Same-YES direction only, no semantic proof, full-catalog coverage, pricing, approval or trading."
 	}
 	already := map[string]bool{}
 	for _, p := range tracked.Pairs {
@@ -270,7 +277,7 @@ func Discover(ctx context.Context, cfg Config, tracked shortlist.Config, gamma G
 		}
 		sample.PolymarketMarkets = len(ps)
 		sample.KalshiMarkets = len(ks)
-		candidates, total, stats, e := matching.FindDetailed(ctx, ps, ks, matching.Options{Threshold: o.Threshold, Top: 50, TrackedPairs: already, RulesFirst: true, SettlementFirst: true})
+		candidates, total, stats, e := matching.FindDetailed(ctx, ps, ks, matching.Options{ExactRules: o.ExactRules, Threshold: o.Threshold, Top: 50, TrackedPairs: already, RulesFirst: true, SettlementFirst: true})
 		sample.Filters = stats
 		sample.SurvivingPairs = total
 		sample.RetainedCandidates = len(candidates)
@@ -278,7 +285,7 @@ func Discover(ctx context.Context, cfg Config, tracked shortlist.Config, gamma G
 			sample.Errors = append(sample.Errors, "matching: "+e.Error())
 		}
 		if total > len(candidates) {
-			sample.Warnings = append(sample.Warnings, "Retained only the top 50 settlement-prioritized survivors in this profile; lower-ranked candidates may be omitted. Documented policy matches rank ahead of text similarity; unknowns remain unresolved.")
+			sample.Warnings = append(sample.Warnings, "Retained only the top 50 rule/settlement-prioritized survivors in this profile; lower-ranked candidates may be omitted. Documented policy matches rank ahead of text similarity; unknowns remain unresolved.")
 		}
 		if sample.Capped {
 			sample.Warnings = append(sample.Warnings, "Market cap reached; continuation can omit the remainder of the capped page. Narrow or expand the profile deliberately.")
@@ -300,6 +307,9 @@ func Discover(ctx context.Context, cfg Config, tracked shortlist.Config, gamma G
 				c.Warnings = append(c.Warnings, "Event IDs limited to five for draft collection.")
 			}
 			entry := Candidate{ProfileID: profile.ID, Family: profile.Family, Pair: pair, UnknownDetails: len(c.PolymarketFacts.Unknown) + len(c.KalshiFacts.Unknown), Comparison: c}
+			if c.Rules != nil {
+				entry.UnknownDetails = c.Rules.Unknown
+			}
 			key := matching.PairKey(m.ID, c.Kalshi.ID)
 			previous, exists := queue[key]
 			if !exists || better(entry, previous) {
@@ -350,6 +360,15 @@ func unique(ids []string) []string {
 	return out
 }
 func better(a, b Candidate) bool {
+	if a.Comparison.Rules != nil && b.Comparison.Rules != nil {
+		x, y := a.Comparison.Rules, b.Comparison.Rules
+		if x.Matches != y.Matches {
+			return x.Matches > y.Matches
+		}
+		if x.Unknown != y.Unknown {
+			return x.Unknown < y.Unknown
+		}
+	}
 	x, y := a.Comparison.Settlement, b.Comparison.Settlement
 	if x != nil && y != nil {
 		if x.Matches != y.Matches {

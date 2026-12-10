@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scope": "Eight explicitly selected pairs: three December 2026 central-bank decisions, two November 2026 BLS releases, the pending 2028 Newsom nomination control, and two December 1, 2026 daily-temperature brackets (NYC and Chicago). Not a representative sample or full-catalog search. Also includes the explicitly reviewed Q4 2026 GDP discovery candidate.",
+  "scope": "Eight explicitly selected pairs: three December 2026 central-bank decisions, two November 2026 BLS releases, the pending 2028 Newsom nomination control, and two December 1, 2026 daily-temperature brackets (NYC and Chicago). Not a representative sample or full-catalog search. Also includes the explicitly reviewed Q4 2026 GDP discovery candidate. Also includes the December 2026 payroll loss/zero and inclusive-125k comparisons reviewed on December 10, 2026; both have documented conflicts and are not approved.",
   "reference_documents": [
     {
       "id": "polymarket-resolution",
@@ -928,6 +928,286 @@
                 "field": "terms",
                 "excerpt": "Contingencies: Before Settlement, Kalshi may, at its sole discretion, initiate the Market Outcome Review Process pursuant to Rule 6.3(d) of the Rulebook. If an Expiration Value cannot be determined on the Expiration Date, Kalshi has the right to determine payouts pursuant to Rule 6.3(b) in the Rulebook.",
                 "document_sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "december-payroll-loss-vs-above-zero",
+      "family": "employment_release",
+      "polymarket_id": "7578669",
+      "kalshi_ticker": "KXPAYROLLS-26DEC-T0",
+      "assumed_yes_relation": "inverted",
+      "polymarket_event_ids": [
+        "1506605"
+      ],
+      "manual_review": {
+        "evidence_fingerprint": "fb3f6d860d3a3b0961ac14a848600179c1b4ecfbefedefac26f557824ead4699",
+        "checks": [
+          {
+            "dimension": "event_definition",
+            "verdict": "aligned",
+            "reason": "Both captured primary rules target the December 2026 BLS total nonfarm payroll employment change. This finding is limited to ordinary event/measure identity, not boundaries, revisions or exceptions.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "for December 2026"
+              },
+              {
+                "venue": "kalshi",
+                "field": "rules_primary",
+                "excerpt": "for the month of December 2026"
+              }
+            ]
+          },
+          {
+            "dimension": "outcome_mapping",
+            "verdict": "conflict",
+            "reason": "Polymarket loss means negative payroll change (event bracket <0); Kalshi requires strictly positive change. Inverting YES works away from zero but fails at zero: both YES outcomes are false. Do not treat that relation as verified.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "title",
+                "excerpt": "Will the US lose jobs in December?"
+              },
+              {
+                "venue": "kalshi",
+                "field": "rules_primary",
+                "excerpt": "above 0"
+              }
+            ]
+          },
+          {
+            "dimension": "resolution_source",
+            "verdict": "unresolved",
+            "reason": "Both primary rules name the BLS employment release, but Kalshi event/series source URLs point to a PPI page. The terms name BLS; this review does not silently fix the URL anomaly or assume all additional market-page instructions were inspected.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "resolution_source",
+                "excerpt": "https://www.bls.gov/bls/newsrels.htm"
+              },
+              {
+                "venue": "kalshi",
+                "field": "terms",
+                "excerpt": "Source Agency:",
+                "document_sha256": "39b74218567924bd8ba5a05e94c8d12755be63e1c4f515c34a1dfae265912ac8"
+              }
+            ]
+          },
+          {
+            "dimension": "event_cutoff",
+            "verdict": "conflict",
+            "reason": "Polymarket switches to the last available month by the next scheduled monthly release date. Kalshi ties missing-data fallback to Expiration, permits waiting up to three months and can accelerate on a release/non-release announcement. Those are different triggers. Reported trading closes are not settlement equivalence.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "next month's data"
+              },
+              {
+                "venue": "kalshi",
+                "field": "terms",
+                "excerpt": "Expiration Date:",
+                "document_sha256": "39b74218567924bd8ba5a05e94c8d12755be63e1c4f515c34a1dfae265912ac8"
+              }
+            ]
+          },
+          {
+            "dimension": "cancellation",
+            "verdict": "unresolved",
+            "reason": "The captured documents do not establish identical treatment of a withdrawn/canceled monthly release. Kalshi permits earlier Expiration after an announcement of non-release; Polymarket states a next-release-date fallback. No identical payout is inferred.",
+            "evidence": []
+          },
+          {
+            "dimension": "postponement",
+            "verdict": "conflict",
+            "reason": "Under an unchanged release schedule, Polymarket can substitute an earlier month on February 5, 2027 while Kalshi can still await delayed December data. A later release with an opposite threshold result would break the proposed mapping. The generic three-month terms and API April 9 latest expiration are retained without silently reconciling their exact dates.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "next month's data"
+              },
+              {
+                "venue": "kalshi",
+                "field": "terms",
+                "excerpt": "Expiration Date:",
+                "document_sha256": "39b74218567924bd8ba5a05e94c8d12755be63e1c4f515c34a1dfae265912ac8"
+              }
+            ]
+          },
+          {
+            "dimension": "revisions",
+            "verdict": "unresolved",
+            "reason": "Kalshi excludes revisions after Expiration and defines its value at Expiration. Polymarket does not explicitly establish the same correction cutoff in this captured text. First-release treatment and pre-Expiration corrections are not assumed identical.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "reported by the BLS"
+              },
+              {
+                "venue": "kalshi",
+                "field": "terms",
+                "excerpt": "Underlying:",
+                "document_sha256": "39b74218567924bd8ba5a05e94c8d12755be63e1c4f515c34a1dfae265912ac8"
+              }
+            ]
+          },
+          {
+            "dimension": "disputed_outcome",
+            "verdict": "unresolved",
+            "reason": "No exhaustive common dispute/no-result payout model has been established. Kalshi terms retain Rule 7.1/7.2 and legacy 6.3 references; the selected versioned rulebook was not verified as the latest listing. Additional market-page instructions and question-level Polymarket clarifications remain unverified.",
+            "evidence": [
+              {
+                "venue": "kalshi",
+                "field": "terms",
+                "excerpt": "Contingencies:",
+                "document_sha256": "39b74218567924bd8ba5a05e94c8d12755be63e1c4f515c34a1dfae265912ac8"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "december-payroll-at-least-125k",
+      "family": "employment_release",
+      "polymarket_id": "7578675",
+      "kalshi_ticker": "KXPAYROLLS-26DEC-T125000",
+      "assumed_yes_relation": "same",
+      "polymarket_event_ids": [
+        "1506605"
+      ],
+      "manual_review": {
+        "evidence_fingerprint": "6a7630a1d313047cccb72579eed56d5daa083b91ef92f5c989f8da256b8a8ebd",
+        "checks": [
+          {
+            "dimension": "event_definition",
+            "verdict": "aligned",
+            "reason": "Both captured primary rules target the December 2026 BLS total nonfarm payroll employment change. This finding is limited to ordinary event/measure identity, not boundaries, revisions or exceptions.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "for December 2026"
+              },
+              {
+                "venue": "kalshi",
+                "field": "rules_primary",
+                "excerpt": "for the month of December 2026"
+              }
+            ]
+          },
+          {
+            "dimension": "outcome_mapping",
+            "verdict": "conflict",
+            "reason": "Polymarket explicitly asks at least 125k (>=125000), while Kalshi says above 125000 (strict >). At exactly 125000 Polymarket YES and Kalshi NO are true, so the proposed same-YES mapping fails.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "title",
+                "excerpt": "Will the US add at least 125k jobs in December?"
+              },
+              {
+                "venue": "kalshi",
+                "field": "rules_primary",
+                "excerpt": "above 125,000"
+              }
+            ]
+          },
+          {
+            "dimension": "resolution_source",
+            "verdict": "unresolved",
+            "reason": "Both primary rules name the BLS employment release, but Kalshi event/series source URLs point to a PPI page. The terms name BLS; this review does not silently fix the URL anomaly or assume all additional market-page instructions were inspected.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "resolution_source",
+                "excerpt": "https://www.bls.gov/bls/newsrels.htm"
+              },
+              {
+                "venue": "kalshi",
+                "field": "terms",
+                "excerpt": "Source Agency:",
+                "document_sha256": "39b74218567924bd8ba5a05e94c8d12755be63e1c4f515c34a1dfae265912ac8"
+              }
+            ]
+          },
+          {
+            "dimension": "event_cutoff",
+            "verdict": "conflict",
+            "reason": "Polymarket switches to the last available month by the next scheduled monthly release date. Kalshi ties missing-data fallback to Expiration, permits waiting up to three months and can accelerate on a release/non-release announcement. Those are different triggers. Reported trading closes are not settlement equivalence.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "next month's data"
+              },
+              {
+                "venue": "kalshi",
+                "field": "terms",
+                "excerpt": "Expiration Date:",
+                "document_sha256": "39b74218567924bd8ba5a05e94c8d12755be63e1c4f515c34a1dfae265912ac8"
+              }
+            ]
+          },
+          {
+            "dimension": "cancellation",
+            "verdict": "unresolved",
+            "reason": "The captured documents do not establish identical treatment of a withdrawn/canceled monthly release. Kalshi permits earlier Expiration after an announcement of non-release; Polymarket states a next-release-date fallback. No identical payout is inferred.",
+            "evidence": []
+          },
+          {
+            "dimension": "postponement",
+            "verdict": "conflict",
+            "reason": "Under an unchanged release schedule, Polymarket can substitute an earlier month on February 5, 2027 while Kalshi can still await delayed December data. A later release with an opposite threshold result would break the proposed mapping. The generic three-month terms and API April 9 latest expiration are retained without silently reconciling their exact dates.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "next month's data"
+              },
+              {
+                "venue": "kalshi",
+                "field": "terms",
+                "excerpt": "Expiration Date:",
+                "document_sha256": "39b74218567924bd8ba5a05e94c8d12755be63e1c4f515c34a1dfae265912ac8"
+              }
+            ]
+          },
+          {
+            "dimension": "revisions",
+            "verdict": "unresolved",
+            "reason": "Kalshi excludes revisions after Expiration and defines its value at Expiration. Polymarket does not explicitly establish the same correction cutoff in this captured text. First-release treatment and pre-Expiration corrections are not assumed identical.",
+            "evidence": [
+              {
+                "venue": "polymarket",
+                "field": "rules_primary",
+                "excerpt": "reported by the BLS"
+              },
+              {
+                "venue": "kalshi",
+                "field": "terms",
+                "excerpt": "Underlying:",
+                "document_sha256": "39b74218567924bd8ba5a05e94c8d12755be63e1c4f515c34a1dfae265912ac8"
+              }
+            ]
+          },
+          {
+            "dimension": "disputed_outcome",
+            "verdict": "unresolved",
+            "reason": "No exhaustive common dispute/no-result payout model has been established. Kalshi terms retain Rule 7.1/7.2 and legacy 6.3 references; the selected versioned rulebook was not verified as the latest listing. Additional market-page instructions and question-level Polymarket clarifications remain unverified.",
+            "evidence": [
+              {
+                "venue": "kalshi",
+                "field": "terms",
+                "excerpt": "Contingencies:",
+                "document_sha256": "39b74218567924bd8ba5a05e94c8d12755be63e1c4f515c34a1dfae265912ac8"
               }
             ]
           }

@@ -1,0 +1,78 @@
+{
+  "mode": "manual_payroll_outcome_counterexamples",
+  "assumptions": [
+    "Both venues observe the same ordinary December 2026 value; no revision, cancellation, dispute or delayed release.",
+    "Payouts are nominal units per contract, before premiums, fees and execution; they do not assert any position was acquired.",
+    "These examples demonstrate non-equivalence for the supplied relation; they are not exhaustive scenario coverage or proof that every possible package fails."
+  ],
+  "scenarios": [
+    {
+      "pair_id": "december-payroll-loss-vs-above-zero",
+      "scenario": "ordinary_same_published_value",
+      "payroll_change": -25000,
+      "polymarket_yes_payout": 1,
+      "kalshi_yes_payout": 0,
+      "assumed_relation": "inverted",
+      "relation_holds": true,
+      "poly_yes_plus_kalshi_yes": 1,
+      "poly_no_plus_kalshi_no": 1
+    },
+    {
+      "pair_id": "december-payroll-loss-vs-above-zero",
+      "scenario": "ordinary_same_published_value",
+      "payroll_change": 0,
+      "polymarket_yes_payout": 0,
+      "kalshi_yes_payout": 0,
+      "assumed_relation": "inverted",
+      "relation_holds": false,
+      "poly_yes_plus_kalshi_yes": 0,
+      "poly_no_plus_kalshi_no": 2
+    },
+    {
+      "pair_id": "december-payroll-loss-vs-above-zero",
+      "scenario": "ordinary_same_published_value",
+      "payroll_change": 25000,
+      "polymarket_yes_payout": 0,
+      "kalshi_yes_payout": 1,
+      "assumed_relation": "inverted",
+      "relation_holds": true,
+      "poly_yes_plus_kalshi_yes": 1,
+      "poly_no_plus_kalshi_no": 1
+    },
+    {
+      "pair_id": "december-payroll-at-least-125k",
+      "scenario": "ordinary_same_published_value",
+      "payroll_change": 124000,
+      "polymarket_yes_payout": 0,
+      "kalshi_yes_payout": 0,
+      "assumed_relation": "same",
+      "relation_holds": true,
+      "poly_yes_plus_kalshi_no": 1,
+      "poly_no_plus_kalshi_yes": 1
+    },
+    {
+      "pair_id": "december-payroll-at-least-125k",
+      "scenario": "ordinary_same_published_value",
+      "payroll_change": 125000,
+      "polymarket_yes_payout": 1,
+      "kalshi_yes_payout": 0,
+      "assumed_relation": "same",
+      "relation_holds": false,
+      "poly_yes_plus_kalshi_no": 2,
+      "poly_no_plus_kalshi_yes": 0
+    },
+    {
+      "pair_id": "december-payroll-at-least-125k",
+      "scenario": "ordinary_same_published_value",
+      "payroll_change": 126000,
+      "polymarket_yes_payout": 1,
+      "kalshi_yes_payout": 1,
+      "assumed_relation": "same",
+      "relation_holds": true,
+      "poly_yes_plus_kalshi_no": 1,
+      "poly_no_plus_kalshi_yes": 1
+    }
+  ],
+  "verified_arbitrage": false,
+  "pricing_eligible": false
+}
