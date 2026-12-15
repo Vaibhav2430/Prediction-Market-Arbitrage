@@ -1,0 +1,106 @@
+[
+  {
+    "url": "https://gamma-api.polymarket.com/public-search?q=PCE&events_status=active&limit_per_type=10&page=1&search_tags=false&search_profiles=false&keep_closed_markets=0",
+    "retrieved_at": "2026-12-15T23:25:29.982566+00:00",
+    "file": "reports/sources/family-overlap-2026-12-15/gamma-PCE-page1.json.gz",
+    "body_sha256": "12b757ea2e1941e20ee170779cf7a051d331b25b02df755a20f36f58039ac914",
+    "archive_sha256": "fd7ed80f1f935e07713862ec39e1ec5d209fe551792b53c6efa5878bf009eb97",
+    "encoding": "gzip"
+  },
+  {
+    "url": "https://gamma-api.polymarket.com/public-search?q=jobless&events_status=active&limit_per_type=10&page=1&search_tags=false&search_profiles=false&keep_closed_markets=0",
+    "retrieved_at": "2026-12-15T23:25:30.010557+00:00",
+    "file": "reports/sources/family-overlap-2026-12-15/gamma-jobless-page1.json.gz",
+    "body_sha256": "fa3b69bd14acda8ee7ab641f5b6cecc66b53353ad1bf9d4f28d8b91eef5e6029",
+    "archive_sha256": "d9eb122c195a5722afb9572d2dad9a9b99c7eb6752c2964f8e2bb2066c3185b7",
+    "encoding": "gzip"
+  },
+  {
+    "url": "https://gamma-api.polymarket.com/public-search?q=earnings&events_status=active&limit_per_type=10&page=1&search_tags=false&search_profiles=false&keep_closed_markets=0",
+    "retrieved_at": "2026-12-15T23:25:30.096655+00:00",
+    "file": "reports/sources/family-overlap-2026-12-15/gamma-earnings-page1.json.gz",
+    "body_sha256": "533e2272e68a1b00fa29a35b220697b4b8a6b557a194c30a68ae0c1fc2f4b02f",
+    "archive_sha256": "086a28823fabebe1ee6b414ba8d73b80e2a2451c6458a29c7b9909b2ee82e68e",
+    "encoding": "gzip"
+  },
+  {
+    "url": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXPCEHEAD&status=open&limit=100",
+    "retrieved_at": "2026-12-15T23:25:30.112828+00:00",
+    "file": "reports/sources/family-overlap-2026-12-15/kalshi-KXPCEHEAD-page1.json.gz",
+    "body_sha256": "fc4c6139f0c5aa12ef5ad5dbb58305f256257ad5f564c63a3d70ab03c99b2e46",
+    "archive_sha256": "4c4e31f5d97df5cbe88f514f50c3e8cc7964a965d7472eec94c521ea8b0fdffd",
+    "encoding": "gzip"
+  },
+  {
+    "url": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXPCECORE&status=open&limit=100",
+    "retrieved_at": "2026-12-15T23:25:30.137649+00:00",
+    "file": "reports/sources/family-overlap-2026-12-15/kalshi-KXPCECORE-page1.json.gz",
+    "body_sha256": "e4c0fc1eef082759c11ded38bf141e15ec9ebef9ee39aec8383a6d7702377f4b",
+    "archive_sha256": "1ea0ca979d161d95b02f72bdb441aaea62b4c731102f15554275940913876425",
+    "encoding": "gzip"
+  },
+  {
+    "url": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXJOBLESSCLAIMS&status=open&limit=100",
+    "retrieved_at": "2026-12-15T23:25:30.205758+00:00",
+    "file": "reports/sources/family-overlap-2026-12-15/kalshi-KXJOBLESSCLAIMS-page1.json.gz",
+    "body_sha256": "ae46fa34a3052a66b026829ad9d51c6a9da58a18367ac813dfd0c18ca59770b6",
+    "archive_sha256": "dee5350392690a16bb6214f91f4d5cc6d4f3c7de698d1f3afd6b8164973a7330",
+    "encoding": "gzip"
+  },
+  {
+    "url": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXJOBLESS&status=open&limit=100",
+    "retrieved_at": "2026-12-15T23:25:30.270173+00:00",
+    "file": "reports/sources/family-overlap-2026-12-15/kalshi-KXJOBLESS-page1.json.gz",
+    "body_sha256": "50699ea1db13415ea46ec367dcfa58decd9660083271c5dc061561f38337fbac",
+    "archive_sha256": "51559ec340ecaed7b106cf38f918f2184b10aa3c01d1b1a6c03220ac8b006c09",
+    "encoding": "gzip"
+  },
+  {
+    "url": "https://api.elections.kalshi.com/trade-api/v2/series?category=Financials",
+    "retrieved_at": "2026-12-15T23:25:30.483969+00:00",
+    "file": "reports/sources/family-overlap-2026-12-15/kalshi-financial-series.json.gz",
+    "body_sha256": "a0f4d2fc58e911d535cfb20e6ad9fa1eb5e7833626ef125c22746545f5ff074c",
+    "archive_sha256": "56e0c15609b375b4613e3c5a1519787134cbe595096f8cb0f5eb4742ef142d58",
+    "encoding": "gzip"
+  },
+  {
+    "url": "https://gamma-api.polymarket.com/markets/7359707",
+    "retrieved_at": "2026-12-15T23:26:31.493078+00:00",
+    "file": "reports/sources/family-overlap-2026-12-15/gamma-headline-target.json.gz",
+    "body_sha256": "d5f0be0f4904b9c5fbbb2b4862e85799ec0fbdd9a483b25e5a62cdcbbf7a44fb",
+    "archive_sha256": "5208864634b4b193ea61e28ed3f61c33320cd11c01fbc3c7da9a94c28279f6ae",
+    "encoding": "gzip"
+  },
+  {
+    "url": "https://api.elections.kalshi.com/trade-api/v2/markets/KXPCEHEAD-26DEC23-T0.0",
+    "retrieved_at": "2026-12-15T23:26:31.607773+00:00",
+    "file": "reports/sources/family-overlap-2026-12-15/kalshi-headline-target.json.gz",
+    "body_sha256": "ba86553c39510d20db30b2b07c56af829851d8e380fa9d7e48651f24c8c4ce32",
+    "archive_sha256": "290f1a2be5d5e5e439bd09419c82c4b9fdc044edd2c665af0412329423b3448d",
+    "encoding": "gzip"
+  },
+  {
+    "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXPCEHEAD",
+    "retrieved_at": "2026-12-15T23:26:31.718965+00:00",
+    "file": "reports/sources/family-overlap-2026-12-15/kalshi-headline-series.json.gz",
+    "body_sha256": "8605d114260b9ee8092c1cf8aab3a28c727013fca63b27abcfe5cc73a8357a0d",
+    "archive_sha256": "679cc80700cb17e776964b49899013b8d6b5a21ba5af03abe11566301f02741d",
+    "encoding": "gzip"
+  },
+  {
+    "url": "https://api.elections.kalshi.com/trade-api/v2/events/KXPCEHEAD-26DEC23",
+    "retrieved_at": "2026-12-15T23:26:31.825485+00:00",
+    "file": "reports/sources/family-overlap-2026-12-15/kalshi-headline-event.json.gz",
+    "body_sha256": "aec04ddcf01e7a7f61abfcbc37c8f467733be1c090bb79dd9415da225b7f65f0",
+    "archive_sha256": "a28313d5d7b756d909a28e390b55f9677ab02cd74c3204e212c63cac025e85a3",
+    "encoding": "gzip"
+  },
+  {
+    "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXPCECORE",
+    "retrieved_at": "2026-12-15T23:26:31.925141+00:00",
+    "file": "reports/sources/family-overlap-2026-12-15/kalshi-core-series.json.gz",
+    "body_sha256": "7260e92e9849c0d7375b5b52b103c7e75fb15d714961d3bad00fadc8c12cdb28",
+    "archive_sha256": "e2dc5623fbb036015f31c419e509b72ae09423bf87ba20b8e287a8b7e62a852d",
+    "encoding": "gzip"
+  }
+]

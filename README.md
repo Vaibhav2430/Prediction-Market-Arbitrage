@@ -1691,3 +1691,27 @@ are stored uncompressed. Metadata may contain incidental displayed prices; no
 price or order-book endpoint, registry approval or trading action was involved.
 Tests cover irrelevant political/company/foreign/retail-employment results,
 filtering on both venues, and missing rules remaining unresolved.
+
+
+### Confirmed live PCE family overlap, December 15, 2026
+
+`reports/live-family-overlap-2026-12-15.json` records November 2026 monthly PCE
+contracts open on both platforms: seven Polymarket headline contracts versus
+eight Kalshi KXPCEHEAD contracts, and seven core contracts versus five KXPCECORE
+contracts. Annual PCE outcomes returned by the same search are kept separate;
+headline and core are not interchangeable measures. Public catalog/open flags
+are evidence of current listings, not executable liquidity or user eligibility.
+
+The next manual-review target is Polymarket `7359707` (headline monthly PCE at
+most 0.0%) and Kalshi `KXPCEHEAD-26DEC23-T0.0` (above 0.0%). Their ordinary YES
+predicates are complements if the same value applies, including exactly 0.0%.
+The suggested relation is inverted and remains unverified overall. Full linked
+terms, clarification coverage, delayed/missing-release treatment, precision,
+cutoffs, revisions and exceptional payouts still require review. Kalshi event
+metadata identifies BEA but its series metadata points to a SOFR source; this
+source discrepancy is retained explicitly rather than silently corrected.
+
+Public search, series, event and direct target-market responses are archived
+with hashes under `reports/sources/family-overlap-2026-12-15/`. This is a research
+report, not an approved registry or shortlist change. No price or order-book
+endpoints were called and no trading action was performed.
