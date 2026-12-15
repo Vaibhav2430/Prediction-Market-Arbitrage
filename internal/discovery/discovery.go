@@ -192,6 +192,10 @@ func Discover(ctx context.Context, cfg Config, tracked shortlist.Config, gamma G
 					sample.NonYesNo++
 					continue
 				}
+				if profile.Family == "retail_sales_release" && !retailSalesSupported(c) {
+					sample.Unsupported++
+					continue
+				}
 				if profile.ID == "fed-decisions" && matching.Extract(c).Fed == nil {
 					sample.Unsupported++
 					continue
@@ -241,6 +245,10 @@ func Discover(ctx context.Context, cfg Config, tracked shortlist.Config, gamma G
 							sample.Unsupported++
 							continue
 						}
+					}
+					if profile.Family == "retail_sales_release" && !retailSalesSupported(c) {
+						sample.Unsupported++
+						continue
 					}
 					if profile.ID == "fed-decisions" && matching.Extract(c).Fed == nil {
 						sample.Unsupported++

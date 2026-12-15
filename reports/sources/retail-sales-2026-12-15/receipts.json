@@ -1,0 +1,206 @@
+[
+  {
+    "file": "reports/sources/retail-sales-2026-12-15/retail-series-catalog-2026-12-15.json.gz",
+    "url": "https://api.elections.kalshi.com/trade-api/v2/series?category=Economics",
+    "retrieved_at": "2026-12-15T22:20:55.019666+00:00",
+    "sha256": "06519c86d1bbc81fb628642ea20201ff4970f73e5792536ffa16d4a367da1a00",
+    "archive_encoding": "gzip",
+    "archive_sha256": "be4a991cc38e9b7a0e776320148dd6e4c97945c1cb4cca8d1baf8d85327fe8b7"
+  },
+  {
+    "file": "reports/sources/retail-sales-2026-12-15/retail-old-series-markets-2026-12-15.json.gz",
+    "url": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXRETAIL&status=open&limit=100",
+    "retrieved_at": "2026-12-15T22:20:55.142532+00:00",
+    "sha256": "50699ea1db13415ea46ec367dcfa58decd9660083271c5dc061561f38337fbac",
+    "archive_encoding": "gzip",
+    "archive_sha256": "51559ec340ecaed7b106cf38f918f2184b10aa3c01d1b1a6c03220ac8b006c09"
+  },
+  {
+    "file": "reports/sources/retail-sales-2026-12-15/retail-search-page1-2026-12-15.json.gz",
+    "url": "https://gamma-api.polymarket.com/public-search?q=retail+sales&events_status=active&limit_per_type=10&page=1&search_tags=false&search_profiles=false&keep_closed_markets=0",
+    "retrieved_at": "2026-12-15T22:20:55.652983+00:00",
+    "sha256": "7a64f0726befc6902c87b5a7f39912d1d868e182d05eec03bb513fe00163e87d",
+    "archive_encoding": "gzip",
+    "archive_sha256": "ccc3c758f7d601b4387ef5918ea5a108cfb6223cb1bf54a409792bda94d70b4c"
+  },
+  {
+    "file": "reports/sources/retail-sales-2026-12-15/retail-series-KXUSRETAIL-2026-12-15.json.gz",
+    "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXUSRETAIL",
+    "retrieved_at": "2026-12-15T22:21:25.105747+00:00",
+    "sha256": "621b487b1afd651f62288cdc869d6c58e516af3217afa2c9a2c0a1d620449048",
+    "archive_encoding": "gzip",
+    "archive_sha256": "0e97e4992ab3f18c23bd940698a1fea7cecdf6c78a0aeaa291e1dfd67accdc47"
+  },
+  {
+    "file": "reports/sources/retail-sales-2026-12-15/retail-markets-KXUSRETAIL-2026-12-15.json.gz",
+    "url": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXUSRETAIL&status=open&limit=100",
+    "retrieved_at": "2026-12-15T22:21:25.110173+00:00",
+    "sha256": "80a0b11947e2bb6e91e39ae032472684ad223e1ab54fbc9cad45c7b5c104281a",
+    "archive_encoding": "gzip",
+    "archive_sha256": "a92c02794520934d13d4496b45af61ee15a861aabb0eacc225c4a74de4c017fd"
+  },
+  {
+    "file": "reports/sources/retail-sales-2026-12-15/retail-series-RETAIL-2026-12-15.json.gz",
+    "url": "https://api.elections.kalshi.com/trade-api/v2/series/RETAIL",
+    "retrieved_at": "2026-12-15T22:21:25.099396+00:00",
+    "sha256": "c94d93c8437f6e6fae375d737bc0681796a0cddc5831b57dcf4c77209d0a312e",
+    "archive_encoding": "gzip",
+    "archive_sha256": "0e94eefb632445ad8abf88b3efcbd6b507ae2e0e9289904de17a29a4b6e6ac88"
+  },
+  {
+    "file": "reports/sources/retail-sales-2026-12-15/retail-markets-RETAIL-2026-12-15.json.gz",
+    "url": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=RETAIL&status=open&limit=100",
+    "retrieved_at": "2026-12-15T22:21:25.226768+00:00",
+    "sha256": "50699ea1db13415ea46ec367dcfa58decd9660083271c5dc061561f38337fbac",
+    "archive_encoding": "gzip",
+    "archive_sha256": "51559ec340ecaed7b106cf38f918f2184b10aa3c01d1b1a6c03220ac8b006c09"
+  },
+  {
+    "file": "reports/sources/retail-sales-2026-12-15/retail-series-KXRETAIL-2026-12-15.json.gz",
+    "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXRETAIL",
+    "retrieved_at": "2026-12-15T22:21:25.214754+00:00",
+    "sha256": "af66f4243d51f7fa569b9656dbd34ce6a553acf5301315e987749ba3820b6195",
+    "archive_encoding": "gzip",
+    "archive_sha256": "fae73a271cfd91f2ede6b630452baca487df71c6357377e7acd8e264f158f19c"
+  },
+  {
+    "file": "reports/sources/retail-sales-2026-12-15/retail-search-us-page1-2026-12-15.json.gz",
+    "url": "https://gamma-api.polymarket.com/public-search?q=US+retail+sales&events_status=active&limit_per_type=10&page=1&search_tags=false&search_profiles=false&keep_closed_markets=0",
+    "retrieved_at": "2026-12-15T22:21:25.658092+00:00",
+    "sha256": "6ab5b99cf758f584a16cb4d3ccabc9233474ba33da4005a571b80532adfad3a1",
+    "archive_encoding": "gzip",
+    "archive_sha256": "1ab7a66dbd41f56be2b61b5e4f3254eae1f24da6012b5c03b1293da05e72f570"
+  },
+  {
+    "file": "reports/sources/retail-sales-2026-12-15/retail-search-us-page2-2026-12-15.json.gz",
+    "url": "https://gamma-api.polymarket.com/public-search?q=US+retail+sales&events_status=active&limit_per_type=10&page=2&search_tags=false&search_profiles=false&keep_closed_markets=0",
+    "retrieved_at": "2026-12-15T22:21:25.716744+00:00",
+    "sha256": "4c5f3751acff0954869093b1771fe60bfea71e44bb33a9191c14795fde5de40c",
+    "archive_encoding": "gzip",
+    "archive_sha256": "fbb35c91a562cfa6c5d54eb52729529cf74b75ad0d46f7fdbc488c0428476c95"
+  },
+  {
+    "file": "reports/sources/retail-sales-2026-12-15/retail-search-us-page3-2026-12-15.json.gz",
+    "url": "https://gamma-api.polymarket.com/public-search?q=US+retail+sales&events_status=active&limit_per_type=10&page=3&search_tags=false&search_profiles=false&keep_closed_markets=0",
+    "retrieved_at": "2026-12-15T22:21:25.669894+00:00",
+    "sha256": "a8a628ace58afacdd6c796be0a991a9c1dec2235d4a23d23fb13e2647657cc9b",
+    "archive_encoding": "gzip",
+    "archive_sha256": "93261c324c3d10f1dab879ee334d70ef82eba61cd2acf960b13b5e37c9cc9d26"
+  },
+  {
+    "file": "reports/sources/retail-sales-2026-12-15/retail-search-word-page1-2026-12-15.json.gz",
+    "url": "https://gamma-api.polymarket.com/public-search?q=retail&events_status=active&limit_per_type=10&page=1&search_tags=false&search_profiles=false&keep_closed_markets=0",
+    "retrieved_at": "2026-12-15T22:21:26.268383+00:00",
+    "sha256": "c12ce11313b8d88f200036ea79afe654e1add99c12f5250cb1f73442fc5c1386",
+    "archive_encoding": "gzip",
+    "archive_sha256": "7228854eb8f03b67cbec5cb213032896198729410ebeea9a9391a420485f16e3"
+  },
+  {
+    "file": "reports/sources/retail-sales-2026-12-15/retail-search-word-page2-2026-12-15.json.gz",
+    "url": "https://gamma-api.polymarket.com/public-search?q=retail&events_status=active&limit_per_type=10&page=2&search_tags=false&search_profiles=false&keep_closed_markets=0",
+    "retrieved_at": "2026-12-15T22:21:25.981076+00:00",
+    "sha256": "973f4a8a8de282b9ebad816f198363c9d235ecb9ac914d2cca523998b4c3d129",
+    "archive_encoding": "gzip",
+    "archive_sha256": "9a46bca17e5ceecfb292bfde024c1bd9f71170b6ebedf24af82a4636e7281a88"
+  },
+  {
+    "file": "reports/sources/retail-sales-2026-12-15/retail-search-word-page3-2026-12-15.json.gz",
+    "url": "https://gamma-api.polymarket.com/public-search?q=retail&events_status=active&limit_per_type=10&page=3&search_tags=false&search_profiles=false&keep_closed_markets=0",
+    "retrieved_at": "2026-12-15T22:21:26.045818+00:00",
+    "sha256": "973f4a8a8de282b9ebad816f198363c9d235ecb9ac914d2cca523998b4c3d129",
+    "archive_encoding": "gzip",
+    "archive_sha256": "9a46bca17e5ceecfb292bfde024c1bd9f71170b6ebedf24af82a4636e7281a88"
+  },
+  {
+    "file": "reports/sources/retail-sales-2026-12-15/retail-search-page2-2026-12-15.json.gz",
+    "url": "https://gamma-api.polymarket.com/public-search?q=retail+sales&events_status=active&limit_per_type=10&page=2&search_tags=false&search_profiles=false&keep_closed_markets=0",
+    "retrieved_at": "2026-12-15T22:21:26.394603+00:00",
+    "sha256": "de97eb24ff34a850556922c7503c6e24fc9a60f444c724580099ed31065afbdb",
+    "archive_encoding": "gzip",
+    "archive_sha256": "e2449f3da410ab07b26c2157fccef6068e20e4829e6262d22a198338c3b5e53d"
+  },
+  {
+    "file": "reports/sources/retail-sales-2026-12-15/retail-search-phrase-2026-12-15.json.gz",
+    "url": "https://gamma-api.polymarket.com/public-search?q=%22retail+sales%22&limit_per_type=10&page=1&search_tags=false&search_profiles=false&events_status=active&keep_closed_markets=0",
+    "retrieved_at": "2026-12-15T22:23:00.145487+00:00",
+    "sha256": "490a0b6579893fa0084506cedad1c5d6479c2fe4f0b3ad07bf743d863f8e3e5d",
+    "archive_encoding": "gzip",
+    "archive_sha256": "30a9130ef590ec841962febac465be29d1c47203699fd6c54e2f28fa6e8d968a"
+  },
+  {
+    "file": "reports/sources/retail-sales-2026-12-15/retail-search-retail_all-2026-12-15.json.gz",
+    "url": "https://gamma-api.polymarket.com/public-search?q=retail&limit_per_type=10&page=1&search_tags=false&search_profiles=false",
+    "retrieved_at": "2026-12-15T22:23:00.355289+00:00",
+    "sha256": "d82e264cd0905f39bab9d663d5d6496e99e6e346d03b53e261752eb9792aa5f3",
+    "archive_encoding": "gzip",
+    "archive_sha256": "93bac3f4b50334af001982272a8bc6c9a87ee0fec7cdcd2bfd2f479270109ecb"
+  },
+  {
+    "file": "reports/sources/retail-sales-2026-12-15/retail-search-census-2026-12-15.json.gz",
+    "url": "https://gamma-api.polymarket.com/public-search?q=Census&limit_per_type=10&page=1&search_tags=false&search_profiles=false&events_status=active&keep_closed_markets=0",
+    "retrieved_at": "2026-12-15T22:23:00.421411+00:00",
+    "sha256": "490a0b6579893fa0084506cedad1c5d6479c2fe4f0b3ad07bf743d863f8e3e5d",
+    "archive_encoding": "gzip",
+    "archive_sha256": "30a9130ef590ec841962febac465be29d1c47203699fd6c54e2f28fa6e8d968a"
+  },
+  {
+    "file": "reports/sources/retail-sales-2026-12-15/retail-search-advance-2026-12-15.json.gz",
+    "url": "https://gamma-api.polymarket.com/public-search?q=advance+retail&limit_per_type=10&page=1&search_tags=false&search_profiles=false&events_status=active&keep_closed_markets=0",
+    "retrieved_at": "2026-12-15T22:23:00.524557+00:00",
+    "sha256": "76431353412eb0ac11cff269ff650a52720cbba096201bb3509b6cfac18430ee",
+    "archive_encoding": "gzip",
+    "archive_sha256": "9128409d1f2d875f937735d100115566a0b33c3277b8c4e5ec4635e122ccb1db"
+  },
+  {
+    "url": "https://gamma-api.polymarket.com/events?closed=false&tag_id=102000&limit=100&offset=0",
+    "retrieved_at": "2026-12-15T22:23:00.587898+00:00",
+    "error": "curl: (56) The requested URL returned error: 406",
+    "attempted_output": "reports/sources/retail-economy-tag-102000-offset0-2026-12-15.json"
+  },
+  {
+    "url": "https://gamma-api.polymarket.com/events?closed=false&tag_id=100328&limit=100&offset=0",
+    "retrieved_at": "2026-12-15T22:23:00.642465+00:00",
+    "error": "curl: (56) The requested URL returned error: 406",
+    "attempted_output": "reports/sources/retail-economy-tag-100328-offset0-2026-12-15.json"
+  },
+  {
+    "file": "reports/sources/retail-sales-2026-12-15/retail-search-all-page2-2026-12-15.json.gz",
+    "url": "https://gamma-api.polymarket.com/public-search?q=retail&limit_per_type=10&page=2&search_tags=false&search_profiles=false",
+    "retrieved_at": "2026-12-15T22:23:01.142450+00:00",
+    "sha256": "ee1eaea83f5db5dd3c67b33853be33ab4865ff511769291cf5561facfb95f017",
+    "archive_encoding": "gzip",
+    "archive_sha256": "8bceeeab2763b694c49cff688eb46a89702dba68e073660b3d955df38bf67bc3"
+  },
+  {
+    "file": "reports/sources/retail-sales-2026-12-15/retail-search-all-page3-2026-12-15.json.gz",
+    "url": "https://gamma-api.polymarket.com/public-search?q=retail&limit_per_type=10&page=3&search_tags=false&search_profiles=false",
+    "retrieved_at": "2026-12-15T22:23:01.543559+00:00",
+    "sha256": "1b65e1d36b3643c771757536aa42ceabb44f4acb0885abb5a18554ec15d67cf4",
+    "archive_encoding": "gzip",
+    "archive_sha256": "41891767bd793895ec36c7292a6c8e8d79cfd7e68932572045bd2e5d758a924c"
+  },
+  {
+    "file": "reports/sources/retail-sales-2026-12-15/retail-ECONSTAT-2026-12-15.pdf",
+    "url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+    "retrieved_at": "2026-12-15T22:23:01.782575+00:00",
+    "sha256": "4713a5c55ef2e13fa1cfdd3ac15cc2ea8aa472db67c70a6f0377ef225970255f",
+    "archive_encoding": "identity",
+    "archive_sha256": "4713a5c55ef2e13fa1cfdd3ac15cc2ea8aa472db67c70a6f0377ef225970255f"
+  },
+  {
+    "file": "reports/sources/retail-sales-2026-12-15/retail-RETAIL-2026-12-15.pdf",
+    "url": "https://assets.kalshi.com/contract_terms/RETAIL.pdf",
+    "retrieved_at": "2026-12-15T22:23:01.968963+00:00",
+    "sha256": "4ff5f31bc6fa87cdb4449c3b4d72e1ffa9b33c8e82c97171a6385e570f372bb3",
+    "archive_encoding": "identity",
+    "archive_sha256": "4ff5f31bc6fa87cdb4449c3b4d72e1ffa9b33c8e82c97171a6385e570f372bb3"
+  },
+  {
+    "file": "reports/sources/retail-sales-2026-12-15/retail-kalshi-event-2026-12-15.json.gz",
+    "url": "https://api.elections.kalshi.com/trade-api/v2/events/KXUSRETAIL-26DEC16",
+    "retrieved_at": "2026-12-15T22:24:57.341236+00:00",
+    "sha256": "33510ac9885f4fa08b998ca4a779746fbf47912a5f60d25c98298f8870d60c5d",
+    "archive_encoding": "gzip",
+    "archive_sha256": "a5caf5cc269cb1b0e0e7ba25454e09a2834b14f843ad8fd93f82ceab4b45ee8a"
+  }
+]

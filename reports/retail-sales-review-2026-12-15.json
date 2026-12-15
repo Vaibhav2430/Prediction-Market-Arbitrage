@@ -1,0 +1,924 @@
+{
+  "mode": "read_only_retail_sales_equivalence_research",
+  "reviewed_at": "2026-12-15T22:27:09.864963+00:00",
+  "base_commit": "23b1f4a",
+  "status": "no_polymarket_counterpart_in_bounded_search",
+  "conclusion": "No retail-sales equivalent pair found. Corrected discovery returns 11 Kalshi markets and zero supported Polymarket contracts. There is no pair to advance to joint settlement or price comparison. This does not prove catalog-wide absence.",
+  "coverage": {
+    "window_from": "2026-12-15T22:24:55.47208Z",
+    "window_to": "2027-03-15T22:24:55.47208Z",
+    "discovery_report": "reports/retail-discovery-2026-12-15.json",
+    "discovery_search_exhausted_returned_pages": true,
+    "discovery_incomplete": false,
+    "supplemental_catalog_crosscheck_incomplete": true,
+    "supplemental_catalog_errors": [
+      {
+        "url": "https://gamma-api.polymarket.com/events?closed=false&tag_id=102000&limit=100&offset=0",
+        "retrieved_at": "2026-12-15T22:23:00.587898+00:00",
+        "error": "curl: (56) The requested URL returned error: 406",
+        "attempted_output": "reports/sources/retail-economy-tag-102000-offset0-2026-12-15.json"
+      },
+      {
+        "url": "https://gamma-api.polymarket.com/events?closed=false&tag_id=100328&limit=100&offset=0",
+        "retrieved_at": "2026-12-15T22:23:00.642465+00:00",
+        "error": "curl: (56) The requested URL returned error: 406",
+        "attempted_output": "reports/sources/retail-economy-tag-100328-offset0-2026-12-15.json"
+      }
+    ],
+    "unsupported_search_markets_omitted": 246,
+    "kalshi_selected_series": [
+      "KXUSRETAIL",
+      "KXRETAIL",
+      "RETAIL"
+    ],
+    "kalshi_cursors": {
+      "KXRETAIL": "",
+      "KXUSRETAIL": "",
+      "RETAIL": ""
+    },
+    "search_queries": [
+      {
+        "source": "reports/sources/retail-sales-2026-12-15/retail-search-page1-2026-12-15.json.gz",
+        "url": "https://gamma-api.polymarket.com/public-search?q=retail+sales&events_status=active&limit_per_type=10&page=1&search_tags=false&search_profiles=false&keep_closed_markets=0",
+        "events": 10,
+        "pagination": {
+          "hasMore": true,
+          "totalResults": 15
+        },
+        "event_titles": [
+          {
+            "id": "1461089",
+            "title": "US approves NVIDIA Blackwell sales to China by...?",
+            "closed": false
+          },
+          {
+            "id": "143513",
+            "title": "How much will Coinbase token sales raise in 2026?",
+            "closed": false
+          },
+          {
+            "id": "1194191",
+            "title": "General Mills Q2 organic net sales growth?",
+            "closed": false
+          },
+          {
+            "id": "996048",
+            "title": "Christie's vs Sotheby's: higher 2026 sales total?",
+            "closed": false
+          },
+          {
+            "id": "563655",
+            "title": "Will global art market sales hit $65 billion for 2026?",
+            "closed": false
+          },
+          {
+            "id": "488786",
+            "title": "Ulta Q1 comparable sales growth?",
+            "closed": true
+          },
+          {
+            "id": "478656",
+            "title": "Ross Stores Q1 comparable store sales growth?",
+            "closed": true
+          },
+          {
+            "id": "563808",
+            "title": "Who will be the top-selling artist by total auction sales in 2026?",
+            "closed": false
+          },
+          {
+            "id": "681382",
+            "title": "US reissues Iran oil sales sanction relief by...?",
+            "closed": false
+          },
+          {
+            "id": "1193301",
+            "title": "Faber brings Rooney books back to UK by\u2026?",
+            "closed": false
+          }
+        ]
+      },
+      {
+        "source": "reports/sources/retail-sales-2026-12-15/retail-search-us-page1-2026-12-15.json.gz",
+        "url": "https://gamma-api.polymarket.com/public-search?q=US+retail+sales&events_status=active&limit_per_type=10&page=1&search_tags=false&search_profiles=false&keep_closed_markets=0",
+        "events": 10,
+        "pagination": {
+          "hasMore": true,
+          "totalResults": 438
+        },
+        "event_titles": [
+          {
+            "id": "1461089",
+            "title": "US approves NVIDIA Blackwell sales to China by...?",
+            "closed": false
+          },
+          {
+            "id": "681382",
+            "title": "US reissues Iran oil sales sanction relief by...?",
+            "closed": false
+          },
+          {
+            "id": "701197",
+            "title": "US government bans an open source AI model in 2026?",
+            "closed": false
+          },
+          {
+            "id": "663848",
+            "title": "US Government removes public access to a major Chinese AI model in 2026?",
+            "closed": false
+          },
+          {
+            "id": "700842",
+            "title": "Who will be added to Chinese Military Companies list by June 30, 2027?",
+            "closed": false
+          },
+          {
+            "id": "620025",
+            "title": "US-Iran Final Nuclear Deal by\u2026?",
+            "closed": false
+          },
+          {
+            "id": "160366",
+            "title": "Will the US officially declare war on Iran by...?",
+            "closed": false
+          },
+          {
+            "id": "1066485",
+            "title": "Where will the next US-Iran senior diplomatic meeting take place...?",
+            "closed": false
+          },
+          {
+            "id": "1066394",
+            "title": "Next US-Iran senior diplomatic meeting by...?",
+            "closed": false
+          },
+          {
+            "id": "1328303",
+            "title": "Next US president's age at inauguration?",
+            "closed": false
+          }
+        ]
+      },
+      {
+        "source": "reports/sources/retail-sales-2026-12-15/retail-search-us-page2-2026-12-15.json.gz",
+        "url": "https://gamma-api.polymarket.com/public-search?q=US+retail+sales&events_status=active&limit_per_type=10&page=2&search_tags=false&search_profiles=false&keep_closed_markets=0",
+        "events": 10,
+        "pagination": {
+          "hasMore": true,
+          "totalResults": 438
+        },
+        "event_titles": [
+          {
+            "id": "699298",
+            "title": "US charges Hormuz fees by...?",
+            "closed": false
+          },
+          {
+            "id": "1493129",
+            "title": "US-Iran Nuclear Deal by\u2026?",
+            "closed": false
+          },
+          {
+            "id": "1566206",
+            "title": "US Enacts TRACE Act by...?",
+            "closed": false
+          },
+          {
+            "id": "25410",
+            "title": "US x Russia military clash by...?",
+            "closed": false
+          },
+          {
+            "id": "841086",
+            "title": "Who will attend a round of US-Iran peace talks by December 31?",
+            "closed": false
+          },
+          {
+            "id": "33228",
+            "title": "Which party wins 2028 US Presidential Election?",
+            "closed": false
+          },
+          {
+            "id": "212977",
+            "title": "Will the next elected US president be a woman?",
+            "closed": false
+          },
+          {
+            "id": "872544",
+            "title": "US-Canada diplomatic agreement to lower tariffs by...?",
+            "closed": false
+          },
+          {
+            "id": "773641",
+            "title": "Who will Trump endorse first in the 2028 US presidential election?",
+            "closed": false
+          },
+          {
+            "id": "656361",
+            "title": "Tom Kean Jr. out as US Rep before term ends?",
+            "closed": false
+          }
+        ]
+      },
+      {
+        "source": "reports/sources/retail-sales-2026-12-15/retail-search-us-page3-2026-12-15.json.gz",
+        "url": "https://gamma-api.polymarket.com/public-search?q=US+retail+sales&events_status=active&limit_per_type=10&page=3&search_tags=false&search_profiles=false&keep_closed_markets=0",
+        "events": 10,
+        "pagination": {
+          "hasMore": true,
+          "totalResults": 438
+        },
+        "event_titles": [
+          {
+            "id": "1412232",
+            "title": "US-Canada deal to cut Section 338 tariffs by December 30?",
+            "closed": false
+          },
+          {
+            "id": "735522",
+            "title": "Chuck Edwards out as US Rep before December 31, 2026?",
+            "closed": false
+          },
+          {
+            "id": "912645",
+            "title": "Canada cuts off or throttles electricity to the US by December 31?",
+            "closed": false
+          },
+          {
+            "id": "812743",
+            "title": "Max Miller out as US Rep by December 31, 2026?",
+            "closed": false
+          },
+          {
+            "id": "948304",
+            "title": "Will any US Federal or Statewide Midterm Election be within 0.01%?",
+            "closed": false
+          },
+          {
+            "id": "772736",
+            "title": "Will Trump's first pick win the 2028 US presidential election?",
+            "closed": false
+          },
+          {
+            "id": "842914",
+            "title": "Canada expels the US Ambassador by December 31?",
+            "closed": false
+          },
+          {
+            "id": "1486517",
+            "title": "US-Iran effective ceasefire continues through...?",
+            "closed": false
+          },
+          {
+            "id": "699735",
+            "title": "US announces end of Iranian blockade by...?",
+            "closed": false
+          },
+          {
+            "id": "1337182",
+            "title": "US x Iran Effective Ceasefire begins by...? (2 week pause)",
+            "closed": false
+          }
+        ]
+      },
+      {
+        "source": "reports/sources/retail-sales-2026-12-15/retail-search-word-page1-2026-12-15.json.gz",
+        "url": "https://gamma-api.polymarket.com/public-search?q=retail&events_status=active&limit_per_type=10&page=1&search_tags=false&search_profiles=false&keep_closed_markets=0",
+        "events": 10,
+        "pagination": {
+          "hasMore": false,
+          "totalResults": 10
+        },
+        "event_titles": [
+          {
+            "id": "1495196",
+            "title": "Bruno Retailleau drops out of French presidential election by...?",
+            "closed": false
+          },
+          {
+            "id": "79987",
+            "title": "Next French Presidential Election",
+            "closed": false
+          },
+          {
+            "id": "531333",
+            "title": "Next French Presidential Election: who will advance to the 2nd round?",
+            "closed": false
+          },
+          {
+            "id": "407284",
+            "title": "2027 French Presidential Election: who will be on the ballot?",
+            "closed": false
+          },
+          {
+            "id": "1178455",
+            "title": "French Presidential Election First Round: 3rd Place",
+            "closed": false
+          },
+          {
+            "id": "1178436",
+            "title": "French Presidential Election First Round Winner",
+            "closed": false
+          },
+          {
+            "id": "1178453",
+            "title": "French Presidential Election First Round: 2nd Place",
+            "closed": false
+          },
+          {
+            "id": "1327813",
+            "title": "French Presidential Election First Round: 4th Place",
+            "closed": false
+          },
+          {
+            "id": "1261999",
+            "title": "French Presidential Election: Candidate with most signatures from elected officials?",
+            "closed": false
+          },
+          {
+            "id": "1566108",
+            "title": "French Presidential Election First Round: 5th Place",
+            "closed": false
+          }
+        ]
+      },
+      {
+        "source": "reports/sources/retail-sales-2026-12-15/retail-search-word-page2-2026-12-15.json.gz",
+        "url": "https://gamma-api.polymarket.com/public-search?q=retail&events_status=active&limit_per_type=10&page=2&search_tags=false&search_profiles=false&keep_closed_markets=0",
+        "events": 0,
+        "pagination": {
+          "hasMore": false,
+          "totalResults": 10
+        },
+        "event_titles": []
+      },
+      {
+        "source": "reports/sources/retail-sales-2026-12-15/retail-search-word-page3-2026-12-15.json.gz",
+        "url": "https://gamma-api.polymarket.com/public-search?q=retail&events_status=active&limit_per_type=10&page=3&search_tags=false&search_profiles=false&keep_closed_markets=0",
+        "events": 0,
+        "pagination": {
+          "hasMore": false,
+          "totalResults": 10
+        },
+        "event_titles": []
+      },
+      {
+        "source": "reports/sources/retail-sales-2026-12-15/retail-search-page2-2026-12-15.json.gz",
+        "url": "https://gamma-api.polymarket.com/public-search?q=retail+sales&events_status=active&limit_per_type=10&page=2&search_tags=false&search_profiles=false&keep_closed_markets=0",
+        "events": 5,
+        "pagination": {
+          "hasMore": false,
+          "totalResults": 15
+        },
+        "event_titles": [
+          {
+            "id": "73236",
+            "title": "Metamask FDV above ___ one day after launch?",
+            "closed": false
+          },
+          {
+            "id": "60491",
+            "title": "Ink FDV above ___ one day after launch?",
+            "closed": false
+          },
+          {
+            "id": "1536447",
+            "title": "Total commitments for the Teneo public sale on Kraken Launch",
+            "closed": false
+          },
+          {
+            "id": "1536446",
+            "title": "Total commitments for the Folio public sale on MetaDAO",
+            "closed": false
+          },
+          {
+            "id": "488361",
+            "title": "Next Token Sale on Coinbase by ___?",
+            "closed": false
+          }
+        ]
+      },
+      {
+        "source": "reports/sources/retail-sales-2026-12-15/retail-search-phrase-2026-12-15.json.gz",
+        "url": "https://gamma-api.polymarket.com/public-search?q=%22retail+sales%22&limit_per_type=10&page=1&search_tags=false&search_profiles=false&events_status=active&keep_closed_markets=0",
+        "events": 0,
+        "pagination": {
+          "hasMore": false,
+          "totalResults": 0
+        },
+        "event_titles": []
+      },
+      {
+        "source": "reports/sources/retail-sales-2026-12-15/retail-search-retail_all-2026-12-15.json.gz",
+        "url": "https://gamma-api.polymarket.com/public-search?q=retail&limit_per_type=10&page=1&search_tags=false&search_profiles=false",
+        "events": 10,
+        "pagination": {
+          "hasMore": true,
+          "totalResults": 26
+        },
+        "event_titles": [
+          {
+            "id": "903448",
+            "title": "Will Walmart buy Vizio in February?",
+            "closed": true
+          },
+          {
+            "id": "453357",
+            "title": "Home Depot Q1 comparable sales growth?",
+            "closed": true
+          },
+          {
+            "id": "1365825",
+            "title": "Home Depot (HD) Q3 comparable sales growth?",
+            "closed": true
+          },
+          {
+            "id": "1405825",
+            "title": "Williams-Sonoma (WSM) Q3 comparable brand revenue growth?",
+            "closed": true
+          },
+          {
+            "id": "35721",
+            "title": "What will be said during AMC Q2 2025 earnings call?",
+            "closed": true
+          },
+          {
+            "id": "830794",
+            "title": "What will Yeti say during their next earnings call?",
+            "closed": true
+          },
+          {
+            "id": "942672",
+            "title": "What will Snowflake say during their next earnings call?",
+            "closed": true
+          },
+          {
+            "id": "1156111",
+            "title": "What will Domino's say during their next earnings call?",
+            "closed": true
+          },
+          {
+            "id": "867884",
+            "title": "What will Walmart say during their next earnings call?",
+            "closed": true
+          },
+          {
+            "id": "867875",
+            "title": "What will Target say during their next earnings call?",
+            "closed": true
+          }
+        ]
+      },
+      {
+        "source": "reports/sources/retail-sales-2026-12-15/retail-search-census-2026-12-15.json.gz",
+        "url": "https://gamma-api.polymarket.com/public-search?q=Census&limit_per_type=10&page=1&search_tags=false&search_profiles=false&events_status=active&keep_closed_markets=0",
+        "events": 0,
+        "pagination": {
+          "hasMore": false,
+          "totalResults": 0
+        },
+        "event_titles": []
+      },
+      {
+        "source": "reports/sources/retail-sales-2026-12-15/retail-search-advance-2026-12-15.json.gz",
+        "url": "https://gamma-api.polymarket.com/public-search?q=advance+retail&limit_per_type=10&page=1&search_tags=false&search_profiles=false&events_status=active&keep_closed_markets=0",
+        "events": 1,
+        "pagination": {
+          "hasMore": false,
+          "totalResults": 1
+        },
+        "event_titles": [
+          {
+            "id": "531333",
+            "title": "Next French Presidential Election: who will advance to the 2nd round?",
+            "closed": false
+          }
+        ]
+      },
+      {
+        "source": "reports/sources/retail-sales-2026-12-15/retail-search-all-page2-2026-12-15.json.gz",
+        "url": "https://gamma-api.polymarket.com/public-search?q=retail&limit_per_type=10&page=2&search_tags=false&search_profiles=false",
+        "events": 10,
+        "pagination": {
+          "hasMore": true,
+          "totalResults": 26
+        },
+        "event_titles": [
+          {
+            "id": "990687",
+            "title": "What will Oracle say during their next earnings call?",
+            "closed": true
+          },
+          {
+            "id": "1495196",
+            "title": "Bruno Retailleau drops out of French presidential election by...?",
+            "closed": false
+          },
+          {
+            "id": "79987",
+            "title": "Next French Presidential Election",
+            "closed": false
+          },
+          {
+            "id": "531333",
+            "title": "Next French Presidential Election: who will advance to the 2nd round?",
+            "closed": false
+          },
+          {
+            "id": "407284",
+            "title": "2027 French Presidential Election: who will be on the ballot?",
+            "closed": false
+          },
+          {
+            "id": "1178455",
+            "title": "French Presidential Election First Round: 3rd Place",
+            "closed": false
+          },
+          {
+            "id": "1178436",
+            "title": "French Presidential Election First Round Winner",
+            "closed": false
+          },
+          {
+            "id": "1178453",
+            "title": "French Presidential Election First Round: 2nd Place",
+            "closed": false
+          },
+          {
+            "id": "1327813",
+            "title": "French Presidential Election First Round: 4th Place",
+            "closed": false
+          },
+          {
+            "id": "55049",
+            "title": "Next French Prime Minister",
+            "closed": true
+          }
+        ]
+      },
+      {
+        "source": "reports/sources/retail-sales-2026-12-15/retail-search-all-page3-2026-12-15.json.gz",
+        "url": "https://gamma-api.polymarket.com/public-search?q=retail&limit_per_type=10&page=3&search_tags=false&search_profiles=false",
+        "events": 6,
+        "pagination": {
+          "hasMore": false,
+          "totalResults": 26
+        },
+        "event_titles": [
+          {
+            "id": "15155",
+            "title": "Next Prime Minister of France?",
+            "closed": true
+          },
+          {
+            "id": "40050",
+            "title": "Next French Prime Minister",
+            "closed": true
+          },
+          {
+            "id": "97479",
+            "title": "What will Nike say during their next earnings call?",
+            "closed": true
+          },
+          {
+            "id": "1261999",
+            "title": "French Presidential Election: Candidate with most signatures from elected officials?",
+            "closed": false
+          },
+          {
+            "id": "637074",
+            "title": "What will Nike say during their next earnings call?",
+            "closed": true
+          },
+          {
+            "id": "1566108",
+            "title": "French Presidential Election First Round: 5th Place",
+            "closed": false
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "Search indexes and API active-event filters may omit markets.",
+      "The family guard recognizes explicit aggregate US retail-sales subjects in titles or primary conditional rules, not every possible spelling, generic title or semantic equivalent.",
+      "Two direct economic-tag catalog requests returned HTTP 406. These failed cross-checks are recorded, not interpreted as empty catalogs.",
+      "No full-platform exhaustive scan or existence claim was made."
+    ]
+  },
+  "series_discovery": {
+    "source": "reports/sources/retail-sales-2026-12-15/retail-series-catalog-2026-12-15.json.gz",
+    "economics_catalog_series": 1028,
+    "retail_related_series": [
+      {
+        "ticker": "RETAIL",
+        "title": "Retail sales growth"
+      },
+      {
+        "ticker": "KXCHRETAIL",
+        "title": "China Retail Sales YoY "
+      },
+      {
+        "ticker": "KXHOLIDAYRETAIL",
+        "title": "US retail jobs added this holiday season"
+      },
+      {
+        "ticker": "KXSARETAIL",
+        "title": "South Africa retail sales MoM"
+      },
+      {
+        "ticker": "KXRETAIL",
+        "title": "Retail sales growth"
+      },
+      {
+        "ticker": "KXUSRETAIL",
+        "title": "US retail sales MoM"
+      },
+      {
+        "ticker": "KXUKRETAIL",
+        "title": "UK retail sales MoM"
+      }
+    ],
+    "previous_profile_series": "KXRETAIL",
+    "open_counts": {
+      "KXUSRETAIL": 11,
+      "KXRETAIL": 0,
+      "RETAIL": 0
+    },
+    "reason_for_change": "The prior configured series returned no open markets, while the current calendar series has 11. Retain all three US series and use a more focused retail query plus explicit family filtering."
+  },
+  "kalshi_rules_review": {
+    "event": {
+      "category": "Economics",
+      "collateral_return_type": "DIRECNET",
+      "event_ticker": "KXUSRETAIL-26DEC16",
+      "exchange_index": 0,
+      "last_updated_ts": "2026-11-30T23:21:42.579039Z",
+      "mutually_exclusive": false,
+      "series_ticker": "KXUSRETAIL",
+      "settlement_sources": [
+        {
+          "name": "Trading Economics",
+          "url": "https://tradingeconomics.com/united-states/retail-sales"
+        }
+      ],
+      "sub_title": "November 2026",
+      "title": "US retail sales in November"
+    },
+    "series_settlement_sources": [
+      {
+        "name": "Bureau of Labor Statistics- Employment Situation",
+        "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+      },
+      {
+        "name": "Bureau of Labor Statistics- Consumer Price Index",
+        "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
+      }
+    ],
+    "current_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+    "current_terms_archive": "reports/sources/retail-sales-2026-12-15/retail-ECONSTAT-2026-12-15.pdf",
+    "pdf_review": "All three ECONSTAT pages and both legacy RETAIL pages rendered and visually inspected; ECONSTAT page 3 is blank.",
+    "legacy_terms_scope": "RETAIL.pdf belongs to the old RETAIL/KXRETAIL series and was not substituted for the new KXUSRETAIL ECONSTAT terms.",
+    "ordinary_measure": "Titles and primary rules specify United States retail sales MoM for November 2026 with strict above thresholds. Exact adjustment, coverage and release identity still require evidence.",
+    "unresolved_checks": [
+      {
+        "dimension": "source_identity",
+        "status": "unresolved_metadata_difference",
+        "detail": "Event metadata lists Trading Economics, while series metadata lists BLS Employment Situation and CPI links. ECONSTAT provides an official-statistical-agency/Trading Economics hierarchy. No source mapping is silently corrected or approved."
+      },
+      {
+        "dimension": "release_vintage",
+        "status": "needs_review",
+        "detail": "ECONSTAT defaults to the first non-preliminary release unless specified otherwise. Do not substitute the legacy advance-estimate RETAIL definition or assume preliminary and final releases coincide."
+      },
+      {
+        "dimension": "statistic_scope",
+        "status": "unresolved",
+        "detail": "A month-over-month title alone does not prove matching headline/ex-auto coverage, seasonal adjustment or reporting precision against a future counterpart."
+      },
+      {
+        "dimension": "delayed_or_missing_release",
+        "status": "unresolved_for_pair",
+        "detail": "ECONSTAT contains delay, expiry and discretionary payout provisions. No Polymarket contract was found to compare with those provisions."
+      },
+      {
+        "dimension": "deadline",
+        "status": "needs_review",
+        "detail": "Market-specific expiration metadata and general ECONSTAT timing are preserved separately; trading close is not treated as a verified settlement cutoff."
+      }
+    ],
+    "markets": [
+      {
+        "ticker": "KXUSRETAIL-26DEC16-T1.6",
+        "event_ticker": "KXUSRETAIL-26DEC16",
+        "title": "Will United States retail sales MoM for November 2026 be above 1.6%?",
+        "rules_primary": "If the United States retail sales MoM for November 2026 is above 1.6%, then the market resolves to Yes.",
+        "rules_secondary": "",
+        "status": "active",
+        "close_time": "2026-12-16T13:29:00Z",
+        "expected_expiration_time": "2026-12-23T15:00:00Z",
+        "latest_expiration_time": "2026-12-23T15:00:00Z",
+        "early_close_condition": "This market will close and expire early if the economic data is released.",
+        "floor_strike": 1.6,
+        "strike_type": "greater"
+      },
+      {
+        "ticker": "KXUSRETAIL-26DEC16-T1.4",
+        "event_ticker": "KXUSRETAIL-26DEC16",
+        "title": "Will United States retail sales MoM for November 2026 be above 1.4%?",
+        "rules_primary": "If the United States retail sales MoM for November 2026 is above 1.4%, then the market resolves to Yes.",
+        "rules_secondary": "",
+        "status": "active",
+        "close_time": "2026-12-16T13:29:00Z",
+        "expected_expiration_time": "2026-12-23T15:00:00Z",
+        "latest_expiration_time": "2026-12-23T15:00:00Z",
+        "early_close_condition": "This market will close and expire early if the economic data is released.",
+        "floor_strike": 1.4,
+        "strike_type": "greater"
+      },
+      {
+        "ticker": "KXUSRETAIL-26DEC16-T1.2",
+        "event_ticker": "KXUSRETAIL-26DEC16",
+        "title": "Will United States retail sales MoM for November 2026 be above 1.2%?",
+        "rules_primary": "If the United States retail sales MoM for November 2026 is above 1.2%, then the market resolves to Yes.",
+        "rules_secondary": "",
+        "status": "active",
+        "close_time": "2026-12-16T13:29:00Z",
+        "expected_expiration_time": "2026-12-23T15:00:00Z",
+        "latest_expiration_time": "2026-12-23T15:00:00Z",
+        "early_close_condition": "This market will close and expire early if the economic data is released.",
+        "floor_strike": 1.2,
+        "strike_type": "greater"
+      },
+      {
+        "ticker": "KXUSRETAIL-26DEC16-T1.0",
+        "event_ticker": "KXUSRETAIL-26DEC16",
+        "title": "Will United States retail sales MoM for November 2026 be above 1.0%?",
+        "rules_primary": "If the United States retail sales MoM for November 2026 is above 1.0%, then the market resolves to Yes.",
+        "rules_secondary": "",
+        "status": "active",
+        "close_time": "2026-12-16T13:29:00Z",
+        "expected_expiration_time": "2026-12-23T15:00:00Z",
+        "latest_expiration_time": "2026-12-23T15:00:00Z",
+        "early_close_condition": "This market will close and expire early if the economic data is released.",
+        "floor_strike": 1,
+        "strike_type": "greater"
+      },
+      {
+        "ticker": "KXUSRETAIL-26DEC16-T0.8",
+        "event_ticker": "KXUSRETAIL-26DEC16",
+        "title": "Will United States retail sales MoM for November 2026 be above 0.8%?",
+        "rules_primary": "If the United States retail sales MoM for November 2026 is above 0.8%, then the market resolves to Yes.",
+        "rules_secondary": "",
+        "status": "active",
+        "close_time": "2026-12-16T13:29:00Z",
+        "expected_expiration_time": "2026-12-23T15:00:00Z",
+        "latest_expiration_time": "2026-12-23T15:00:00Z",
+        "early_close_condition": "This market will close and expire early if the economic data is released.",
+        "floor_strike": 0.8,
+        "strike_type": "greater"
+      },
+      {
+        "ticker": "KXUSRETAIL-26DEC16-T0.6",
+        "event_ticker": "KXUSRETAIL-26DEC16",
+        "title": "Will United States retail sales MoM for November 2026 be above 0.6%?",
+        "rules_primary": "If the United States retail sales MoM for November 2026 is above 0.6%, then the market resolves to Yes.",
+        "rules_secondary": "",
+        "status": "active",
+        "close_time": "2026-12-16T13:29:00Z",
+        "expected_expiration_time": "2026-12-23T15:00:00Z",
+        "latest_expiration_time": "2026-12-23T15:00:00Z",
+        "early_close_condition": "This market will close and expire early if the economic data is released.",
+        "floor_strike": 0.6,
+        "strike_type": "greater"
+      },
+      {
+        "ticker": "KXUSRETAIL-26DEC16-T0.4",
+        "event_ticker": "KXUSRETAIL-26DEC16",
+        "title": "Will United States retail sales MoM for November 2026 be above 0.4%?",
+        "rules_primary": "If the United States retail sales MoM for November 2026 is above 0.4%, then the market resolves to Yes.",
+        "rules_secondary": "",
+        "status": "active",
+        "close_time": "2026-12-16T13:29:00Z",
+        "expected_expiration_time": "2026-12-23T15:00:00Z",
+        "latest_expiration_time": "2026-12-23T15:00:00Z",
+        "early_close_condition": "This market will close and expire early if the economic data is released.",
+        "floor_strike": 0.4,
+        "strike_type": "greater"
+      },
+      {
+        "ticker": "KXUSRETAIL-26DEC16-T-0.4",
+        "event_ticker": "KXUSRETAIL-26DEC16",
+        "title": "Will United States retail sales MoM for November 2026 be above -0.4%?",
+        "rules_primary": "If the United States retail sales MoM for November 2026 is above -0.4%, then the market resolves to Yes.",
+        "rules_secondary": "",
+        "status": "active",
+        "close_time": "2026-12-16T13:29:00Z",
+        "expected_expiration_time": "2026-12-23T15:00:00Z",
+        "latest_expiration_time": "2026-12-23T15:00:00Z",
+        "early_close_condition": "This market will close and expire early if the economic data is released.",
+        "floor_strike": -0.4,
+        "strike_type": "greater"
+      },
+      {
+        "ticker": "KXUSRETAIL-26DEC16-T0.2",
+        "event_ticker": "KXUSRETAIL-26DEC16",
+        "title": "Will United States retail sales MoM for November 2026 be above 0.2%?",
+        "rules_primary": "If the United States retail sales MoM for November 2026 is above 0.2%, then the market resolves to Yes.",
+        "rules_secondary": "",
+        "status": "active",
+        "close_time": "2026-12-16T13:29:00Z",
+        "expected_expiration_time": "2026-12-23T15:00:00Z",
+        "latest_expiration_time": "2026-12-23T15:00:00Z",
+        "early_close_condition": "This market will close and expire early if the economic data is released.",
+        "floor_strike": 0.2,
+        "strike_type": "greater"
+      },
+      {
+        "ticker": "KXUSRETAIL-26DEC16-T-0.2",
+        "event_ticker": "KXUSRETAIL-26DEC16",
+        "title": "Will United States retail sales MoM for November 2026 be above -0.2%?",
+        "rules_primary": "If the United States retail sales MoM for November 2026 is above -0.2%, then the market resolves to Yes.",
+        "rules_secondary": "",
+        "status": "active",
+        "close_time": "2026-12-16T13:29:00Z",
+        "expected_expiration_time": "2026-12-23T15:00:00Z",
+        "latest_expiration_time": "2026-12-23T15:00:00Z",
+        "early_close_condition": "This market will close and expire early if the economic data is released.",
+        "floor_strike": -0.2,
+        "strike_type": "greater"
+      },
+      {
+        "ticker": "KXUSRETAIL-26DEC16-T0.0",
+        "event_ticker": "KXUSRETAIL-26DEC16",
+        "title": "Will United States retail sales MoM for November 2026 be above 0.0%?",
+        "rules_primary": "If the United States retail sales MoM for November 2026 is above 0.0%, then the market resolves to Yes.",
+        "rules_secondary": "",
+        "status": "active",
+        "close_time": "2026-12-16T13:29:00Z",
+        "expected_expiration_time": "2026-12-23T15:00:00Z",
+        "latest_expiration_time": "2026-12-23T15:00:00Z",
+        "early_close_condition": "This market will close and expire early if the economic data is released.",
+        "floor_strike": 0,
+        "strike_type": "greater"
+      }
+    ]
+  },
+  "changes": [
+    "Retail profile now queries retail and checks KXUSRETAIL, KXRETAIL and RETAIL.",
+    "Both venue catalogs reject unrelated titles such as Retailleau, token sales, retailer earnings and retail employment from this US retail-sales family.",
+    "Missing supported rule facts still prevent a candidate from entering the exact-rule review queue."
+  ],
+  "source_receipts": "reports/sources/retail-sales-2026-12-15/receipts.json",
+  "verification": {
+    "gofmt": "passed",
+    "go_test": "go test ./... passed",
+    "go_vet": "go vet ./... passed",
+    "fresh_bounded_discovery": "passed",
+    "source_archives": "all stored source hashes and gzip round trips verified"
+  },
+  "registry_entries_added": 0,
+  "price_or_orderbook_endpoints_called": false,
+  "trading": false,
+  "next_research_action": "Look for a different event family with live contracts on both platforms before spending more settlement-review effort on retail sales.",
+  "artifacts_sha256": {
+    "README.md": "c509664c2d9202c6b2fa0c775e7f94ddb70e0f54be95167255b8ffbcefd4b309",
+    "data/discovery-additional-families.json": "b2383a7f884a2474ea0acabc5cabddb47ac7113dc7e6aebfa9fe9a3391f78374",
+    "internal/discovery/discovery.go": "3a57dd8825e3f724c7fcf2d2dd963dba7ac9dd6f057c3111745f00a3b18dd0e5",
+    "internal/discovery/retail.go": "6fd4f3b3213bdb8ae4ac1e20b477099b0cc64578fbc7393fcb368b0012343d31",
+    "internal/discovery/retail_test.go": "f6adadaf5d4484680ba073d212024cbfc4efcac32d143837ba40c408dd013a03",
+    "reports/retail-discovery-2026-12-15.json": "b1c75a4463b2c6c8b61eeff7ae76110f1fa9f0b3175445debc4913d464bf50ec",
+    "reports/sources/retail-sales-2026-12-15/receipts.json": "ac8b02d4ce4841ff6cd600431e0bf596854d7da372013c802fa11e3275ece916",
+    "reports/sources/retail-sales-2026-12-15/retail-ECONSTAT-2026-12-15.pdf": "4713a5c55ef2e13fa1cfdd3ac15cc2ea8aa472db67c70a6f0377ef225970255f",
+    "reports/sources/retail-sales-2026-12-15/retail-RETAIL-2026-12-15.pdf": "4ff5f31bc6fa87cdb4449c3b4d72e1ffa9b33c8e82c97171a6385e570f372bb3",
+    "reports/sources/retail-sales-2026-12-15/retail-kalshi-event-2026-12-15.json.gz": "a5caf5cc269cb1b0e0e7ba25454e09a2834b14f843ad8fd93f82ceab4b45ee8a",
+    "reports/sources/retail-sales-2026-12-15/retail-markets-KXUSRETAIL-2026-12-15.json.gz": "a92c02794520934d13d4496b45af61ee15a861aabb0eacc225c4a74de4c017fd",
+    "reports/sources/retail-sales-2026-12-15/retail-markets-RETAIL-2026-12-15.json.gz": "51559ec340ecaed7b106cf38f918f2184b10aa3c01d1b1a6c03220ac8b006c09",
+    "reports/sources/retail-sales-2026-12-15/retail-old-series-markets-2026-12-15.json.gz": "51559ec340ecaed7b106cf38f918f2184b10aa3c01d1b1a6c03220ac8b006c09",
+    "reports/sources/retail-sales-2026-12-15/retail-search-advance-2026-12-15.json.gz": "9128409d1f2d875f937735d100115566a0b33c3277b8c4e5ec4635e122ccb1db",
+    "reports/sources/retail-sales-2026-12-15/retail-search-all-page2-2026-12-15.json.gz": "8bceeeab2763b694c49cff688eb46a89702dba68e073660b3d955df38bf67bc3",
+    "reports/sources/retail-sales-2026-12-15/retail-search-all-page3-2026-12-15.json.gz": "41891767bd793895ec36c7292a6c8e8d79cfd7e68932572045bd2e5d758a924c",
+    "reports/sources/retail-sales-2026-12-15/retail-search-census-2026-12-15.json.gz": "30a9130ef590ec841962febac465be29d1c47203699fd6c54e2f28fa6e8d968a",
+    "reports/sources/retail-sales-2026-12-15/retail-search-page1-2026-12-15.json.gz": "ccc3c758f7d601b4387ef5918ea5a108cfb6223cb1bf54a409792bda94d70b4c",
+    "reports/sources/retail-sales-2026-12-15/retail-search-page2-2026-12-15.json.gz": "e2449f3da410ab07b26c2157fccef6068e20e4829e6262d22a198338c3b5e53d",
+    "reports/sources/retail-sales-2026-12-15/retail-search-phrase-2026-12-15.json.gz": "30a9130ef590ec841962febac465be29d1c47203699fd6c54e2f28fa6e8d968a",
+    "reports/sources/retail-sales-2026-12-15/retail-search-retail_all-2026-12-15.json.gz": "93bac3f4b50334af001982272a8bc6c9a87ee0fec7cdcd2bfd2f479270109ecb",
+    "reports/sources/retail-sales-2026-12-15/retail-search-us-page1-2026-12-15.json.gz": "1ab7a66dbd41f56be2b61b5e4f3254eae1f24da6012b5c03b1293da05e72f570",
+    "reports/sources/retail-sales-2026-12-15/retail-search-us-page2-2026-12-15.json.gz": "fbb35c91a562cfa6c5d54eb52729529cf74b75ad0d46f7fdbc488c0428476c95",
+    "reports/sources/retail-sales-2026-12-15/retail-search-us-page3-2026-12-15.json.gz": "93261c324c3d10f1dab879ee334d70ef82eba61cd2acf960b13b5e37c9cc9d26",
+    "reports/sources/retail-sales-2026-12-15/retail-search-word-page1-2026-12-15.json.gz": "7228854eb8f03b67cbec5cb213032896198729410ebeea9a9391a420485f16e3",
+    "reports/sources/retail-sales-2026-12-15/retail-search-word-page2-2026-12-15.json.gz": "9a46bca17e5ceecfb292bfde024c1bd9f71170b6ebedf24af82a4636e7281a88",
+    "reports/sources/retail-sales-2026-12-15/retail-search-word-page3-2026-12-15.json.gz": "9a46bca17e5ceecfb292bfde024c1bd9f71170b6ebedf24af82a4636e7281a88",
+    "reports/sources/retail-sales-2026-12-15/retail-series-KXRETAIL-2026-12-15.json.gz": "fae73a271cfd91f2ede6b630452baca487df71c6357377e7acd8e264f158f19c",
+    "reports/sources/retail-sales-2026-12-15/retail-series-KXUSRETAIL-2026-12-15.json.gz": "0e97e4992ab3f18c23bd940698a1fea7cecdf6c78a0aeaa291e1dfd67accdc47",
+    "reports/sources/retail-sales-2026-12-15/retail-series-RETAIL-2026-12-15.json.gz": "0e94eefb632445ad8abf88b3efcbd6b507ae2e0e9289904de17a29a4b6e6ac88",
+    "reports/sources/retail-sales-2026-12-15/retail-series-catalog-2026-12-15.json.gz": "be4a991cc38e9b7a0e776320148dd6e4c97945c1cb4cca8d1baf8d85327fe8b7"
+  },
+  "protected_data_sha256": {
+    "data/shortlist-pairs.json": "5382a5314c69a05730009d86a18a7126ff1242ccba3696eae5135973a9e0d7e3",
+    "data/complete-set-validation-samples.json": "e69803d34e7cbbb196f7c058e8d54eb0baa62c9a6d1882efc6df3f4153f2ac1d",
+    "data/reviewed-pairs.json": "f2e0723d68f038a2091f637544bbf9d2e79ba03d9d9f41214c989485ac6df75f",
+    "data/complete-set-depth-category-samples.json": "7de91b244ad3f36beec14aaddd33afa59c9985bf1c6abffc69d716e0c2a9d46c",
+    "data/discovery-families.json": "94a4bbfc252abde781d8731c324c7e31c361f32468894a645e1817d2fcbcd2b6",
+    "data/nba-settlement-model.json": "ac152eb742d038a98139f2d85eab45372911ec4168dc45749ae5d582c4335be8"
+  }
+}

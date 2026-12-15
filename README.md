@@ -1653,3 +1653,41 @@ page is not proof that no further clarification exists. The separately tracked
 review. No registry approvals, order books, price comparisons or trading result
 from this follow-up; different-threshold rejection does not evaluate one-way
 hedges or baskets.
+
+
+### Retail-sales coverage check, December 15, 2026
+
+The retail-sales profile now searches `retail` and checks `KXUSRETAIL`,
+`KXRETAIL` and `RETAIL`. The current calendar series returned 11 open contracts;
+the two older US retail-sales series returned none. Broad search results had
+included unrelated sales and political events. A narrow family guard now requires
+an explicit aggregate US retail-sales subject in a title or primary conditional
+rule before either venue's market is counted. It is a relevance filter, not
+proof of rule equivalence; unsupported wording is omitted and may need research.
+
+```sh
+go run ./cmd/discover -profiles data/discovery-additional-families.json -family retail-sales -pages 3 -events 10 -max-markets 500 -horizon 2160h -top 5 -timeout 120s -format json
+```
+
+The saved `reports/retail-discovery-2026-12-15.json` run retained zero Polymarket
+and 11 Kalshi markets, omitting 246 unsupported search records. It exhausted the
+returned query/series pages without hitting a cap and generated no review queue.
+There is no retail-sales pair to compare in this sample. Additional targeted and
+unfiltered-status search results are recorded in
+`reports/retail-sales-review-2026-12-15.json`. Two direct economic-tag catalog
+cross-checks failed with HTTP 406, so supplemental coverage remains incomplete.
+Search exhaustion is not proof of full-catalog absence.
+
+The report preserves the current event and series source differences and a
+manual review of the linked ECONSTAT terms. Legacy RETAIL terms are a separate
+contract template and must not be substituted for KXUSRETAIL. No release-vintage,
+source or exceptional-payout ambiguity was converted into agreement. Unknown
+retail rule fields still block the exact-rule candidate queue.
+
+Public source bodies are gzip-compressed under
+`reports/sources/retail-sales-2026-12-15/`; `receipts.json` records request URLs,
+retrieval times, original body hashes, stored archive hashes and failures. PDFs
+are stored uncompressed. Metadata may contain incidental displayed prices; no
+price or order-book endpoint, registry approval or trading action was involved.
+Tests cover irrelevant political/company/foreign/retail-employment results,
+filtering on both venues, and missing rules remaining unresolved.

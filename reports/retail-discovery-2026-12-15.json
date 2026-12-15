@@ -1,0 +1,54 @@
+{
+  "exact_rule_matching": true,
+  "mode": "read_only_bounded_rule_discovery",
+  "generated_at": "2026-12-15T22:24:55.47208Z",
+  "reported_deadline_from": "2026-12-15T22:24:55.47208Z",
+  "reported_deadline_to": "2027-03-15T22:24:55.47208Z",
+  "note": "Exact documented rule-field screening, independent of text similarity. Unknown ordinary facts remain unresolved and cannot enter the candidate queue. Known boundary/policy conflicts are excluded. Matching ordinary fields with unresolved settlement rules remain manual research only. Narrow API patterns do not interpret all linked terms or notice scopes. Same-YES direction only, no semantic proof, full-catalog coverage, pricing, approval or trading.",
+  "samples": [
+    {
+      "profile": {
+        "id": "retail-sales",
+        "family": "retail_sales_release",
+        "polymarket_query": "retail",
+        "kalshi_series": [
+          "KXUSRETAIL",
+          "KXRETAIL",
+          "RETAIL"
+        ]
+      },
+      "polymarket_markets": 0,
+      "kalshi_markets": 11,
+      "polymarket_pages": 1,
+      "kalshi_pages": 3,
+      "unsupported_family_omitted": 246,
+      "non_yes_no_omitted": 0,
+      "outside_or_missing_reported_deadline": 0,
+      "next_search_page": 2,
+      "search_has_more": false,
+      "kalshi_series_cursors": {
+        "KXRETAIL": "",
+        "KXUSRETAIL": "",
+        "RETAIL": ""
+      },
+      "market_cap_reached": false,
+      "filters": {
+        "settlement_screened_pairs": 0,
+        "settlement_conflict_pairs": 0,
+        "settlement_unresolved_pairs": 0,
+        "compared_pairs": 0,
+        "already_tracked_pairs": 0,
+        "rejection_examples": [],
+        "text_candidates": 0,
+        "rejected_pairs": 0,
+        "rejection_reasons": {}
+      },
+      "surviving_pairs": 0,
+      "retained_candidates": 0,
+      "warnings": [],
+      "errors": []
+    }
+  ],
+  "new_review_queue": [],
+  "incomplete": false
+}
