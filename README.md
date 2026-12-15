@@ -1624,3 +1624,32 @@ go run ./cmd/discover -rules-exact -profiles data/discovery-additional-families.
 
 No order books, registry approvals or trading were involved. These results
 cover this sample and same-YES mappings, not every possible equivalent pair.
+
+
+### Follow-up on the eight GDP bracket comparisons
+
+`reports/gdp-eight-comparison-review-2026-12-15.json` closes the equivalence
+triage for the eight untracked comparisons involving Polymarket 6390711 and
+Kalshi thresholds from 0.0% through 3.5%. Fresh public rules retain the same
+Polymarket >4% title, ≥4% bracket label and shared-boundary policy. A common
+hypothetical 3.9% ordinary release gives Polymarket NO under either reading and
+Kalshi YES for all eight thresholds. At 4.1%, both are YES, also excluding an
+inverted-equivalence claim. These one-decimal counterexamples require no choice
+about exactly 4.0%. They assume a common timely ordinary release for research;
+they are not a certification of actual or exceptional settlement behavior.
+
+The matcher now retains the common numeric threshold when two supported GDP
+readings differ only at equality. The comparator remains conflicted. This
+exposes the cross-contract threshold mismatch without silently changing > into
+≥. Tests cover all eight thresholds, the equal-threshold case, and contradictory
+numeric bounds, directions and ranges. No conflicted pair reaches the queue.
+
+Public event and market metadata, page snapshots and source receipts are
+archived with the review. Current Kalshi terms match the existing GDP.pdf.
+The shared-boundary wording supports an inclusive upper bracket, but no approved
+exact-4% interpretation is recorded. Empty update text in the captured public
+page is not proof that no further clarification exists. The separately tracked
+4.0%-versus-4.0% pair remains blocked by its prior boundary and exceptional-rule
+review. No registry approvals, order books, price comparisons or trading result
+from this follow-up; different-threshold rejection does not evaluate one-way
+hedges or baskets.

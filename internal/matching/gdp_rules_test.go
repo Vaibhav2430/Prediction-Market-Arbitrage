@@ -144,3 +144,52 @@ func TestGDPDecreaseHasNegativeBoundary(t *testing.T) {
 		t.Fatal("GDP mentioned as denominator became GDP growth")
 	}
 }
+
+func TestGDPBracketBoundaryConflictRetainsOnlyCommonFacts(t *testing.T) {
+	p := gdpContract("polymarket", "p", "Will US GDP in Q4 2026 be greater than 4.0%?", "greater than 4.0")
+	p.OutcomeLabel = "≥4.0%"
+	p.RulesPrimary += "\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket."
+	spec := DescribeRules(p)
+	if spec.Fields["lower_threshold"].Value != "4" || spec.Fields["lower_threshold"].Status != "documented" || spec.Fields["outcome_kind"].Value != "threshold" || spec.Fields["comparator"].Status != "conflict" || spec.Fields["boundary_reconciliation"].Status != "unresolved" {
+		t.Fatal("common boundary erased or inclusion silently chosen", spec.Fields)
+	}
+	for _, threshold := range []string{"0.0", "0.5", "1.0", "1.5", "2.0", "2.5", "3.0", "3.5"} {
+		t.Run(threshold, func(t *testing.T) {
+			k := gdpContract("kalshi", "k", "US real GDP in Q4 2026 above "+threshold+"%?", "more than "+threshold)
+			r := CompareRuleSpecs(spec, DescribeRules(k))
+			found := false
+			for _, check := range r.Checks {
+				if check.Dimension == "lower_threshold" && check.Status == "known_conflict" && check.Reason == "Documented field values differ" {
+					found = true
+				}
+			}
+			if !found || r.PricingEligible {
+				t.Fatal("different thresholds hidden by equality ambiguity", r)
+			}
+			matches, total, _, err := FindDetailed(context.Background(), []Contract{p}, []Contract{k}, Options{ExactRules: true, Threshold: 1, Top: 5})
+			if err != nil || total != 0 || len(matches) != 0 {
+				t.Fatal("different-threshold pair reached review queue", err, total)
+			}
+		})
+	}
+	k := gdpContract("kalshi", "k", "US real GDP in Q4 2026 above 4.0%?", "more than 4.0")
+	r := CompareRuleSpecs(spec, DescribeRules(k))
+	if r.Conflicts == 0 || r.PricingEligible {
+		t.Fatal("equal threshold cleared the inclusion conflict")
+	}
+	for _, label := range []string{"≥5%", "≤4%", "3.5% to 4.0%"} {
+		p.OutcomeLabel = label
+		if f := DescribeRules(p).Fields["lower_threshold"]; f.Status != "conflict" {
+			t.Fatal("distinct predicate collapsed into a common boundary", label, f)
+		}
+	}
+}
+
+func TestGDPLessThanBoundaryAlsoPreservesEqualityAmbiguity(t *testing.T) {
+	c := gdpContract("polymarket", "p", "US GDP in Q4 2026 below -1%?", "less than -1")
+	c.OutcomeLabel = "≤-1%"
+	s := DescribeRules(c)
+	if s.Fields["lower_threshold"].Value != "-1" || s.Fields["lower_threshold"].Status != "documented" || s.Fields["comparator"].Status != "conflict" {
+		t.Fatal("strict/inclusive lower-tail boundary was altered", s.Fields)
+	}
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "file": "reports/sources/gdp-boundary-event-2026-12-15.json",
+    "url": "https://gamma-api.polymarket.com/events/1278505",
+    "retrieved_at": "2026-12-15T22:05:11.807436+00:00",
+    "sha256": "d4f9a4af26d326003883f010543de2bf29aaee34452459b6d95ba3cb2108554b",
+    "bytes": 34767
+  },
+  {
+    "file": "reports/sources/gdp-boundary-market-2026-12-15.json",
+    "url": "https://gamma-api.polymarket.com/markets/6390711",
+    "retrieved_at": "2026-12-15T22:05:12.005157+00:00",
+    "sha256": "98f3440cc33d3d2516b0f21c62dc4134a4592f5a6a14c0fe63428560b2700f3a",
+    "bytes": 4091
+  },
+  {
+    "file": "reports/sources/gdp-boundary-kalshi-2026-12-15.json",
+    "url": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXGDP&status=open&limit=100",
+    "retrieved_at": "2026-12-15T22:05:12.142917+00:00",
+    "sha256": "01b74ce16c5cbc743e7f16d2b75139d30da19a7952e09431df45ef4fb1b515c2",
+    "bytes": 45931
+  },
+  {
+    "file": "reports/sources/gdp-boundary-polymarket-page-2026-12-15.html",
+    "url": "https://polymarket.com/event/us-gdp-growth-in-q4-2026",
+    "retrieved_at": "2026-12-15T22:05:12.532360+00:00",
+    "sha256": "e2eff9a0417373fbc4127f20842db7e1b52c507f2a3a450fa6c41c9470f049f0",
+    "bytes": 1046175
+  },
+  {
+    "file": "reports/sources/gdp-boundary-clarification-help-2026-12-15.html",
+    "url": "https://help.polymarket.com/en/articles/13364548-how-are-markets-clarified",
+    "retrieved_at": "2026-12-15T22:05:12.801501+00:00",
+    "sha256": "8fedf3eef4b3c471d32d9f5885a933b46a3c65045927a7bd0cde16ec480ac9cc",
+    "bytes": 76817
+  },
+  {
+    "file": "reports/sources/GDP.pdf",
+    "url": "https://assets.kalshi.com/contract_terms/GDP.pdf",
+    "retrieved_at": "2026-12-15T22:05:12.961609+00:00",
+    "sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7",
+    "bytes": 40977,
+    "fetched_file": "reports/sources/gdp-boundary-kalshi-terms-2026-12-15.pdf",
+    "note": "Fresh download byte-identical to the previously archived terms; reuse that archive."
+  }
+]

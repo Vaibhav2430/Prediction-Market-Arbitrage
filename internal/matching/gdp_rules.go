@@ -308,6 +308,13 @@ func describeGDP(c Contract, s *RuleSpec) {
 		for _, key := range []string{"outcome_kind", "comparator", "lower_threshold"} {
 			conflict(key, first, c.Title, c.YesLabel, c.OutcomeLabel)
 		}
+		// A strict/inclusive disagreement need not erase the common numeric
+		// boundary. Retain only facts shared by both supported readings; the
+		// comparator stays conflicted and cannot approve either interpretation.
+		if threshold, evidence, ok := sharedGDPBoundary(predicates); ok {
+			set("outcome_kind", "threshold", evidence...)
+			set("lower_threshold", threshold, evidence...)
+		}
 	}
 	p := parseGDPOutcome(first, false)
 	hasComparison := signedRuleThreshold.MatchString(gdpText(first)) || signedRuleSymbol.MatchString(first) || regexp.MustCompile(`(?i)\b(?:between|from)\s*[-$0-9]`).MatchString(first)
@@ -339,4 +346,27 @@ func describeGDP(c Contract, s *RuleSpec) {
 	}
 	// Deterministic requirements also make before/after audit output stable.
 	sort.Strings(s.RequiredOrdinary)
+}
+
+// sharedGDPBoundary supports only two readings that differ at equality. It
+// does not reconcile opposite directions, distinct thresholds or ranges.
+func sharedGDPBoundary(predicates map[string][]string) (string, []string, bool) {
+	if len(predicates) != 2 {
+		return "", nil, false
+	}
+	keys := make([]string, 0, 2)
+	for key := range predicates {
+		keys = append(keys, key)
+	}
+	sort.Strings(keys)
+	a, b := strings.Split(keys[0], "|"), strings.Split(keys[1], "|")
+	if len(a) != 4 || len(b) != 4 || a[0] != "threshold" || b[0] != "threshold" || a[2] == "" || a[2] != b[2] || a[3] != "" || b[3] != "" {
+		return "", nil, false
+	}
+	if !((a[1] == "gte" && b[1] == "gt") || (a[1] == "lte" && b[1] == "lt")) {
+		return "", nil, false
+	}
+	evidence := append([]string{}, predicates[keys[0]]...)
+	evidence = append(evidence, predicates[keys[1]]...)
+	return a[2], evidence, true
 }
