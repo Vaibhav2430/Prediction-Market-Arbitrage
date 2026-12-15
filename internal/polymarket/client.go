@@ -98,6 +98,7 @@ func (c *Client) FetchActiveMarkets(ctx context.Context, limit, offset int) (Res
 }
 
 type gammaMarket struct {
+	GroupItemTitle   string          `json:"groupItemTitle"`
 	AcceptingOrders  *bool           `json:"acceptingOrders"`
 	OrderBookEnabled *bool           `json:"enableOrderBook"`
 	Archived         *bool           `json:"archived"`
@@ -183,7 +184,7 @@ func parseMarket(record json.RawMessage) (models.Market, bool, error) {
 	if len(labels) < 2 || (len(prices) != 0 && len(prices) != len(labels)) || (len(tokens) != 0 && len(tokens) != len(labels)) {
 		return market, false, fmt.Errorf("market %s missing outcomes or mismatched outcome/price/token lengths", wire.ID)
 	}
-	market = models.Market{SportsMarketType: wire.SportsMarketType, ID: wire.ID, Question: wire.Question, Slug: wire.Slug, ConditionID: wire.ConditionID, Description: wire.Description, EndDate: wire.EndDate, ResolutionSource: wire.ResolutionSource}
+	market = models.Market{GroupItemTitle: wire.GroupItemTitle, SportsMarketType: wire.SportsMarketType, ID: wire.ID, Question: wire.Question, Slug: wire.Slug, ConditionID: wire.ConditionID, Description: wire.Description, EndDate: wire.EndDate, ResolutionSource: wire.ResolutionSource}
 	if questionID.MatchString(wire.QuestionID) {
 		market.QuestionID = wire.QuestionID
 	}

@@ -1586,3 +1586,41 @@ supported-field match with unrelated titles, all-unknown records, contradictory
 predicates, negative/malformed amounts, required fields, temporal uncertainty,
 policy differences, tracking, cancellation and diagnostic bounds. No approval,
 order books, cross-platform price comparisons or trading were performed.
+
+
+### GDP rule extraction and unresolved-comparison audit
+
+GDP extraction now separates full-year growth from quarterly growth reported at
+an annual rate. It recognizes explicit estimate vintages, real/nominal basis,
+seasonal adjustment, signed thresholds and finite ranges. “Increases by more
+than” preserves a strict boundary; “decreases by more than” maps to a negative
+threshold. Bare range endpoints remain unknown unless explicitly documented.
+The observation period is not inferred from a ticker or trading deadline.
+
+Polymarket bracket labels are retained alongside titles and rules. Contradictory
+labels such as ≥4% versus a strict >4% title block review rather than silently
+choosing one. Shared-boundary wording requires separate reconciliation. Bracket
+metadata participates in newly captured rule fingerprints, so previously saved
+reviews may become stale even when the primary rules text is unchanged.
+
+The fixed-catalog audit in
+`reports/gdp-unresolved-resolution-summary-2026-12-10.json` revisits the same
+116 previously unresolved comparisons: 54 annual-versus-quarterly measurements,
+45 finite ranges versus one-sided thresholds, nine opposite directions, and
+eight contradictory bracket labels. The last group remains unresolved about
+actual payout; an internal metadata conflict is not proof of incompatibility.
+The other 108 have recognized same-YES ordinary-field differences. Other missing
+facts still require research. None is approved or eligible for pricing.
+
+The summary links before/after evidence, the fixed catalog, source receipts and
+fresh bounded discovery. API source captures are archived under `reports/sources`;
+the refreshed Kalshi GDP terms matched the existing `reports/sources/GDP.pdf`
+byte-for-byte. Linked PDFs are reviewed evidence, not automatically parsed by the
+matcher. Repeat public metadata discovery with:
+
+```sh
+go run ./cmd/discover -rules-exact -profiles data/discovery-additional-families.json -family gdp-releases -pages 2 -events 3 -max-markets 100 -horizon 1440h -top 5 -scan-only -timeout 120s -format json
+```
+
+No order books, registry approvals or trading were involved. These results
+cover this sample and same-YES mappings, not every possible equivalent pair.

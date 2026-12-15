@@ -1,0 +1,372 @@
+{
+  "mode": "read_only_gdp_rule_catalog",
+  "captured_at": "2026-12-10T22:44:39.994622+00:00",
+  "window_from": "2026-12-10T22:44:39.994622+00:00",
+  "window_to": "2027-02-08T22:44:39.994622+00:00",
+  "polymarket": [
+    {
+      "venue": "polymarket",
+      "id": "6390705",
+      "title": "Will US GDP growth in Q4 2026 be less than 1.5%?",
+      "yes_label": "Yes",
+      "no_label": "No",
+      "rules_primary": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the \u2018second\u2019 or \u2018third\u2019 estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA.",
+      "rules_secondary": "",
+      "deadline": "2027-01-29T04:59:00Z",
+      "deadline_kind": "Gamma endDate",
+      "resolution_source": "",
+      "outcome_bracket_label": "<1.5%"
+    },
+    {
+      "venue": "polymarket",
+      "id": "6390706",
+      "title": "Will US GDP growth in Q4 2026 be between 1.5% and 2.0%?",
+      "yes_label": "Yes",
+      "no_label": "No",
+      "rules_primary": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the \u2018second\u2019 or \u2018third\u2019 estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA.",
+      "rules_secondary": "",
+      "deadline": "2027-01-29T04:59:00Z",
+      "deadline_kind": "Gamma endDate",
+      "resolution_source": "",
+      "outcome_bracket_label": "1.5% to 2.0%"
+    },
+    {
+      "venue": "polymarket",
+      "id": "6390707",
+      "title": "Will US GDP growth in Q4 2026 be between 2.0% and 2.5%?",
+      "yes_label": "Yes",
+      "no_label": "No",
+      "rules_primary": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the \u2018second\u2019 or \u2018third\u2019 estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA.",
+      "rules_secondary": "",
+      "deadline": "2027-01-29T04:59:00Z",
+      "deadline_kind": "Gamma endDate",
+      "resolution_source": "",
+      "outcome_bracket_label": "2.0% to 2.5%"
+    },
+    {
+      "venue": "polymarket",
+      "id": "6390708",
+      "title": "Will US GDP growth in Q4 2026 be between 2.5% and 3.0%?",
+      "yes_label": "Yes",
+      "no_label": "No",
+      "rules_primary": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the \u2018second\u2019 or \u2018third\u2019 estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA.",
+      "rules_secondary": "",
+      "deadline": "2027-01-29T04:59:00Z",
+      "deadline_kind": "Gamma endDate",
+      "resolution_source": "",
+      "outcome_bracket_label": "2.5% to 3.0%"
+    },
+    {
+      "venue": "polymarket",
+      "id": "6390709",
+      "title": "Will US GDP growth in Q4 2026 be between 3.0% and 3.5%?",
+      "yes_label": "Yes",
+      "no_label": "No",
+      "rules_primary": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the \u2018second\u2019 or \u2018third\u2019 estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA.",
+      "rules_secondary": "",
+      "deadline": "2027-01-29T04:59:00Z",
+      "deadline_kind": "Gamma endDate",
+      "resolution_source": "",
+      "outcome_bracket_label": "3.0% to 3.5%"
+    },
+    {
+      "venue": "polymarket",
+      "id": "6390710",
+      "title": "Will US GDP growth in Q4 2026 be between 3.5% and 4.0%?",
+      "yes_label": "Yes",
+      "no_label": "No",
+      "rules_primary": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the \u2018second\u2019 or \u2018third\u2019 estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA.",
+      "rules_secondary": "",
+      "deadline": "2027-01-29T04:59:00Z",
+      "deadline_kind": "Gamma endDate",
+      "resolution_source": "",
+      "outcome_bracket_label": "3.5% to 4.0%"
+    },
+    {
+      "venue": "polymarket",
+      "id": "6390711",
+      "title": "Will US GDP growth in Q4 2026 be greater than 4.0%?",
+      "yes_label": "Yes",
+      "no_label": "No",
+      "rules_primary": "This market will resolve according to the seasonally adjusted and annualized GDP \"Advance Estimate\" release for Q4 of 2026, scheduled for January 28, 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: data in the first available GDP report is labelled by the BEA as an \"Advance Estimate\". The data found in the advance estimate will be used to resolve this market. Data may be revised during the following quarter or as a part of the next estimate's publication, however any revisions to GDP report data made after the release of the advance estimate will not be considered for this market's resolution.\n\nIf the advance estimate is not released, this market will resolve based on the first officially published figure for real GDP for the specified quarter (e.g., the \u2018second\u2019 or \u2018third\u2019 estimate, etc.), as reported by the BEA. If no official estimate is released by the date the next quarter's advanced estimate is scheduled to be published, this market will resolve based on the most recent previous figure released by the BEA.",
+      "rules_secondary": "",
+      "deadline": "2027-01-29T04:59:00Z",
+      "deadline_kind": "Gamma endDate",
+      "resolution_source": "",
+      "outcome_bracket_label": "\u22654.0%"
+    },
+    {
+      "venue": "polymarket",
+      "id": "677164",
+      "title": "Will US GDP growth in 2026 be less than 0.5%?",
+      "yes_label": "Yes",
+      "no_label": "No",
+      "rules_primary": "This market will resolve according to the seasonally adjusted real GDP growth rate for the United States in 2026, as reported in the Bureau of Economic Analysis (BEA) \"Advance Estimate\" release for Q4 of 2026, estimated to be released in January 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: The relevant data will be the full-year real GDP growth rate as stated in the advance estimate, typically expressed as the percentage change from the annual level in 2025 to the annual level in 2026. Any revisions to this figure made after the release of the advance estimate will not be considered for this market's resolution.",
+      "rules_secondary": "",
+      "deadline": "2027-01-29T00:00:00Z",
+      "deadline_kind": "Gamma endDate",
+      "resolution_source": "https://www.bea.gov/data/gdp/gross-domestic-product",
+      "outcome_bracket_label": "<0.5%"
+    },
+    {
+      "venue": "polymarket",
+      "id": "677165",
+      "title": "Will US GDP growth in 2026 be between 0.5% and 1.0%?",
+      "yes_label": "Yes",
+      "no_label": "No",
+      "rules_primary": "This market will resolve according to the seasonally adjusted real GDP growth rate for the United States in 2026, as reported in the Bureau of Economic Analysis (BEA) \"Advance Estimate\" release for Q4 of 2026, estimated to be released in January 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: The relevant data will be the full-year real GDP growth rate as stated in the advance estimate, typically expressed as the percentage change from the annual level in 2025 to the annual level in 2026. Any revisions to this figure made after the release of the advance estimate will not be considered for this market's resolution.",
+      "rules_secondary": "",
+      "deadline": "2027-01-29T00:00:00Z",
+      "deadline_kind": "Gamma endDate",
+      "resolution_source": "https://www.bea.gov/data/gdp/gross-domestic-product",
+      "outcome_bracket_label": "0.5\u20131.0%"
+    },
+    {
+      "venue": "polymarket",
+      "id": "677166",
+      "title": "Will US GDP growth in 2026 be between 1.0% and 1.5%?",
+      "yes_label": "Yes",
+      "no_label": "No",
+      "rules_primary": "This market will resolve according to the seasonally adjusted real GDP growth rate for the United States in 2026, as reported in the Bureau of Economic Analysis (BEA) \"Advance Estimate\" release for Q4 of 2026, estimated to be released in January 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: The relevant data will be the full-year real GDP growth rate as stated in the advance estimate, typically expressed as the percentage change from the annual level in 2025 to the annual level in 2026. Any revisions to this figure made after the release of the advance estimate will not be considered for this market's resolution.",
+      "rules_secondary": "",
+      "deadline": "2027-01-29T00:00:00Z",
+      "deadline_kind": "Gamma endDate",
+      "resolution_source": "https://www.bea.gov/data/gdp/gross-domestic-product",
+      "outcome_bracket_label": "1.0\u20131.5%"
+    },
+    {
+      "venue": "polymarket",
+      "id": "677167",
+      "title": "Will US GDP growth in 2026 be between 1.5% and 2.0%?",
+      "yes_label": "Yes",
+      "no_label": "No",
+      "rules_primary": "This market will resolve according to the seasonally adjusted real GDP growth rate for the United States in 2026, as reported in the Bureau of Economic Analysis (BEA) \"Advance Estimate\" release for Q4 of 2026, estimated to be released in January 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: The relevant data will be the full-year real GDP growth rate as stated in the advance estimate, typically expressed as the percentage change from the annual level in 2025 to the annual level in 2026. Any revisions to this figure made after the release of the advance estimate will not be considered for this market's resolution.",
+      "rules_secondary": "",
+      "deadline": "2027-01-29T00:00:00Z",
+      "deadline_kind": "Gamma endDate",
+      "resolution_source": "https://www.bea.gov/data/gdp/gross-domestic-product",
+      "outcome_bracket_label": "1.5\u20132.0%"
+    },
+    {
+      "venue": "polymarket",
+      "id": "677168",
+      "title": "Will US GDP growth in 2026 be between 2.0% and 2.5%?",
+      "yes_label": "Yes",
+      "no_label": "No",
+      "rules_primary": "This market will resolve according to the seasonally adjusted real GDP growth rate for the United States in 2026, as reported in the Bureau of Economic Analysis (BEA) \"Advance Estimate\" release for Q4 of 2026, estimated to be released in January 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: The relevant data will be the full-year real GDP growth rate as stated in the advance estimate, typically expressed as the percentage change from the annual level in 2025 to the annual level in 2026. Any revisions to this figure made after the release of the advance estimate will not be considered for this market's resolution.",
+      "rules_secondary": "",
+      "deadline": "2027-01-29T00:00:00Z",
+      "deadline_kind": "Gamma endDate",
+      "resolution_source": "https://www.bea.gov/data/gdp/gross-domestic-product",
+      "outcome_bracket_label": "2.0\u20132.5%"
+    },
+    {
+      "venue": "polymarket",
+      "id": "677169",
+      "title": "Will US GDP growth in 2026 be greater than 2.5%?",
+      "yes_label": "Yes",
+      "no_label": "No",
+      "rules_primary": "This market will resolve according to the seasonally adjusted real GDP growth rate for the United States in 2026, as reported in the Bureau of Economic Analysis (BEA) \"Advance Estimate\" release for Q4 of 2026, estimated to be released in January 2027.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nThe GDP release will be made available here: https://www.bea.gov/data/gdp/gross-domestic-product\n\nNote: The relevant data will be the full-year real GDP growth rate as stated in the advance estimate, typically expressed as the percentage change from the annual level in 2025 to the annual level in 2026. Any revisions to this figure made after the release of the advance estimate will not be considered for this market's resolution.",
+      "rules_secondary": "",
+      "deadline": "2027-01-29T00:00:00Z",
+      "deadline_kind": "Gamma endDate",
+      "resolution_source": "https://www.bea.gov/data/gdp/gross-domestic-product",
+      "outcome_bracket_label": ">2.5%"
+    }
+  ],
+  "kalshi": [
+    {
+      "venue": "kalshi",
+      "id": "KXGDP-27JAN28-T4.0",
+      "title": "Will **real GDP** increase by more than 4.0% in Q4 2026?",
+      "event": "KXGDP-27JAN28",
+      "yes_label": "Above 4.0%",
+      "no_label": "Above 4.0%",
+      "rules_primary": "If real GDP (as measured by the BEA\u2019s seasonally adjusted and annualized Advance Estimate) increases by more than 4.0, then the market resolves to Yes.",
+      "rules_secondary": "The market will close at 8:29 AM on the day of the expected release of the data. The market will expire at the first 10:00 AM following the release of the data for Q4 2026, or 3 months following that expected date of data release. Please note the Expiration Value is the one-decimal value published by the BEA.",
+      "deadline": "2027-01-28T13:29:00Z",
+      "deadline_kind": "trading close_time",
+      "expected_expiration": "2027-01-28T18:30:00Z",
+      "latest_expiration": "2027-04-29T15:00:00Z"
+    },
+    {
+      "venue": "kalshi",
+      "id": "KXGDP-27JAN28-T3.5",
+      "title": "Will **real GDP** increase by more than 3.5% in Q4 2026?",
+      "event": "KXGDP-27JAN28",
+      "yes_label": "Above 3.5%",
+      "no_label": "Above 3.5%",
+      "rules_primary": "If real GDP (as measured by the BEA\u2019s seasonally adjusted and annualized Advance Estimate) increases by more than 3.5, then the market resolves to Yes.",
+      "rules_secondary": "The market will close at 8:29 AM on the day of the expected release of the data. The market will expire at the first 10:00 AM following the release of the data for Q4 2026, or 3 months following that expected date of data release. Please note the Expiration Value is the one-decimal value published by the BEA.",
+      "deadline": "2027-01-28T13:29:00Z",
+      "deadline_kind": "trading close_time",
+      "expected_expiration": "2027-01-28T18:30:00Z",
+      "latest_expiration": "2027-04-29T15:00:00Z"
+    },
+    {
+      "venue": "kalshi",
+      "id": "KXGDP-27JAN28-T3.0",
+      "title": "Will **real GDP** increase by more than 3.0% in Q4 2026?",
+      "event": "KXGDP-27JAN28",
+      "yes_label": "Above 3.0%",
+      "no_label": "Above 3.0%",
+      "rules_primary": "If real GDP (as measured by the BEA\u2019s seasonally adjusted and annualized Advance Estimate) increases by more than 3.0, then the market resolves to Yes.",
+      "rules_secondary": "The market will close at 8:29 AM on the day of the expected release of the data. The market will expire at the first 10:00 AM following the release of the data for Q4 2026, or 3 months following that expected date of data release. Please note the Expiration Value is the one-decimal value published by the BEA.",
+      "deadline": "2027-01-28T13:29:00Z",
+      "deadline_kind": "trading close_time",
+      "expected_expiration": "2027-01-28T18:30:00Z",
+      "latest_expiration": "2027-04-29T15:00:00Z"
+    },
+    {
+      "venue": "kalshi",
+      "id": "KXGDP-27JAN28-T2.5",
+      "title": "Will **real GDP** increase by more than 2.5% in Q4 2026?",
+      "event": "KXGDP-27JAN28",
+      "yes_label": "Above 2.5%",
+      "no_label": "Above 2.5%",
+      "rules_primary": "If real GDP (as measured by the BEA\u2019s seasonally adjusted and annualized Advance Estimate) increases by more than 2.5, then the market resolves to Yes.",
+      "rules_secondary": "The market will close at 8:29 AM on the day of the expected release of the data. The market will expire at the first 10:00 AM following the release of the data for Q4 2026, or 3 months following that expected date of data release. Please note the Expiration Value is the one-decimal value published by the BEA.",
+      "deadline": "2027-01-28T13:29:00Z",
+      "deadline_kind": "trading close_time",
+      "expected_expiration": "2027-01-28T18:30:00Z",
+      "latest_expiration": "2027-04-29T15:00:00Z"
+    },
+    {
+      "venue": "kalshi",
+      "id": "KXGDP-27JAN28-T2.0",
+      "title": "Will **real GDP** increase by more than 2.0% in Q4 2026?",
+      "event": "KXGDP-27JAN28",
+      "yes_label": "Above 2.0%",
+      "no_label": "Above 2.0%",
+      "rules_primary": "If real GDP (as measured by the BEA\u2019s seasonally adjusted and annualized Advance Estimate) increases by more than 2.0, then the market resolves to Yes.",
+      "rules_secondary": "The market will close at 8:29 AM on the day of the expected release of the data. The market will expire at the first 10:00 AM following the release of the data for Q4 2026, or 3 months following that expected date of data release. Please note the Expiration Value is the one-decimal value published by the BEA.",
+      "deadline": "2027-01-28T13:29:00Z",
+      "deadline_kind": "trading close_time",
+      "expected_expiration": "2027-01-28T18:30:00Z",
+      "latest_expiration": "2027-04-29T15:00:00Z"
+    },
+    {
+      "venue": "kalshi",
+      "id": "KXGDP-27JAN28-T1.5",
+      "title": "Will **real GDP** increase by more than 1.5% in Q4 2026?",
+      "event": "KXGDP-27JAN28",
+      "yes_label": "Above 1.5%",
+      "no_label": "Above 1.5%",
+      "rules_primary": "If real GDP (as measured by the BEA\u2019s seasonally adjusted and annualized Advance Estimate) increases by more than 1.5, then the market resolves to Yes.",
+      "rules_secondary": "The market will close at 8:29 AM on the day of the expected release of the data. The market will expire at the first 10:00 AM following the release of the data for Q4 2026, or 3 months following that expected date of data release. Please note the Expiration Value is the one-decimal value published by the BEA.",
+      "deadline": "2027-01-28T13:29:00Z",
+      "deadline_kind": "trading close_time",
+      "expected_expiration": "2027-01-28T18:30:00Z",
+      "latest_expiration": "2027-04-29T15:00:00Z"
+    },
+    {
+      "venue": "kalshi",
+      "id": "KXGDP-27JAN28-T1.0",
+      "title": "Will **real GDP** increase by more than 1.0% in Q4 2026?",
+      "event": "KXGDP-27JAN28",
+      "yes_label": "Above 1.0%",
+      "no_label": "Above 1.0%",
+      "rules_primary": "If real GDP (as measured by the BEA\u2019s seasonally adjusted and annualized Advance Estimate) increases by more than 1.0, then the market resolves to Yes.",
+      "rules_secondary": "The market will close at 8:29 AM on the day of the expected release of the data. The market will expire at the first 10:00 AM following the release of the data for Q4 2026, or 3 months following that expected date of data release. Please note the Expiration Value is the one-decimal value published by the BEA.",
+      "deadline": "2027-01-28T13:29:00Z",
+      "deadline_kind": "trading close_time",
+      "expected_expiration": "2027-01-28T18:30:00Z",
+      "latest_expiration": "2027-04-29T15:00:00Z"
+    },
+    {
+      "venue": "kalshi",
+      "id": "KXGDP-27JAN28-T0.5",
+      "title": "Will **real GDP** increase by more than 0.5% in Q4 2026?",
+      "event": "KXGDP-27JAN28",
+      "yes_label": "Above 0.5%",
+      "no_label": "Above 0.5%",
+      "rules_primary": "If real GDP (as measured by the BEA\u2019s seasonally adjusted and annualized Advance Estimate) increases by more than 0.5, then the market resolves to Yes.",
+      "rules_secondary": "The market will close at 8:29 AM on the day of the expected release of the data. The market will expire at the first 10:00 AM following the release of the data for Q4 2026, or 3 months following that expected date of data release. Please note the Expiration Value is the one-decimal value published by the BEA.",
+      "deadline": "2027-01-28T13:29:00Z",
+      "deadline_kind": "trading close_time",
+      "expected_expiration": "2027-01-28T18:30:00Z",
+      "latest_expiration": "2027-04-29T15:00:00Z"
+    },
+    {
+      "venue": "kalshi",
+      "id": "KXGDP-27JAN28-T0.0",
+      "title": "Will **real GDP** increase by more than 0.0% in Q4 2026?",
+      "event": "KXGDP-27JAN28",
+      "yes_label": "Above 0.0%",
+      "no_label": "Above 0.0%",
+      "rules_primary": "If real GDP (as measured by the BEA\u2019s seasonally adjusted and annualized Advance Estimate) increases by more than 0.0, then the market resolves to Yes.",
+      "rules_secondary": "The market will close at 8:29 AM on the day of the expected release of the data. The market will expire at the first 10:00 AM following the release of the data for Q4 2026, or 3 months following that expected date of data release. Please note the Expiration Value is the one-decimal value published by the BEA.",
+      "deadline": "2027-01-28T13:29:00Z",
+      "deadline_kind": "trading close_time",
+      "expected_expiration": "2027-01-28T18:30:00Z",
+      "latest_expiration": "2027-04-29T15:00:00Z"
+    }
+  ],
+  "tracked": [
+    {
+      "polymarket_id": "3215007",
+      "kalshi_ticker": "KXFEDDECISION-26DEC-H0"
+    },
+    {
+      "polymarket_id": "4570946",
+      "kalshi_ticker": "KXCBDECISIONEU-26DEC17-HOLD"
+    },
+    {
+      "polymarket_id": "5727013",
+      "kalshi_ticker": "KXCBDECISIONENGLAND-26DEC17-HOLD"
+    },
+    {
+      "polymarket_id": "7004029",
+      "kalshi_ticker": "KXCPIYOY-26NOV-T3.3"
+    },
+    {
+      "polymarket_id": "6937472",
+      "kalshi_ticker": "KXU3-26NOV-T3.8"
+    },
+    {
+      "polymarket_id": "559652",
+      "kalshi_ticker": "KXPRESNOMD-28-GN"
+    },
+    {
+      "polymarket_id": "7444342",
+      "kalshi_ticker": "KXHIGHNY-26DEC01-B44.5"
+    },
+    {
+      "polymarket_id": "7444530",
+      "kalshi_ticker": "KXHIGHCHI-26DEC01-B44.5"
+    },
+    {
+      "polymarket_id": "6390711",
+      "kalshi_ticker": "KXGDP-27JAN28-T4.0"
+    },
+    {
+      "polymarket_id": "7578669",
+      "kalshi_ticker": "KXPAYROLLS-26DEC-T0"
+    },
+    {
+      "polymarket_id": "7578675",
+      "kalshi_ticker": "KXPAYROLLS-26DEC-T125000"
+    }
+  ],
+  "source_receipts": [
+    {
+      "file": "gdp-search.json",
+      "url": "https://gamma-api.polymarket.com/public-search?q=US+GDP+growth&events_status=active&limit_per_type=3&page=1&search_tags=false&search_profiles=false&keep_closed_markets=0",
+      "retrieved_at": "2026-12-10T22:40:13.660932+00:00",
+      "sha256": "60a49c8699f0888132eb6fb00312c239df06360ffcad54aa69f9de4d7d7fe9ca"
+    },
+    {
+      "file": "gdp-kalshi-markets.json",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXGDP&status=open&limit=100",
+      "retrieved_at": "2026-12-10T22:40:13.864224+00:00",
+      "sha256": "716a78a32a7c8974bac6cc8c2fe6899bcc607b4f43d06b93555d6b8760790778"
+    },
+    {
+      "file": "gdp-terms-current.pdf",
+      "url": "https://assets.kalshi.com/contract_terms/GDP.pdf",
+      "retrieved_at": "2026-12-10T22:40:14.102830+00:00",
+      "sha256": "7f7fa439d727a233f5b86b04e901d2675c3164d0f7d397aa22556d10503ea5e7"
+    }
+  ],
+  "note": "Bounded public metadata sample only. No books or price comparison. Bracket labels are display metadata retained as evidence, not silent overrides."
+}

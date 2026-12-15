@@ -17,6 +17,7 @@ type Outcome struct {
 }
 
 type Market struct {
+	GroupItemTitle   string
 	ProtocolVersion  string
 	AcceptingOrders  *bool
 	OrderBookEnabled *bool

@@ -18,6 +18,7 @@ import (
 
 // Contract preserves original wording and deadline semantics for comparison.
 type Contract struct {
+	OutcomeLabel        string   `json:"outcome_bracket_label,omitempty"`
 	NBA                 *NBAGame `json:"nba_game,omitempty"`
 	Venue               string   `json:"venue"`
 	ID                  string   `json:"id"`
@@ -40,7 +41,7 @@ func FromPolymarket(m models.Market) (Contract, bool) {
 	if !ok {
 		return Contract{}, false
 	}
-	return Contract{Venue: "polymarket", ID: m.ID, Title: m.Question, Event: strings.Join(m.EventTitles, "; "), YesLabel: yes.Name, NoLabel: no.Name, Deadline: m.EndDate, DeadlineKind: "Gamma endDate", RulesPrimary: m.Description, ResolutionSource: m.ResolutionSource}, true
+	return Contract{OutcomeLabel: m.GroupItemTitle, Venue: "polymarket", ID: m.ID, Title: m.Question, Event: strings.Join(m.EventTitles, "; "), YesLabel: yes.Name, NoLabel: no.Name, Deadline: m.EndDate, DeadlineKind: "Gamma endDate", RulesPrimary: m.Description, ResolutionSource: m.ResolutionSource}, true
 }
 func FromKalshi(m kalshi.Market) Contract {
 	deadline := ""

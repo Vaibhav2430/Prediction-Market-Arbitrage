@@ -102,7 +102,13 @@ func completeNumber(text string, end int) bool {
 		return true
 	}
 	ch := text[end]
-	if (ch >= '0' && ch <= '9') || (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || ch == ',' || ch == '_' {
+	if ch == ',' {
+		rest := strings.TrimLeft(text[end+1:], " \t\n\r")
+		// A sentence comma before words differs from a malformed thousands
+		// group. Never accept a comma followed by another numeric fragment.
+		return len(rest) > 0 && ((rest[0] >= 'a' && rest[0] <= 'z') || (rest[0] >= 'A' && rest[0] <= 'Z'))
+	}
+	if (ch >= '0' && ch <= '9') || (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || ch == '_' {
 		return false
 	}
 	if ch == '.' && end+1 < len(text) && text[end+1] >= '0' && text[end+1] <= '9' {
@@ -297,6 +303,7 @@ func DescribeRules(c Contract) RuleSpec {
 		p := recognized(c, key)
 		set(key, p.value, p.evidence...)
 	}
+	describeGDP(c, &s)
 	return s
 }
 func monthNumber(name string) int {

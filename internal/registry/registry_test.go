@@ -229,3 +229,23 @@ func TestSettlementReviewCannotBeBypassedOrEditedSilently(t *testing.T) {
 		t.Fatal("approval without model accepted")
 	}
 }
+
+func TestOutcomeBracketMetadataChangesRuleFingerprint(t *testing.T) {
+	entry, g, k, terms := fixture(t)
+	g.p.GroupItemTitle = "≥4.0%"
+	first, err := BuildSnapshot(g.p, k.k, k.s, []byte(terms.body))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if Fingerprint(first, "same") == entry.Fingerprint {
+		t.Fatal("new outcome label was not bound")
+	}
+	g.p.GroupItemTitle = ">4.0%"
+	second, err := BuildSnapshot(g.p, k.k, k.s, []byte(terms.body))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if Fingerprint(first, "same") == Fingerprint(second, "same") {
+		t.Fatal("boundary label change did not invalidate review")
+	}
+}
